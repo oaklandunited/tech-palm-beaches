@@ -5,6 +5,10 @@ export const site = {
   domain: 'techpalmbeaches.com',
   url: 'https://techpalmbeaches.com',
   tagline: 'Custom AI agents, skills and tools, built for the way your business actually works.',
+  // Short version for search result snippets (keep under ~155 characters).
+  metaDescription:
+    'Custom AI agents, Claude and ChatGPT skills, MCP connectors and AI tools for small businesses and law firms. South Florida, Northern California and remote.',
+  alternateName: ['TechPalmBeaches.com'],
   description:
     'Tech Palm Beaches designs and builds custom AI agents, Claude and ChatGPT skills, MCP connectors and automation tools. Consulting in South Florida and Northern California, delivered remotely worldwide.',
   founder: 'Gregg Maynard',
@@ -39,6 +43,8 @@ export type Region = {
   short: string;
   mode: 'In person + remote' | 'Remote';
   headline: string;
+  seoTitle: string;
+  metaDescription: string;
   intro: string;
   areas: string[];
   points: string[];
@@ -53,6 +59,8 @@ export const regions: Region[] = [
     short: 'Palm Beach, Broward and Miami-Dade',
     mode: 'In person + remote',
     headline: 'Custom AI development in South Florida',
+    seoTitle: 'AI Development in South Florida',
+    metaDescription: 'Custom AI agents, skills and connectors for South Florida businesses, with on-site workshops in Palm Beach, Broward and Miami-Dade, plus remote work.',
     intro:
       'Home base. On-site discovery workshops, team training and build sessions across Palm Beach County and the wider South Florida region.',
     areas: ['West Palm Beach', 'Boca Raton', 'Delray Beach', 'Jupiter', 'Lake Worth Beach', 'Fort Lauderdale', 'Miami'],
@@ -68,6 +76,8 @@ export const regions: Region[] = [
     short: 'Bay Area and beyond',
     mode: 'In person + remote',
     headline: 'Custom AI development in Northern California',
+    seoTitle: 'AI Development in Northern California',
+    metaDescription: 'Custom AI agents, skills and connectors for Northern California teams: on-site kickoffs by appointment and remote build sprints between visits.',
     intro:
       'Scheduled on-site engagements in Northern California for teams that want a builder in the room for kickoff, workshops and launch.',
     areas: ['San Francisco Bay Area', 'Oakland and the East Bay', 'Silicon Valley', 'Sacramento'],
@@ -83,6 +93,8 @@ export const regions: Region[] = [
     short: 'Anywhere with a good connection',
     mode: 'Remote',
     headline: 'Remote AI agent and tool development, worldwide',
+    seoTitle: 'Remote AI Agent Development, Worldwide',
+    metaDescription: 'Custom AI agents, skills and MCP connectors built remotely for clients worldwide, with the same process, documentation and handoff as on-site work.',
     intro:
       'Most of the build happens in code and in your accounts, so location is optional. Remote clients get the same process, the same documentation and the same handoff.',
     areas: ['United States', 'Canada', 'UK and Europe', 'Caribbean', 'Latin America', 'Asia-Pacific'],

@@ -160,6 +160,7 @@ p { margin: 0 0 1em; }
 .terminal-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3a3d; display: inline-block; }
 .terminal-bar i:nth-child(1) { background: #ff6b5b; } .terminal-bar i:nth-child(2) { background: #ffbd2e; } .terminal-bar i:nth-child(3) { background: #28c840; }
 .terminal-bar span { margin-left: 8px; }
+.terminal-tag { margin-left: auto; font-style: normal; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); border: 1px solid var(--line-strong); border-radius: 4px; padding: 2px 7px; }
 .terminal-body { padding: 20px 22px 24px; line-height: 1.85; }
 .terminal-body .l { display: block; opacity: 0; animation: typein .4s ease forwards; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .terminal-body .p { color: var(--palm); } .terminal-body .c { color: var(--lagoon); } .terminal-body .s { color: var(--sun); } .terminal-body .d { color: var(--text-dim); }
