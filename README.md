@@ -10,6 +10,7 @@ Source for **[techpalmbeaches.com](https://techpalmbeaches.com)**: a landing sit
 
 | I want to... | Do this |
 |---|---|
+| Edit prices, wording, visibility (no code) | Use the dashboard at `/admin/` (see `docs/admin-dashboard.md`) |
 | Add a marketplace listing | Copy `docs/product-template.md` to `src/content/products/<url-slug>.md`, fill it in, push |
 | Sell a listing online | Create a Stripe Payment Link and paste it as `stripeLink:` in the listing |
 | Hide a listing | Set `draft: true` |
@@ -36,11 +37,13 @@ src/
   data/site.ts        site name, email, nav, regions, sister brands
   layouts/Base.astro  <head>, SEO, schema.org, header, footer
   components/         Header, Footer, ProductCard, CtaBand, Icon, Logo
-  pages/              routes (marketplace/[slug], locations/[region], ...)
+  pages/              routes (marketplace/[slug], locations/[region], admin/, ...)
+  scripts/admin.ts    admin dashboard app
   styles/global.css   design system
 public/
   .htaccess           HTTPS, trailing slashes, security and cache headers
   api/contact.php     contact form mailer (reads api/config.php on the server)
+  api/admin.php       admin dashboard API (commits listing edits to GitHub)
 .github/workflows/deploy.yml   build + rsync to SiteGround
 docs/                deployment setup, listing template, roadmap
 ```

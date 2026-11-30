@@ -18,6 +18,11 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource/instrument-sans": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "js-yaml": "^5.5.0",
+    "marked": "^18.4.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9"
   }
 }

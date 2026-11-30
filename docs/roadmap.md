@@ -12,6 +12,8 @@
 - [ ] Google Search Console + submit `sitemap-index.xml`
 
 ## Next iterations
+- [x] Marketplace admin dashboard (`/admin/`)
+- [ ] Admin: edit site settings (email, booking link, regions) from the dashboard
 - [ ] Case studies / build log (Markdown collection like products)
 - [ ] Cross-links from Web Palm Beaches and Grand Strand Digital "AI" pages
 - [ ] Analytics (privacy-friendly: Plausible or Cloudflare Web Analytics)

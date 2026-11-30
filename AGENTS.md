@@ -11,6 +11,7 @@ Astro static site for techpalmbeaches.com. Pushes to `main` deploy to production
 - Never commit secrets. `public/api/config.php` lives only on the server.
 
 ## Adding or editing marketplace listings
+- The owner also edits listings through the admin dashboard (`/admin/`), which commits straight to `main` with messages starting "Marketplace:". Pull before editing listing files, and keep the frontmatter fields defined in `src/content.config.ts` so the dashboard can read them.
 - One file per listing in `src/content/products/`. The file name is the URL slug (lowercase, hyphens).
 - Start from `docs/product-template.md`. Fields are validated by `src/content.config.ts`; the build fails on bad data.
 - `category` is one of: `agent`, `skill`, `tool`, `integration`, `service`.

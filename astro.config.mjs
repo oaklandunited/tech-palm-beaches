@@ -8,7 +8,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(thank-you|404)\/?$/.test(page),
+      filter: (page) => !/\/(thank-you|404|admin)\/?$/.test(page),
     }),
   ],
 });
