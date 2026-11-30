@@ -22,7 +22,7 @@ const schema = {
   areaServed: r.slug === 'remote' ? 'Worldwide' : r.areas.map((a) => ({ '@type': 'Place', name: a })),
 };
 ---
-<Base title={r.headline} description={`${r.intro} Custom AI agents, Claude skills, MCP connectors and tools.`} schema={schema}>
+<Base title={r.seoTitle} description={r.metaDescription} schema={schema}>
   <section class="page-hero">
     <div class="grid-bg"></div>
     <div class="wrap">

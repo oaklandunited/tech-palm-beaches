@@ -8,7 +8,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, regions } from '../data/site';
 
 type Props = {
   title?: string;
@@ -16,7 +16,7 @@ type Props = {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 };
-const { title, description = site.description, schema, noindex = false } = Astro.props;
+const { title, description = site.metaDescription, schema, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Custom AI Agents, Skills and Tools`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 
@@ -30,15 +30,36 @@ const org = {
   description: site.description,
   logo: `${site.url}/favicon.svg`,
   founder: { '@type': 'Person', name: site.founder },
+  alternateName: site.alternateName,
   areaServed: [
     { '@type': 'AdministrativeArea', name: 'South Florida' },
     { '@type': 'AdministrativeArea', name: 'Northern California' },
+    ...regions.filter((r) => r.slug !== 'remote').flatMap((r) => r.areas.map((a) => ({ '@type': 'Place', name: a }))),
     { '@type': 'Place', name: 'Worldwide (remote)' },
   ],
+  ...(Object.values({ linkedin: site.social.linkedin }).some(Boolean) ? { sameAs: [site.social.linkedin].filter(Boolean) } : {}),
   knowsAbout: ['AI agents', 'Claude skills', 'Model Context Protocol', 'AI automation', 'Custom AI tools'],
   parentOrganization: { '@type': 'Organization', name: 'Capitol CoDesign', url: 'https://capitolcodesign.com' },
 };
 const extra = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+
+// BreadcrumbList from the URL, matching the visible breadcrumbs on inner pages.
+const sectionNames: Record<string, string> = { marketplace: 'Marketplace', locations: 'Where we work', services: 'Services', about: 'About', contact: 'Contact', faq: 'FAQ', privacy: 'Privacy' };
+const segs = Astro.url.pathname.split('/').filter(Boolean);
+if (segs.length && !noindex) {
+  let path = '';
+  const items = [{ name: 'Home', url: `${site.url}/` }];
+  segs.forEach((seg, i) => {
+    path += `/${seg}`;
+    const last = i === segs.length - 1;
+    items.push({ name: sectionNames[seg] && !(last && segs.length > 1) ? sectionNames[seg] : (last ? (title ?? seg) : seg), url: `${site.url}${path}/` });
+  });
+  extra.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  });
+}
 ---
 <!doctype html>
 <html lang="en" class="no-js">
