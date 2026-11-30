@@ -5,6 +5,8 @@ import ProductCard from '../components/ProductCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
 import { regions, site } from '../data/site';
+import FaqList from '../components/FaqList.astro';
+import { homeFaqs, faqSchema } from '../data/faq';
 
 const products = (await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
@@ -24,7 +26,7 @@ const steps = [
   { title: 'Operate', text: 'Optional care plans keep agents tuned as models, tools and your business change.' },
 ];
 ---
-<Base>
+<Base schema={faqSchema(homeFaqs)}>
   <section class="hero">
     <div class="grid-bg"></div>
     <div class="wrap">
@@ -177,6 +179,18 @@ const steps = [
           <div><b>1</b><span>builder, start to finish</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions people ask first.</h2>
+        <p class="lede">Process, pricing, ownership and data, answered plainly. More in the full FAQ.</p>
+        <div class="btn-row" style="margin-top:28px"><a class="btn btn--ghost" href="/faq/">All questions <Icon name="arrow" /></a></div>
+      </div>
+      <div class="reveal"><FaqList items={homeFaqs} openFirst /></div>
     </div>
   </section>
 
