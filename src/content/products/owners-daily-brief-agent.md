@@ -5,14 +5,19 @@ summary: One short morning briefing that pulls the numbers and to-dos from your 
 priceFrom: 1500
 priceNote: one-time build, optional monthly care plan
 delivery: Live in about 2 weeks
-platforms: [HubSpot, QuickBooks, Google Calendar, Google Business Profile, Slack]
+platforms:
+  - HubSpot
+  - QuickBooks
+  - Google Calendar
+  - Google Business Profile
+  - Slack
 outcomes:
   - Yesterday's results in one message
   - Today's priorities flagged automatically
   - Problems surfaced before they grow
 featured: false
 order: 32
-draft: true
+draft: false
 ---
 
 ## What it does

@@ -5,14 +5,19 @@ summary: Answers calls when your office is closed, separates emergencies from ro
 priceFrom: 3000
 priceNote: setup, then monthly usage and care
 delivery: Live in 2 to 3 weeks
-platforms: [ServiceTitan, Jobber, Housecall Pro, Twilio, SMS]
+platforms:
+  - ServiceTitan
+  - Jobber
+  - Housecall Pro
+  - Twilio
+  - SMS
 outcomes:
   - Every after-hours call answered
   - Emergencies routed to the on-call tech
   - Routine jobs booked for the morning
 featured: false
 order: 33
-draft: true
+draft: false
 ---
 
 ## What it does

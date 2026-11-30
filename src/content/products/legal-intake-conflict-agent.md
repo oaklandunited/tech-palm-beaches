@@ -5,14 +5,19 @@ summary: Screens new inquiries by practice area, gathers the details your confli
 priceFrom: 3500
 priceNote: one-time build, no per-call fees
 delivery: Done for you in 3 to 4 weeks
-platforms: [Clio, MyCase, PracticePanther, Web forms, Email]
+platforms:
+  - Clio
+  - MyCase
+  - PracticePanther
+  - Web forms
+  - Email
 outcomes:
   - Faster response to every potential client
   - Conflict-check data captured before the consult
   - New matters opened without retyping
 featured: false
 order: 22
-draft: true
+draft: false
 ---
 
 ## What it does

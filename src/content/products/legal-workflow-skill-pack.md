@@ -5,14 +5,18 @@ summary: Three custom skills that teach your AI assistant your firm's formats, f
 priceFrom: 1500
 priceNote: pack of 3 skills, more available
 delivery: Delivered in 2 weeks
-platforms: [Claude, ChatGPT, Microsoft Copilot, Agent Skills standard]
+platforms:
+  - Claude
+  - ChatGPT
+  - Microsoft Copilot
+  - Agent Skills standard
 outcomes:
   - Drafts in your firm's format every time
   - Know-how captured from your best people
   - Works across AI platforms, no lock-in
 featured: false
 order: 24
-draft: true
+draft: false
 ---
 
 ## What it does

@@ -5,14 +5,19 @@ summary: Sends polite, escalating reminders on overdue invoices in your voice, k
 priceFrom: 2000
 priceNote: one-time build, optional monthly care plan
 delivery: Live in 2 weeks
-platforms: [QuickBooks, Xero, Gmail, Outlook, Stripe]
+platforms:
+  - QuickBooks
+  - Xero
+  - Gmail
+  - Outlook
+  - Stripe
 outcomes:
   - Overdue invoices followed up on schedule
   - Payment links in every reminder
   - Disputes routed to the right person
 featured: false
 order: 31
-draft: true
+draft: false
 ---
 
 ## What it does

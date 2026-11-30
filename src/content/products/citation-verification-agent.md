@@ -5,14 +5,18 @@ summary: Checks every case, statute and quotation cited in a draft against your 
 priceFrom: 2500
 priceNote: one-time build, optional monthly care plan
 delivery: Done for you in 2 to 3 weeks
-platforms: [Claude, Westlaw or Lexis access, Word, Clio]
+platforms:
+  - Claude
+  - Westlaw or Lexis access
+  - Word
+  - Clio
 outcomes:
   - Every authority checked before a filing goes out
   - Quotes and pin cites matched to the source
   - A dated verification record for each filing
 featured: false
 order: 20
-draft: true
+draft: false
 ---
 
 ## What it does

@@ -5,14 +5,19 @@ summary: A fixed-fee review of the AI agents, MCP connectors and skills your bus
 priceFrom: 1800
 priceNote: fixed fee
 delivery: Report within 10 business days
-platforms: [MCP, Agent Skills, Claude, ChatGPT, Copilot]
+platforms:
+  - MCP
+  - Agent Skills
+  - Claude
+  - ChatGPT
+  - Copilot
 outcomes:
   - Every agent and connector inventoried
   - Over-broad permissions found and reduced
   - Prompt-injection risks tested and documented
 featured: false
 order: 40
-draft: true
+draft: false
 ---
 
 ## What it does

@@ -1,18 +1,21 @@
 ---
 title: AI Decision & Disclosure Readiness
 category: service
-summary: "Readiness for the Colorado and California automated decision rules that apply from January 1, 2027: inventory, notices and human-review workflows, delivered with your counsel."
+summary: 'Readiness for the Colorado and California automated decision rules that apply from January 1, 2027: inventory, notices and human-review workflows, delivered with your counsel.'
 priceFrom: 2900
 priceNote: fixed fee
 delivery: Delivered in 2 to 3 weeks
-platforms: [Inventory, Notices, Workflow design]
+platforms:
+  - Inventory
+  - Notices
+  - Workflow design
 outcomes:
   - Every AI-assisted decision about consumers mapped
   - Notice and review workflows ready to switch on
   - Documentation your counsel can review quickly
 featured: false
 order: 41
-draft: true
+draft: false
 ---
 
 ## What it does

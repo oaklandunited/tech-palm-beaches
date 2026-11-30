@@ -5,14 +5,17 @@ summary: A fixed-fee map of your systems, data flows and handoffs, showing exact
 priceFrom: 2500
 priceNote: fixed fee, credited toward any build
 delivery: Delivered in 2 weeks
-platforms: [Systems map, Architecture, Security plan]
+platforms:
+  - Systems map
+  - Architecture
+  - Security plan
 outcomes:
   - One picture of how your business software connects
   - Ranked list of integrations worth building
   - Security and data-handling plan for each
 featured: false
 order: 30
-draft: true
+draft: false
 ---
 
 ## What it does

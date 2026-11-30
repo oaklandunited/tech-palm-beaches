@@ -5,14 +5,17 @@ summary: A ready-to-adopt AI use policy, tool inventory, vendor checklist and st
 priceFrom: 1950
 priceNote: fixed fee
 delivery: Delivered in 10 business days
-platforms: [Policy, Training, Vendor checklist]
+platforms:
+  - Policy
+  - Training
+  - Vendor checklist
 outcomes:
   - A written AI policy your firm can adopt
   - Every AI tool in use inventoried and assessed
   - Staff trained on what is and is not allowed
 featured: false
 order: 21
-draft: true
+draft: false
 ---
 
 ## What it does

@@ -5,14 +5,20 @@ summary: A secure MCP connector that lets your firm's AI tools and other systems
 priceFrom: 4500
 priceNote: per system, hosting options available
 delivery: Done for you in 3 to 5 weeks
-platforms: [MCP, Clio, MyCase, PracticePanther, Claude, ChatGPT]
+platforms:
+  - MCP
+  - Clio
+  - MyCase
+  - PracticePanther
+  - Claude
+  - ChatGPT
 outcomes:
   - Matter data available to approved AI tools
   - Every lookup and action logged
   - Practice management linked to accounting, phone and email
 featured: false
 order: 23
-draft: true
+draft: false
 ---
 
 ## What it does

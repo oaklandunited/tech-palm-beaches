@@ -1,18 +1,21 @@
 ---
 title: Fractional AI Lead
 category: service
-summary: "A senior AI lead for your business a few days a month: roadmap, governance, vendor decisions and hands-on build hours, without a full-time hire."
+summary: 'A senior AI lead for your business a few days a month: roadmap, governance, vendor decisions and hands-on build hours, without a full-time hire.'
 priceFrom: 2500
 priceNote: per month, 3-month minimum
 delivery: Starts within 2 weeks
-platforms: [Strategy, Governance, Build hours]
+platforms:
+  - Strategy
+  - Governance
+  - Build hours
 outcomes:
   - A living AI roadmap reviewed monthly
   - Every new AI tool vetted before it is adopted
   - Steady progress on builds each month
 featured: false
 order: 42
-draft: true
+draft: false
 ---
 
 ## What it does
