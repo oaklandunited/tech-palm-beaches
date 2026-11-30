@@ -24,6 +24,7 @@ export const nav = [
   { label: 'Services', href: '/services/' },
   { label: 'Where we work', href: '/locations/' },
   { label: 'About', href: '/about/' },
+  { label: 'FAQ', href: '/faq/' },
 ];
 
 export const family = [

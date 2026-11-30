@@ -276,7 +276,7 @@ p { margin: 0 0 1em; }
 
 /* Page hero (inner pages) */
 .page-hero { padding: clamp(56px, 8vw, 104px) 0 clamp(40px, 5vw, 64px); position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-.page-hero .wrap { position: relative; }
+.page-hero .wrap { position: relative; z-index: 1; }
 .crumbs { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); margin-bottom: 22px; }
 .crumbs a { color: var(--text-dim); text-decoration: none; }
 .crumbs a:hover { color: var(--palm); }
@@ -338,3 +338,22 @@ p { margin: 0 0 1em; }
 .go { text-decoration: none; align-self: flex-start; }
 .go svg { width: 14px; height: 14px; flex: none; transition: transform .18s ease; }
 a:hover .go svg, .go:hover svg { transform: translateX(3px); }
+
+/* Code Palm watermark: a faint mark in dark, text-free areas. Hidden on small screens. */
+.page-hero::after,
+.has-watermark::after,
+.cta-band::after {
+  content: ''; position: absolute; pointer-events: none; z-index: 0;
+  background: url('/watermark.svg') no-repeat center / contain;
+  opacity: 0.045;
+}
+.page-hero::after { width: 290px; height: 325px; right: max(-70px, calc((100vw - var(--max)) / 2 - 120px)); top: 50%; transform: translateY(-50%) rotate(-8deg); }
+@media (max-width: 1240px) { .page-hero::after { display: none; } }
+.has-watermark { overflow: hidden; }
+.has-watermark > .wrap { position: relative; z-index: 1; }
+.has-watermark::after { width: 340px; height: 380px; right: max(-30px, calc((100vw - var(--max)) / 2)); top: 48px; transform: rotate(8deg); }
+.cta-band .wrap-inner { z-index: 1; }
+.cta-band::after { width: 260px; height: 290px; right: 48px; top: -36px; transform: rotate(-10deg); opacity: 0.05; }
+@media (max-width: 900px) {
+  .page-hero::after, .has-watermark::after, .cta-band::after { display: none; }
+}

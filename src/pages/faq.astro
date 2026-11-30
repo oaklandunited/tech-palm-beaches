@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqGroups, faqSchema } from '../data/faq';
+const all = faqGroups.flatMap((g) => g.items);
+---
+<Base title="FAQ: Custom AI Agents, Pricing, Data and Security" description="Answers on how Tech Palm Beaches builds custom AI agents, skills and connectors: process, pricing, ownership, data, security, law firms and locations." schema={faqSchema(all)}>
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / FAQ</div>
+      <span class="eyebrow">Questions, answered</span>
+      <h1>Straight answers about <span class="grad">custom AI.</span></h1>
+      <p class="lede">How projects work, what they cost, who owns the result and how your data is handled. Don't see your question? <a href="/contact/">Ask it directly</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="wrap faq-layout">
+      <nav class="faq-nav" aria-label="FAQ topics">
+        <span class="eyebrow">Topics</span>
+        <ul>
+          {faqGroups.map((g) => <li><a href={`#${g.id}`}>{g.title}<span>{g.items.length}</span></a></li>)}
+        </ul>
+      </nav>
+      <div class="faq-groups">
+        {faqGroups.map((g) => (
+          <section class="faq-group" id={g.id} aria-labelledby={`${g.id}-h`}>
+            <h2 id={`${g.id}-h`}>{g.title}</h2>
+            <FaqList items={g.items} />
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Still have a question? Ask the person who builds it." text="A free 30-minute call covers your questions and the work worth automating. No pitch deck, no obligation." />
+
+  <script>
+    // Open the matching answer when someone lands on /faq/#question-id
+    const open = () => {
+      const el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el instanceof HTMLDetailsElement) el.open = true;
+    };
+    open();
+    window.addEventListener('hashchange', open);
+  </script>
+</Base>
+<style>
+  .faq-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .faq-nav { position: sticky; top: 96px; }
+  .faq-nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .faq-nav a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--text-dim); font-size: 0.95rem; }
+  .faq-nav a:hover { color: var(--text); background: rgb(255 255 255 / 0.05); }
+  .faq-nav a span { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.6; }
+  .faq-groups { display: grid; gap: 56px; }
+  .faq-group { scroll-margin-top: 96px; }
+  .faq-group h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: 8px; }
+  @media (max-width: 860px) { .faq-layout { grid-template-columns: 1fr; } .faq-nav { position: static; } .faq-nav ul { display: flex; flex-wrap: wrap; gap: 8px; } .faq-nav a { border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 14px; } }
+</style>

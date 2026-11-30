@@ -15,6 +15,7 @@ Source for **[techpalmbeaches.com](https://techpalmbeaches.com)**: a landing sit
 | Sell a listing online | Create a Stripe Payment Link and paste it as `stripeLink:` in the listing |
 | Hide a listing | Set `draft: true` |
 | Change contact email, regions or brand family | Edit `src/data/site.ts` |
+| Edit FAQ questions and answers | Edit `src/data/faq.ts` (mark `home: true` to show one on the homepage) |
 | Change colours or type | Edit the tokens at the top of `src/styles/global.css` |
 | Publish | Merge or push to `main`. Watch the **Actions** tab |
 
