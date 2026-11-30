@@ -120,15 +120,22 @@ jobs:
       - name: Health check
         if: env.HAS_KEY == 'true'
         run: |
+          # SiteGround can briefly answer 202 right after a deploy (cache warm-up), so retry before failing.
+          check() {
+            path="$1"; expected="$2"; code=""
+            for attempt in 1 2 3 4 5 6; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "https://techpalmbeaches.com$path")
+              echo "$path -> $code (attempt $attempt)"
+              [ "$code" = "$expected" ] && return 0
+              sleep 10
+            done
+            return 1
+          }
           sleep 5
           for path in / /marketplace/ /contact/ /sitemap-index.xml; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "https://techpalmbeaches.com$path")
-            echo "$path -> $code"
-            [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
+            check "$path" 200 || { echo "::error::$path did not return 200"; exit 1; }
           done
-          code=$(curl -s -o /dev/null -w '%{http_code}' https://techpalmbeaches.com/api/contact.php)
-          echo "/api/contact.php (GET) -> $code"
-          [ "$code" = "405" ] || echo "::warning::contact endpoint returned $code (expected 405 on GET)"
+          check /api/contact.php 405 || echo "::warning::contact endpoint did not return 405 on GET"
 
       - name: Remove SSH key
         if: always()
