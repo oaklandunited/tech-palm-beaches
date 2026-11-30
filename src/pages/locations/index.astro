@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { regions } from '../../data/site';
+---
+<Base title="Where We Work: South Florida, Northern California and Remote" description="AI consulting and custom development in person in South Florida and Northern California, and remotely for clients worldwide.">
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Where we work</div>
+      <span class="eyebrow">Where we work</span>
+      <h1>Two coasts in person. <span class="grad">Everywhere</span> remote.</h1>
+      <p class="lede">Choose on-site sessions when being in the room helps, and remote delivery for everything else.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:56px">
+    <div class="wrap grid grid-3">
+      {regions.map((r) => (
+        <a class="card region reveal" href={`/locations/${r.slug}/`}>
+          <div class="icon-tile"><Icon name={r.slug === 'remote' ? 'globe' : 'pin'} /></div>
+          <span class="mode">{r.mode}</span>
+          <h3>{r.name}</h3>
+          <p class="muted" style="margin:0">{r.intro}</p>
+          <ul>{r.areas.slice(0, 4).map((a) => <li>{a}</li>)}</ul>
+          <span class="go" style="margin-top:auto">Learn more <Icon name="arrow" class="si" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

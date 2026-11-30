@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { site, regions } from '../data/site';
+const products = (await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Start a Project" description="Tell us about the work you want an AI agent, skill or tool to take over. Free 30-minute scoping call.">
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Contact</div>
+      <span class="eyebrow">Start a project</span>
+      <h1>Tell us what you’d <span class="grad">hand to an agent.</span></h1>
+      <p class="lede">A few details help us come prepared. We reply within one business day, usually sooner.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="wrap detail">
+      <form class="card form" method="post" action="/api/contact.php" id="contact-form">
+        <div class="row">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120" /></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" /></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" maxlength="160" /></div>
+          <div class="field"><label for="region">Where are you?</label>
+            <select id="region" name="region">
+              {regions.map((r) => <option value={r.slug}>{r.name}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="interest">I’m interested in</label>
+          <select id="interest" name="interest">
+            <option value="call">A free scoping call</option>
+            <option value="custom">A custom build</option>
+            <optgroup label="Marketplace">
+              {products.map((p) => <option value={p.id}>{p.data.title}</option>)}
+            </optgroup>
+            <option value="partner">Agency partnership</option>
+          </select>
+        </div>
+        <div class="field"><label for="message">What should the AI take off your plate?</label>
+          <textarea id="message" name="message" required maxlength="5000" placeholder="e.g. We get 40 inquiries a week and answer them by hand. Half are not a fit..."></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+        <input type="hidden" name="ts" id="ts" />
+        <button class="btn" type="submit" style="justify-self:start">Send <Icon name="arrow" /></button>
+        <p class="muted" style="font-size:.85rem;margin:0">By sending this form you agree to our <a href="/privacy/">privacy policy</a>. No spam, ever.</p>
+      </form>
+
+      <aside class="buybox" style="display:grid;gap:18px">
+        <div class="card">
+          <div class="icon-tile"><Icon name="chat" /></div>
+          <h3>Prefer email?</h3>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        {site.bookingUrl && (
+          <div class="card">
+            <div class="icon-tile icon-tile--lagoon"><Icon name="compass" /></div>
+            <h3>Book directly</h3>
+            <p><a href={site.bookingUrl} rel="noopener">Pick a time for a scoping call</a></p>
+          </div>
+        )}
+        <div class="card">
+          <div class="icon-tile icon-tile--sun"><Icon name="pin" /></div>
+          <h3>On site or remote</h3>
+          <p>In person in South Florida and Northern California. Remote everywhere else.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const set = (id: string, v: string | null) => {
+      const el = document.getElementById(id) as HTMLSelectElement | null;
+      if (el && v && [...el.options].some((o) => o.value === v)) el.value = v;
+    };
+    set('interest', params.get('interest'));
+    set('region', params.get('region'));
+    const ts = document.getElementById('ts') as HTMLInputElement | null;
+    if (ts) ts.value = String(Math.floor(Date.now() / 1000));
+  </script>
+</Base>

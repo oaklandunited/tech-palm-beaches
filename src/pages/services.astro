@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const engagements = [
+  { icon: 'compass', tone: '', name: 'Scoping call', price: 'Free', text: 'Thirty minutes to map the work worth automating, rule out what is not, and agree on a next step.', items: ['Your top time-sinks identified', 'Honest fit assessment', 'Ballpark cost and timeline'] },
+  { icon: 'layers', tone: 'icon-tile--lagoon', name: 'AI Opportunity Audit', price: 'Fixed fee', text: 'A structured review of your workflows that ends in a ranked, costed roadmap you can act on.', items: ['Discovery workshop', 'Written roadmap with ROI estimates', 'Fee credited toward a build'], href: '/marketplace/ai-readiness-audit/' },
+  { icon: 'code', tone: 'icon-tile--sun', name: 'Build sprint', price: 'Fixed quote', text: 'Design, build and launch of a specific agent, skill set, connector or tool, scoped before any work starts.', items: ['Built in your accounts', 'Tested on your real data', 'Runbook and training'] },
+  { icon: 'shield', tone: 'icon-tile--coral', name: 'AI operations care plan', price: 'Monthly', text: 'Ongoing tuning, monitoring and small improvements so your agents keep up with new models and your business.', items: ['Monitoring and fixes', 'Model and prompt upgrades', 'Priority support'] },
+];
+const capabilities = [
+  { icon: 'agent', title: 'Agent design and development', text: 'Single agents and multi-step workflows with tool use, memory and human approval checkpoints.' },
+  { icon: 'skill', title: 'Skills and prompt systems', text: 'Claude skills, custom GPTs, system prompts and evaluation sets that make output consistent.' },
+  { icon: 'integration', title: 'MCP servers and APIs', text: 'Secure connectors to CRMs, databases, document stores and industry software.' },
+  { icon: 'tool', title: 'Custom AI tools and web apps', text: 'Focused internal tools and client-facing apps with clean, maintainable code.' },
+  { icon: 'book', title: 'Training and enablement', text: 'Workshops that get your team using AI well, on site or remote.' },
+  { icon: 'scale', title: 'Responsible AI and compliance', text: 'Data-flow documentation, access controls and review steps for regulated work.' },
+];
+---
+<Base title="Services: AI Consulting and Custom Development" description="AI consulting and custom development: scoping, opportunity audits, build sprints for agents, skills and MCP connectors, and ongoing AI operations care plans.">
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Services</div>
+      <span class="eyebrow">Consulting and development</span>
+      <h1>Strategy when you need it. <span class="grad">Shipping</span> always.</h1>
+      <p class="lede">Engagements are designed to get something useful running quickly, then grow from evidence rather than hype.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Ways to work together</span><h2>Four engagement types</h2></div></div>
+      <div class="grid grid-4">
+        {engagements.map((e) => (
+          <div class="card reveal" style="display:flex;flex-direction:column">
+            <div class={`icon-tile ${e.tone}`}><Icon name={e.icon} /></div>
+            <span class="mono muted" style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase">{e.price}</span>
+            <h3 style="margin-top:6px">{e.name}</h3>
+            <p>{e.text}</p>
+            <ul class="checklist" style="margin-top:18px;gap:10px;font-size:.94rem;flex:1">
+              {e.items.map((i) => <li><Icon name="check" /><span>{i}</span></li>)}
+            </ul>
+            {e.href && <a class="go" style="margin-top:18px" href={e.href}>Details <Icon name="arrow" class="si" /></a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Capabilities</span><h2>What we bring to a build</h2></div></div>
+      <div class="grid grid-3">
+        {capabilities.map((c) => (
+          <div class="card reveal">
+            <div class="icon-tile"><Icon name={c.icon} /></div>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">For agencies and consultancies</span>
+        <h2>White-label AI builds for your clients.</h2>
+        <p class="lede">Web, marketing and IT firms can bring us in behind the scenes to scope and build custom agents and tools under their own brand.</p>
+        <a class="btn btn--ghost" href="/contact/?interest=partner">Partner with us <Icon name="arrow" /></a>
+      </div>
+      <div class="card reveal">
+        <ul class="checklist" style="margin:0">
+          <li><Icon name="check" /><span>Discovery support on your sales calls</span></li>
+          <li><Icon name="check" /><span>Fixed wholesale quotes, your margin on top</span></li>
+          <li><Icon name="check" /><span>Documentation written for your client</span></li>
+          <li><Icon name="check" /><span>Referral option if you prefer not to resell</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

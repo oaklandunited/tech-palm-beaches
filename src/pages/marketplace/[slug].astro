@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getCollection, render } from 'astro:content';
+import { categories, site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft);
+  return products.map((product) => ({ params: { slug: product.id }, props: { product, all: products } }));
+}
+
+const { product, all } = Astro.props;
+const d = product.data;
+const { Content } = await render(product);
+const cat = categories[d.category];
+const related = all
+  .filter((p) => p.id !== product.id)
+  .sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category) || a.data.order - b.data.order)
+  .slice(0, 3);
+const requestHref = `/contact/?interest=${encodeURIComponent(product.id)}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': d.category === 'service' ? 'Service' : 'Product',
+  name: d.title,
+  description: d.summary,
+  url: `${site.url}/marketplace/${product.id}/`,
+  brand: { '@type': 'Brand', name: site.name },
+  ...(d.category === 'service' ? { provider: { '@id': `${site.url}/#org` } } : {}),
+  ...(d.priceFrom
+    ? { offers: { '@type': 'Offer', price: d.priceFrom, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: d.stripeLink ?? `${site.url}${requestHref}` } }
+    : {}),
+};
+---
+<Base title={d.title} description={d.summary} schema={schema}>
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / <a href="/marketplace/">Marketplace</a> / <a href={`/marketplace/?type=${d.category}`}>{cat.label}</a></div>
+      <span class={`tag tag--${d.category}`}>{cat.label.replace(/s$/, '')}</span>
+      <h1 style="margin-top:18px;max-width:18ch">{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="wrap detail">
+      <div>
+        {d.outcomes.length > 0 && (
+          <div class="grid grid-3" style="margin-bottom:48px">
+            {d.outcomes.map((o, i) => (
+              <div class="card" style="padding:22px">
+                <div class={`icon-tile ${['', 'icon-tile--lagoon', 'icon-tile--sun'][i % 3]}`} style="width:38px;height:38px;margin-bottom:14px"><Icon name="check" /></div>
+                <p style="color:var(--text);margin:0;font-weight:500">{o}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        <article class="prose"><Content /></article>
+      </div>
+
+      <aside class="card buybox">
+        <div class="price">
+          {d.priceFrom ? <><small>Starting at</small>${d.priceFrom.toLocaleString('en-US')}</> : <><small>Pricing</small>Custom quote</>}
+        </div>
+        {d.priceNote && <p class="muted" style="margin:0;font-size:.9rem">{d.priceNote}</p>}
+        <dl>
+          <div><dt>Delivery</dt><dd>{d.delivery}</dd></div>
+          {d.platforms.length > 0 && <div><dt>Works with</dt><dd><div class="chips" style="margin-top:4px">{d.platforms.map((p) => <span class="chip">{p}</span>)}</div></dd></div>}
+          <div><dt>Available</dt><dd>South Florida, Northern California, remote worldwide</dd></div>
+        </dl>
+        <div style="display:grid;gap:10px">
+          {d.stripeLink ? (
+            <>
+              <a class="btn" href={d.stripeLink} rel="noopener">Buy now <Icon name="cart" /></a>
+              <a class="btn btn--ghost" href={requestHref}>Ask a question first</a>
+            </>
+          ) : (
+            <>
+              <a class="btn" href={requestHref}>Request this build <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href="/contact/?interest=call">Book a scoping call</a>
+            </>
+          )}
+        </div>
+        <p class="fine">{d.stripeLink ? 'Secure checkout by Stripe. We will reach out within one business day to start onboarding.' : 'Every build is scoped to your tools and data first. You get a fixed quote before any work starts.'}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Keep exploring</span><h2>Related builds</h2></div>
+        <a class="btn btn--ghost" href="/marketplace/">All listings <Icon name="arrow" /></a></div>
+      <div class="grid grid-3">{related.map((p) => <ProductCard product={p} />)}</div>
+    </div>
+  </section>
+</Base>

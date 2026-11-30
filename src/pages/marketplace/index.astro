@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { categories, site } from '../../data/site';
+
+const products = (await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+const counts = Object.fromEntries(
+  Object.keys(categories).map((k) => [k, products.filter((p) => p.data.category === k).length]),
+);
+const usedCats = Object.entries(categories).filter(([k]) => counts[k] > 0);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${site.name} Marketplace`,
+  itemListElement: products.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `${site.url}/marketplace/${p.id}/`,
+    name: p.data.title,
+  })),
+};
+---
+<Base title="Marketplace: AI Agents, Skills, Connectors and Tools" description="Browse ready-to-adapt AI agents, Claude skills, MCP connectors and custom tools. Buy online or request a version built for your business." schema={schema}>
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Marketplace</div>
+      <span class="eyebrow">Marketplace</span>
+      <h1>AI that is <span class="grad">ready to work.</span></h1>
+      <p class="lede">Tested blueprints for the jobs businesses automate most. Every listing can be bought as-is where it makes sense, or tailored to your tools, data and voice.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:48px">
+    <div class="wrap">
+      <div class="filters" role="toolbar" aria-label="Filter by category">
+        <button class="filter" aria-pressed="true" data-filter="all">All<span class="n">{products.length}</span></button>
+        {usedCats.map(([k, c]) => (
+          <button class="filter" aria-pressed="false" data-filter={k}>{c.label}<span class="n">{counts[k]}</span></button>
+        ))}
+      </div>
+      <p class="muted" id="cat-blurb" style="margin:-12px 0 28px;min-height:1.6em"></p>
+      <div class="grid grid-3" id="catalog">
+        {products.map((p) => <ProductCard product={p} />)}
+      </div>
+
+      <div class="card" style="margin-top:48px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div style="display:flex;gap:18px;align-items:center">
+          <div class="icon-tile icon-tile--sun" style="margin:0"><Icon name="spark" /></div>
+          <div>
+            <h3 style="margin:0 0 4px">Don’t see what you need?</h3>
+            <p style="margin:0">Most of our work is custom. Describe the job and we will scope it.</p>
+          </div>
+        </div>
+        <a class="btn" href="/contact/?interest=custom">Request a custom build <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <script define:vars={{ blurbs: Object.fromEntries(Object.entries(categories).map(([k, c]) => [k, c.blurb])) }}>
+    const buttons = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('#catalog [data-category]');
+    const blurb = document.getElementById('cat-blurb');
+    function apply(f) {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+      cards.forEach((c) => {
+        if (f === 'all' || c.dataset.category === f) c.removeAttribute('data-hidden');
+        else c.setAttribute('data-hidden', '');
+        c.classList.add('in');
+      });
+      blurb.textContent = f === 'all' ? '' : blurbs[f];
+      const url = new URL(location.href);
+      if (f === 'all') url.searchParams.delete('type'); else url.searchParams.set('type', f);
+      history.replaceState(null, '', url);
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
+    const initial = new URLSearchParams(location.search).get('type');
+    if (initial && blurbs[initial]) apply(initial);
+  </script>
+</Base>

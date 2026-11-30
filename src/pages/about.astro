@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, family } from '../data/site';
+const values = [
+  { icon: 'chat', title: 'Plain English', text: 'You will always understand what is being built, what it costs and what could go wrong.' },
+  { icon: 'shield', title: 'Guardrails first', text: 'Least-privilege access, human approval steps and logs are part of every build, not extras.' },
+  { icon: 'code', title: 'You own it', text: 'Code in your repositories, skills in your accounts, and documentation good enough to hand to anyone.' },
+];
+---
+<Base title="About" description={`${site.name} is a custom AI development studio led by ${site.founder}, with ${site.founderCredential}.`}>
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / About</div>
+      <span class="eyebrow">About</span>
+      <h1 style="max-width:17ch">A small studio for <span class="grad">serious AI work.</span></h1>
+      <p class="lede">Tech Palm Beaches exists for the projects that off-the-shelf AI cannot handle: the agent that needs to understand your process, the connector to a system nobody else supports, the skill that captures how your best people think.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="wrap split" style="align-items:start">
+      <div class="prose reveal">
+        <h2 style="margin-top:0">Led by {site.founder}</h2>
+        <p>{site.founder} brings {site.founderCredential}. That combination shapes how we build: technically ambitious, but always with an eye on confidentiality, accountability and what happens when something goes wrong.</p>
+        <p>Before focusing on custom AI, Gregg spent decades building websites, systems and integrations for small and mid-sized businesses. Tech Palm Beaches is where that experience meets today’s agent and model tooling.</p>
+        <p>We work with businesses directly, and as the specialist AI build partner for our sister agencies.</p>
+      </div>
+      <div class="card reveal">
+        <span class="eyebrow">The Capitol CoDesign family</span>
+        <ul class="checklist" style="margin-top:8px">
+          {family.map((f) => <li><Icon name="check" /><span><a href={f.url} rel="noopener"><strong>{f.name}</strong></a><br /><span class="muted">{f.role}</span></span></li>)}
+          <li><Icon name="check" /><span><strong>Tech Palm Beaches</strong><br /><span class="muted">Custom AI agents, skills, connectors and tools</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">How we work</span><h2>Three promises on every project</h2></div></div>
+      <div class="grid grid-3">
+        {values.map((v) => <div class="card reveal"><div class="icon-tile"><Icon name={v.icon} /></div><h3>{v.title}</h3><p>{v.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

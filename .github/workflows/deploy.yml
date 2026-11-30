@@ -1,0 +1,135 @@
+name: Build & deploy to SiteGround
+
+# Every push to main builds the site and publishes it to SiteGround.
+# Pull requests only build (a safety check), they never deploy.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      prune:
+        description: "DELETE files on the server that are not in this build (e.g. a placeholder or old WordPress). Back up public_html first!"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-techpalmbeaches
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build (Astro)
+        run: npm run build
+
+      - name: Lint PHP endpoints
+        run: for f in dist/api/*.php; do php -l "$f"; done
+
+      - name: Upload build
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true # keeps .htaccess
+          retention-days: 14
+
+  deploy:
+    name: Sync to SiteGround
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://techpalmbeaches.com
+    env:
+      HAS_KEY: ${{ secrets.SITEGROUND_SSH_KEY != '' && secrets.SITEGROUND_HOST != '' }}
+    steps:
+      - name: Skip if deploy secrets are not configured yet
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::SiteGround secrets not set, so the build passed but nothing was deployed. See docs/deployment.md."
+
+      - name: Download build
+        if: env.HAS_KEY == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+
+      - name: Prepare SSH key
+        if: env.HAS_KEY == 'true'
+        env:
+          SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.SITEGROUND_SSH_PASSPHRASE }}
+          SSH_HOST: ${{ secrets.SITEGROUND_HOST }}
+          SSH_PORT: ${{ secrets.SITEGROUND_PORT || '18765' }}
+          KNOWN_HOSTS: ${{ secrets.SITEGROUND_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          if [ -n "$SSH_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$SSH_PASSPHRASE" -N "" -f ~/.ssh/id_deploy > /dev/null
+          fi
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::SITEGROUND_KNOWN_HOSTS is not set; trusting the host key on first use."
+            ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy via rsync
+        if: env.HAS_KEY == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SITEGROUND_HOST }}
+          SSH_USER: ${{ secrets.SITEGROUND_USERNAME }}
+          SSH_PORT: ${{ secrets.SITEGROUND_PORT || '18765' }}
+          TARGET: ${{ secrets.TPB_TARGET_PATH || '/home/customer/www/techpalmbeaches.com/public_html/' }}
+          PRUNE: ${{ github.event_name == 'workflow_dispatch' && inputs.prune }}
+        run: |
+          DELETE_FLAG=""
+          if [ "$PRUNE" = "true" ]; then
+            echo "::warning::Prune enabled: server files not in this build will be deleted."
+            DELETE_FLAG="--delete"
+          fi
+          # Excluded paths are never uploaded and, with --delete, never removed from the server.
+          rsync -rlzvc $DELETE_FLAG \
+            --exclude '/api/config.php' \
+            --exclude 'php_errorlog' --exclude 'error_log' --exclude '*.log' \
+            --exclude '/.well-known/' --exclude '/cgi-bin/' --exclude '.user.ini' \
+            -e "ssh -i ~/.ssh/id_deploy -p $SSH_PORT -o StrictHostKeyChecking=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:$TARGET"
+
+      - name: Health check
+        if: env.HAS_KEY == 'true'
+        run: |
+          sleep 5
+          for path in / /marketplace/ /contact/ /sitemap-index.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://techpalmbeaches.com$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
+          done
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://techpalmbeaches.com/api/contact.php)
+          echo "/api/contact.php (GET) -> $code"
+          [ "$code" = "405" ] || echo "::warning::contact endpoint returned $code (expected 405 on GET)"
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/id_deploy

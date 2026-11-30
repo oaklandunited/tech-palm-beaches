@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { regions, site, type Region } from '../../data/site';
+
+export function getStaticPaths() {
+  return regions.map((r) => ({ params: { region: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Region };
+const products = (await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const others = regions.filter((x) => x.slug !== r.slug);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: r.headline,
+  serviceType: 'AI consulting and custom AI development',
+  provider: { '@id': `${site.url}/#org` },
+  areaServed: r.slug === 'remote' ? 'Worldwide' : r.areas.map((a) => ({ '@type': 'Place', name: a })),
+};
+---
+<Base title={r.headline} description={`${r.intro} Custom AI agents, Claude skills, MCP connectors and tools.`} schema={schema}>
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / <a href="/locations/">Where we work</a> / {r.name}</div>
+      <span class="eyebrow">{r.mode}</span>
+      <h1 style="max-width:16ch">{r.headline}</h1>
+      <p class="lede">{r.intro}</p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn" href={`/contact/?region=${r.slug}`}>Start a project <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">How it works here</span>
+        <h2>{r.slug === 'remote' ? 'Built remotely, built properly.' : `Working with ${r.name} clients`}</h2>
+        <ul class="checklist">{r.points.map((p) => <li><Icon name="check" /><span>{p}</span></li>)}</ul>
+      </div>
+      <div class="card reveal">
+        <h3>{r.slug === 'remote' ? 'Clients in' : 'Areas we serve'}</h3>
+        <div class="chips" style="margin-top:14px">{r.areas.map((a) => <span class="chip" style="font-size:.85rem;padding:7px 11px">{a}</span>)}</div>
+        <p style="margin-top:22px">Not listed? {r.slug === 'remote' ? 'If you have an internet connection, we can work together.' : 'Get in touch. Travel for larger engagements can be arranged.'}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Popular with {r.name} clients</span><h2>Start from a proven build</h2></div>
+        <a class="btn btn--ghost" href="/marketplace/">Full marketplace <Icon name="arrow" /></a></div>
+      <div class="grid grid-3">{products.map((p) => <ProductCard product={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section--tight"><div class="wrap">
+    <p class="muted">Also serving: {others.map((o, i) => <><a href={`/locations/${o.slug}/`}>{o.name}</a>{i < others.length - 1 ? ' · ' : ''}</>)}</p>
+  </div></section>
+  <CtaBand />
+</Base>

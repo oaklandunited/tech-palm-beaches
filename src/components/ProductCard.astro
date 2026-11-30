@@ -1,0 +1,21 @@
+---
+import { categories } from '../data/site';
+import Icon from './Icon.astro';
+const { product } = Astro.props;
+const d = product.data;
+---
+<a class="card product reveal" href={`/marketplace/${product.id}/`} data-category={d.category}>
+  <div class="product-top">
+    <span class={`tag tag--${d.category}`}>{categories[d.category as keyof typeof categories].label.replace(/s$/, '')}</span>
+    {d.stripeLink ? <span class="chip">Buy online</span> : <span class="chip">Built to order</span>}
+  </div>
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+  {d.platforms.length > 0 && <div class="chips">{d.platforms.slice(0, 4).map((p: string) => <span class="chip">{p}</span>)}</div>}
+  <div class="product-foot">
+    <div class="price">
+      {d.priceFrom ? <><small>From</small>${d.priceFrom.toLocaleString('en-US')}</> : <><small>Pricing</small>Custom quote</>}
+    </div>
+    <span class="go">View <Icon name="arrow" class="i" /></span>
+  </div>
+</a>

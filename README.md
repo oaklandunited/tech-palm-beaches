@@ -1,0 +1,48 @@
+# Tech Palm Beaches
+
+Source for **[techpalmbeaches.com](https://techpalmbeaches.com)**: a landing site and marketplace for custom AI agents, skills, MCP connectors and tools. Consulting in South Florida and Northern California, remote worldwide. Part of the Capitol CoDesign family alongside Web Palm Beaches and Grand Strand Digital.
+
+- **Stack:** [Astro](https://astro.build) static site, plain CSS, one small PHP endpoint for the contact form
+- **Hosting:** SiteGround (`public_html` for techpalmbeaches.com)
+- **Deploys:** every push to `main` builds and publishes automatically via GitHub Actions
+
+## Everyday tasks
+
+| I want to... | Do this |
+|---|---|
+| Add a marketplace listing | Copy `docs/product-template.md` to `src/content/products/<url-slug>.md`, fill it in, push |
+| Sell a listing online | Create a Stripe Payment Link and paste it as `stripeLink:` in the listing |
+| Hide a listing | Set `draft: true` |
+| Change contact email, regions or brand family | Edit `src/data/site.ts` |
+| Change colours or type | Edit the tokens at the top of `src/styles/global.css` |
+| Publish | Merge or push to `main`. Watch the **Actions** tab |
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # outputs dist/
+```
+
+Requires Node 22 (see `.nvmrc`).
+
+## Project layout
+
+```
+src/
+  content/products/   one Markdown file per marketplace listing
+  content.config.ts   listing fields and validation
+  data/site.ts        site name, email, nav, regions, sister brands
+  layouts/Base.astro  <head>, SEO, schema.org, header, footer
+  components/         Header, Footer, ProductCard, CtaBand, Icon, Logo
+  pages/              routes (marketplace/[slug], locations/[region], ...)
+  styles/global.css   design system
+public/
+  .htaccess           HTTPS, trailing slashes, security and cache headers
+  api/contact.php     contact form mailer (reads api/config.php on the server)
+.github/workflows/deploy.yml   build + rsync to SiteGround
+docs/                deployment setup, listing template, roadmap
+```
+
+See `AGENTS.md` for conventions that AI assistants should follow, and `docs/deployment.md` for the one-time SiteGround setup.

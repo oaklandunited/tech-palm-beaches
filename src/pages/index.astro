@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { regions, site } from '../data/site';
+
+const products = (await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+const featured = products.filter((p) => p.data.featured).slice(0, 3);
+const shown = featured.length >= 3 ? featured : products.slice(0, 3);
+
+const builds = [
+  { icon: 'agent', tone: '', title: 'AI agents', text: 'Workers that take a goal, use your tools and report back: lead intake, follow-up, research, scheduling, back-office triage.' },
+  { icon: 'skill', tone: 'icon-tile--lagoon', title: 'Claude & GPT skills', text: 'Your SOPs, voice and judgment packaged so every teammate gets expert-level output from the assistant they already use.' },
+  { icon: 'integration', tone: 'icon-tile--sun', title: 'MCP connectors', text: 'Secure bridges between AI and the systems it cannot reach today: your CRM, database, industry software or internal API.' },
+  { icon: 'tool', tone: 'icon-tile--coral', title: 'Custom tools', text: 'Focused apps that do one job well, like document extraction, review replies, estimate drafting or reporting.' },
+];
+const steps = [
+  { title: 'Scope', text: 'A free call to find the work worth automating and agree on what success looks like.' },
+  { title: 'Build', text: 'Short sprints in your accounts, tested on your real data before anything goes live.' },
+  { title: 'Launch', text: 'Human-in-the-loop first, then more autonomy as trust is earned. Your team is trained.' },
+  { title: 'Operate', text: 'Optional care plans keep agents tuned as models, tools and your business change.' },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Custom AI development studio</span>
+        <h1>We build the <span class="grad">AI agents, skills and tools</span> your business is missing.</h1>
+        <p class="lede">{site.tagline} Consulting and hands-on development in South Florida and Northern California, delivered remotely anywhere in the world.</p>
+        <div class="btn-row">
+          <a class="btn" href="/contact/">Start a project <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="/marketplace/">Browse the marketplace</a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="dot"></i>South Florida</span>
+          <span><i class="dot dot--lagoon"></i>Northern California</span>
+          <span><i class="dot dot--sun"></i>Remote, worldwide</span>
+        </div>
+      </div>
+      <div class="terminal" role="img" aria-label="Example: an AI agent triaging leads and booking calls">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>tpb ~ agents/lead-intake</span></div>
+        <div class="terminal-body">
+          <span class="l" style="animation-delay:.2s"><span class="p">$</span> tpb run lead-intake --since 8am</span>
+          <span class="l d" style="animation-delay:.6s">connected: gmail · calendar · hubspot</span>
+          <span class="l" style="animation-delay:1s"><span class="c">→</span> 14 new inquiries read</span>
+          <span class="l" style="animation-delay:1.4s"><span class="c">→</span> 9 qualified, 5 politely declined</span>
+          <span class="l" style="animation-delay:1.8s"><span class="c">→</span> replies sent in your voice</span>
+          <span class="l" style="animation-delay:2.2s"><span class="s">★</span> 3 discovery calls booked</span>
+          <span class="l" style="animation-delay:2.6s"><span class="p">✓</span> logged to CRM · summary sent to Slack</span>
+          <span class="l" style="animation-delay:3s"><span class="p">$</span> <span class="cursor"></span></span>
+        </div>
+        <div class="terminal-foot">
+          <div><b>4 min</b><small>avg. reply</small></div>
+          <div><b>0</b><small>leads missed</small></div>
+          <div><b>6 hrs</b><small>saved / week</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">What we build</span>
+          <h2>Not another chatbot. Software that does the work.</h2>
+          <p class="lede">Every build is designed around one of your real workflows, connected to the tools you already pay for, and handed over with documentation your team can run with.</p>
+        </div>
+      </div>
+      <div class="grid grid-4">
+        {builds.map((b) => (
+          <div class="card reveal">
+            <div class={`icon-tile ${b.tone}`}><Icon name={b.icon} /></div>
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Marketplace</span>
+          <h2>Proven builds, ready to adapt to you.</h2>
+          <p class="lede">Start from a tested blueprint instead of a blank page. Buy online where it makes sense, or request a version tailored to your business.</p>
+        </div>
+        <a class="btn btn--ghost" href="/marketplace/">See all {products.length} listings <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid-3">
+        {shown.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">How it works</span>
+          <h2>From idea to a working agent in weeks.</h2>
+          <p class="lede">A builder-led process with no hand-offs to a junior team. You always know what is being built, why, and what it will cost.</p>
+        </div>
+        <a class="btn btn--ghost" href="/services/">Services and engagements <Icon name="arrow" /></a>
+      </div>
+      <div class="steps reveal">
+        {steps.map((s) => <div class="step"><h3>{s.title}</h3><p>{s.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Where we work</span>
+          <h2>On site in two regions. Remote everywhere.</h2>
+          <p class="lede">Kick off in person when it helps, build remotely when it does not. Same process and the same standards wherever you are.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {regions.map((r, i) => (
+          <a class="card region reveal" href={`/locations/${r.slug}/`}>
+            <div class="region-art" aria-hidden="true">
+              <svg viewBox="0 0 400 120" preserveAspectRatio="none" width="100%" height="120">
+                <defs>
+                  <linearGradient id={`rg${i}`} x1="0" x2="1">
+                    <stop offset="0" stop-color={['#3DDC97', '#3CC8DB', '#FFB547'][i]} stop-opacity=".35" />
+                    <stop offset="1" stop-color={['#3CC8DB', '#B9A6FF', '#FF7A59'][i]} stop-opacity=".1" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="120" fill={`url(#rg${i})`} />
+                {Array.from({ length: 9 }).map((_, k) => (
+                  <path d={`M0 ${30 + k * 11} Q 100 ${18 + k * 11 + (i * 6)} 200 ${30 + k * 11} T 400 ${28 + k * 11}`} stroke="rgba(255,255,255,0.12)" fill="none" />
+                ))}
+                <circle cx={[110, 260, 330][i]} cy={[60, 48, 72][i]} r="6" fill={['#3DDC97', '#3CC8DB', '#FFB547'][i]} />
+                <circle cx={[110, 260, 330][i]} cy={[60, 48, 72][i]} r="16" fill="none" stroke={['#3DDC97', '#3CC8DB', '#FFB547'][i]} stroke-opacity=".4" />
+              </svg>
+            </div>
+            <span class="mode">{r.mode}</span>
+            <h3>{r.name}</h3>
+            <p class="muted" style="margin:0">{r.short}</p>
+            <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Who you work with</span>
+        <h2>A builder who understands the business side.</h2>
+        <p class="lede">Tech Palm Beaches is led by {site.founder}, with {site.founderCredential}. That mix matters when an agent touches client data, contracts or regulated workflows.</p>
+        <ul class="checklist">
+          <li><Icon name="check" /><span><strong>You talk to the person building it.</strong> No account managers, no offshore relay.</span></li>
+          <li><Icon name="check" /><span><strong>Guardrails by design.</strong> Scoped access, human approval steps and audit logs are standard.</span></li>
+          <li><Icon name="check" /><span><strong>You own the work.</strong> Code in your GitHub, skills in your accounts, documentation included.</span></li>
+        </ul>
+        <div class="btn-row" style="margin-top:32px"><a class="btn btn--ghost" href="/about/">About Tech Palm Beaches <Icon name="arrow" /></a></div>
+      </div>
+      <div class="quote-card reveal">
+        <span class="eyebrow">Our principle</span>
+        <blockquote>The best AI project is the one your team forgets is there, because the work simply gets done.</blockquote>
+        <div class="stats stats--2" style="margin-top:36px">
+          <div><b>30</b><span>years in tech and law</span></div>
+          <div><b>3</b><span>regions served</span></div>
+          <div><b>100%</b><span>client-owned code</span></div>
+          <div><b>1</b><span>builder, start to finish</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

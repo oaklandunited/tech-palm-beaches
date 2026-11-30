@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy Policy" description={`How ${site.name} handles information you share with us.`}>
+  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Privacy</div><h1>Privacy policy</h1><p class="lede">Last updated November 30, 2026.</p></div></section>
+  <section class="section" style="padding-top:48px"><div class="wrap prose">
+    <p><strong>Draft for review before launch.</strong></p>
+    <h2>What we collect</h2>
+    <p>When you use our contact form we receive the details you enter: name, email, company, region and message. If you buy through a Stripe Payment Link, Stripe processes your payment details; we receive the order and contact information Stripe shares with us, never your full card number.</p>
+    <h2>How we use it</h2>
+    <p>To reply to you, scope and deliver work you request, and send related project communication. We do not sell personal information or add you to marketing lists without consent.</p>
+    <h2>Client data in AI builds</h2>
+    <p>Data you share during an engagement is used only to build and operate what you engaged us for, under the access you grant, and can be removed at the end of the engagement on request.</p>
+    <h2>Hosting</h2>
+    <p>This site is hosted on SiteGround. Fonts are served from our own server; no third-party trackers are loaded.</p>
+    <h2>Contact</h2>
+    <p>Questions or requests: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </div></section>
+</Base>

@@ -1,0 +1,104 @@
+// Central site settings. Edit here; every page reads from this file.
+
+export const site = {
+  name: 'Tech Palm Beaches',
+  domain: 'techpalmbeaches.com',
+  url: 'https://techpalmbeaches.com',
+  tagline: 'Custom AI agents, skills and tools, built for the way your business actually works.',
+  description:
+    'Tech Palm Beaches designs and builds custom AI agents, Claude and ChatGPT skills, MCP connectors and automation tools. Consulting in South Florida and Northern California, delivered remotely worldwide.',
+  founder: 'Gregg Maynard',
+  founderCredential: '30 years in technology and the legal field',
+  // TODO(launch): set the public inbox and phone before going live.
+  email: 'hello@techpalmbeaches.com',
+  phone: '',
+  bookingUrl: '', // e.g. a Calendly or Cal.com link. Empty = use the contact form.
+  social: {
+    linkedin: '',
+    github: 'https://github.com/oaklandunited',
+  },
+};
+
+export const nav = [
+  { label: 'Marketplace', href: '/marketplace/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Where we work', href: '/locations/' },
+  { label: 'About', href: '/about/' },
+];
+
+export const family = [
+  { name: 'Capitol CoDesign', url: 'https://capitolcodesign.com', role: 'Parent studio' },
+  { name: 'Web Palm Beaches', url: 'https://webpalmbeaches.com', role: 'Web, SEO and AI for Palm Beach County' },
+  { name: 'Grand Strand Digital', url: 'https://grandstranddigital.com', role: 'Web, SEO and AI for the Grand Strand' },
+];
+
+export type Region = {
+  slug: string;
+  name: string;
+  short: string;
+  mode: 'In person + remote' | 'Remote';
+  headline: string;
+  intro: string;
+  areas: string[];
+  points: string[];
+  lat?: number;
+  lng?: number;
+};
+
+export const regions: Region[] = [
+  {
+    slug: 'south-florida',
+    name: 'South Florida',
+    short: 'Palm Beach, Broward and Miami-Dade',
+    mode: 'In person + remote',
+    headline: 'Custom AI development in South Florida',
+    intro:
+      'Home base. On-site discovery workshops, team training and build sessions across Palm Beach County and the wider South Florida region.',
+    areas: ['West Palm Beach', 'Boca Raton', 'Delray Beach', 'Jupiter', 'Lake Worth Beach', 'Fort Lauderdale', 'Miami'],
+    points: [
+      'In-person discovery workshop at your office',
+      'Hands-on team training for the tools we build',
+      'Same-week support visits during rollout',
+    ],
+  },
+  {
+    slug: 'northern-california',
+    name: 'Northern California',
+    short: 'Bay Area and beyond',
+    mode: 'In person + remote',
+    headline: 'Custom AI development in Northern California',
+    intro:
+      'Scheduled on-site engagements in Northern California for teams that want a builder in the room for kickoff, workshops and launch.',
+    areas: ['San Francisco Bay Area', 'Oakland and the East Bay', 'Silicon Valley', 'Sacramento'],
+    points: [
+      'On-site kickoff and process mapping, by appointment',
+      'Remote build sprints between visits',
+      'Pacific-time working hours available',
+    ],
+  },
+  {
+    slug: 'remote',
+    name: 'Remote, worldwide',
+    short: 'Anywhere with a good connection',
+    mode: 'Remote',
+    headline: 'Remote AI agent and tool development, worldwide',
+    intro:
+      'Most of the build happens in code and in your accounts, so location is optional. Remote clients get the same process, the same documentation and the same handoff.',
+    areas: ['United States', 'Canada', 'UK and Europe', 'Caribbean', 'Latin America', 'Asia-Pacific'],
+    points: [
+      'Async-first collaboration with recorded walkthroughs',
+      'Secure, scoped access to your systems',
+      'Overlap hours agreed at kickoff',
+    ],
+  },
+];
+
+export const categories = {
+  agent: { label: 'AI Agents', blurb: 'Autonomous workers that take a goal, use your tools and report back.' },
+  skill: { label: 'Skills', blurb: 'Packaged know-how for Claude and other assistants: your SOPs, your voice, your rules.' },
+  tool: { label: 'Tools', blurb: 'Focused apps that do one job well, from drafting to extraction.' },
+  integration: { label: 'Connectors', blurb: 'MCP servers and APIs that plug AI into the systems you already use.' },
+  service: { label: 'Fixed-fee services', blurb: 'Audits, workshops and sprints with a clear scope and price.' },
+} as const;
+
+export type CategoryKey = keyof typeof categories;
