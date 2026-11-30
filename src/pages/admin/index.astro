@@ -1,0 +1,187 @@
+---
+// Marketplace admin dashboard. Static shell; all data comes from /api/admin.php after sign-in.
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../../styles/global.css';
+import '../../styles/admin.css';
+import Logo from '../../components/Logo.astro';
+import { categories } from '../../data/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin | Tech Palm Beaches</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="admin" data-categories={JSON.stringify(Object.fromEntries(Object.entries(categories).map(([k, v]) => [k, v.label])))}>
+    <!-- Boot / auth screens -->
+    <section id="screen-auth" class="auth" hidden>
+      <div class="auth-card card">
+        <div class="auth-brand"><Logo size={40} /><div><strong>Tech Palm Beaches</strong><span>Marketplace admin</span></div></div>
+
+        <div data-view="login" hidden>
+          <h1>Sign in</h1>
+          <form id="login-form" class="form">
+            <div class="field"><label for="login-pw">Password</label><input id="login-pw" type="password" autocomplete="current-password" required /></div>
+            <button class="btn" type="submit">Sign in</button>
+            <p class="auth-msg" role="alert"></p>
+          </form>
+        </div>
+
+        <div data-view="setup" hidden>
+          <h1>First-time setup</h1>
+          <p class="muted">Choose an admin password. This screen turns it into a secure hash for you to paste into <code>api/config.php</code> on the server. The password itself is never stored.</p>
+          <form id="setup-form" class="form">
+            <div class="field"><label for="setup-pw">New password (12+ characters)</label><input id="setup-pw" type="password" autocomplete="new-password" minlength="12" required /></div>
+            <div class="field"><label for="setup-pw2">Confirm password</label><input id="setup-pw2" type="password" autocomplete="new-password" minlength="12" required /></div>
+            <button class="btn" type="submit">Generate hash</button>
+            <p class="auth-msg" role="alert"></p>
+          </form>
+          <div id="setup-result" hidden>
+            <div class="field"><label for="setup-hash">Paste this as <code>admin_password_hash</code></label>
+              <div class="copy-row"><input id="setup-hash" readonly /><button class="btn btn--ghost btn--sm" type="button" data-copy="#setup-hash">Copy</button></div>
+            </div>
+            <p class="muted small">Then reload this page and sign in. Full steps are in <code>docs/admin-dashboard.md</code>.</p>
+          </div>
+        </div>
+
+        <div data-view="missing" hidden>
+          <h1>Almost ready</h1>
+          <p class="muted">The dashboard is installed, but <code>api/config.php</code> on the server is missing:</p>
+          <ul class="checklist missing-list"></ul>
+          <p class="muted small">See <code>docs/admin-dashboard.md</code> in the repo for the 5-minute setup.</p>
+        </div>
+
+        <div data-view="loading"><p class="muted">Loading…</p></div>
+      </div>
+    </section>
+
+    <!-- App -->
+    <div id="screen-app" hidden>
+      <header class="admin-top">
+        <div class="admin-top-in">
+          <a class="brand" href="/admin/"><Logo /><span>Marketplace admin<small>techpalmbeaches.com</small></span></a>
+          <div class="admin-top-right">
+            <a class="deploy-pill" id="deploy-pill" target="_blank" rel="noopener"><i></i><span>Checking site status…</span></a>
+            <a class="btn btn--ghost btn--sm" href="/marketplace/" target="_blank" rel="noopener">View site</a>
+            <button class="btn btn--ghost btn--sm" id="logout">Sign out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">Marketplace</span>
+            <h1>Listings</h1>
+            <p class="muted">Edit prices, wording and visibility. Changes are saved to GitHub and go live about a minute after you publish.</p>
+          </div>
+          <button class="btn" id="new-listing">+ New listing</button>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><span>Listings</span><b id="kpi-total">–</b></div>
+          <div class="kpi"><span>Live</span><b id="kpi-live">–</b></div>
+          <div class="kpi"><span>Hidden</span><b id="kpi-hidden">–</b></div>
+          <div class="kpi"><span>Buy online</span><b id="kpi-stripe">–</b></div>
+        </div>
+
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Search listings…" aria-label="Search listings" />
+          <select id="cat-filter" aria-label="Filter by category"><option value="">All categories</option></select>
+          <select id="vis-filter" aria-label="Filter by visibility"><option value="">Live and hidden</option><option value="live">Live only</option><option value="hidden">Hidden only</option></select>
+        </div>
+
+        <div class="table-wrap card">
+          <table class="ltable">
+            <thead><tr>
+              <th>Listing</th><th>Category</th><th class="num">Price from (USD)</th><th>Checkout</th><th class="c">Featured</th><th class="c">Live</th><th class="num">Order</th><th></th>
+            </tr></thead>
+            <tbody id="rows"><tr><td colspan="8" class="muted" style="padding:28px">Loading listings…</td></tr></tbody>
+          </table>
+        </div>
+      </main>
+
+      <!-- Publish bar -->
+      <div class="pubbar" id="pubbar" hidden>
+        <div class="pubbar-in">
+          <span><b id="dirty-count">0</b> unsaved change<span id="dirty-s">s</span></span>
+          <input id="commit-note" placeholder="Optional note, e.g. Holiday pricing" maxlength="120" />
+          <button class="btn btn--ghost btn--sm" id="discard">Discard</button>
+          <button class="btn btn--sm" id="publish">Publish changes</button>
+        </div>
+      </div>
+
+      <!-- Editor drawer -->
+      <div class="scrim" id="scrim" hidden></div>
+      <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+        <div class="drawer-head">
+          <div><span class="eyebrow" id="drawer-kicker">Edit listing</span><h2 id="drawer-title">Listing</h2></div>
+          <button class="icon-btn" id="drawer-close" aria-label="Close">✕</button>
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" data-tab="details" aria-selected="true">Details &amp; pricing</button>
+          <button role="tab" data-tab="copy" aria-selected="false">Page copy</button>
+          <button role="tab" data-tab="preview" aria-selected="false">Preview</button>
+        </div>
+        <div class="drawer-body">
+          <div class="tabpane form" data-pane="details">
+            <div class="field"><label for="f-title">Title</label><input id="f-title" maxlength="90" /></div>
+            <div class="row">
+              <div class="field"><label for="f-slug">URL slug</label><input id="f-slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" /><small class="hint" id="slug-hint"></small></div>
+              <div class="field"><label for="f-category">Category</label><select id="f-category"></select></div>
+            </div>
+            <div class="field"><label for="f-summary">Summary <span class="counter" id="summary-count"></span></label><textarea id="f-summary" rows="3" maxlength="220"></textarea></div>
+            <div class="row">
+              <div class="field"><label for="f-price">Price from (USD)</label><input id="f-price" type="number" min="1" step="1" placeholder="Empty = Custom quote" /></div>
+              <div class="field"><label for="f-pricenote">Price note</label><input id="f-pricenote" placeholder="e.g. setup + $49/mo" maxlength="80" /></div>
+            </div>
+            <div class="field"><label for="f-stripe">Stripe Payment Link</label><input id="f-stripe" type="url" placeholder="https://buy.stripe.com/… (empty = Request this build)" /><small class="hint">With a link, the listing shows <b>Buy now</b>. Without one, it shows <b>Request this build</b>.</small></div>
+            <div class="field"><label for="f-delivery">Delivery</label><input id="f-delivery" maxlength="80" placeholder="e.g. Done for you in 2 to 3 weeks" /></div>
+            <div class="field"><label for="f-platforms">Works with <span class="hint-inline">comma separated</span></label><input id="f-platforms" placeholder="Claude, Gmail, HubSpot" /></div>
+            <div class="field"><label for="f-outcomes">Outcomes <span class="hint-inline">one per line, shown as 3 tiles</span></label><textarea id="f-outcomes" rows="3"></textarea></div>
+            <div class="row row-3">
+              <label class="switch"><input type="checkbox" id="f-live" /><span></span>Live on site</label>
+              <label class="switch"><input type="checkbox" id="f-featured" /><span></span>Featured on homepage</label>
+              <div class="field"><label for="f-order">Sort order</label><input id="f-order" type="number" step="1" /></div>
+            </div>
+          </div>
+
+          <div class="tabpane" data-pane="copy" hidden>
+            <p class="muted small" style="margin-top:0">Markdown. Use <code>## Heading</code>, <code>**bold**</code>, <code>- bullet</code> and <code>1. step</code>. No em dashes.</p>
+            <div class="copy-split">
+              <textarea id="f-body" spellcheck="true"></textarea>
+              <article class="prose copy-preview" id="body-preview"></article>
+            </div>
+          </div>
+
+          <div class="tabpane" data-pane="preview" hidden>
+            <p class="muted small" style="margin-top:0">How the card appears in the marketplace grid.</p>
+            <div id="card-preview" class="card-preview"></div>
+            <p class="muted small" id="preview-link"></p>
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <div class="drawer-foot-left">
+            <button class="btn btn--ghost btn--sm danger" id="delete-listing">Delete</button>
+            <button class="btn btn--ghost btn--sm" id="duplicate-listing">Duplicate</button>
+          </div>
+          <div class="drawer-errors" id="drawer-errors" role="alert"></div>
+          <button class="btn btn--sm" id="drawer-done">Done</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <script>
+      import '../../scripts/admin.ts';
+    </script>
+  </body>
+</html>
