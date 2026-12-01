@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { site } from '../data/site';
 const { title = 'Have a process that eats your week? Let’s give it to an agent.', text = 'Tell us what you do by hand today. We will come back with what an agent, skill or tool could take over, what it costs, and how fast it pays for itself.' } = Astro.props;
 ---
 <section class="section--tight"><div class="wrap">
@@ -13,6 +14,7 @@ const { title = 'Have a process that eats your week? Let’s give it to an agent
       <div class="btn-row">
         <a class="btn" href="/contact/">Start a project <Icon name="arrow" /></a>
         <a class="btn btn--ghost" href="/marketplace/">Browse the marketplace</a>
+        <p class="cta-contact">Or call <a href={`tel:${site.phoneE164}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
     </div>
   </div>

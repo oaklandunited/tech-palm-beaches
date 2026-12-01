@@ -13,9 +13,10 @@ export const site = {
     'Tech Palm Beaches designs and builds custom AI agents, Claude and ChatGPT skills, MCP connectors and automation tools. Consulting in South Florida and Northern California, delivered remotely worldwide.',
   founder: 'Gregg Maynard',
   founderCredential: '30 years in technology and the legal field',
-  // TODO(launch): set the public inbox and phone before going live.
   email: 'hello@techpalmbeaches.com',
-  phone: '',
+  // Shown as written; `phoneE164` is used for tel: links and structured data.
+  phone: '(561) 260-5120',
+  phoneE164: '+15612605120',
   bookingUrl: '', // e.g. a Calendly or Cal.com link. Empty = use the contact form.
   social: {
     linkedin: '',

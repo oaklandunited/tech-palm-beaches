@@ -53,7 +53,12 @@ const products = (await getCollection('products', ({ data }) => import.meta.env.
 
       <aside class="buybox" style="display:grid;gap:18px">
         <div class="card">
-          <div class="icon-tile"><Icon name="chat" /></div>
+          <div class="icon-tile"><Icon name="phone" /></div>
+          <h3>Prefer to talk?</h3>
+          <p><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+        </div>
+        <div class="card">
+          <div class="icon-tile"><Icon name="mail" /></div>
           <h3>Prefer email?</h3>
           <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>

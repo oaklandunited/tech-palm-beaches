@@ -115,6 +115,11 @@ p { margin: 0 0 1em; }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--text); background: rgb(255 255 255 / 0.05); }
 .nav .btn { margin-left: 10px; color: #04140d; }
 .nav .btn:hover { background: var(--palm); color: #04140d; }
+.nav .nav-phone { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; white-space: nowrap; }
+.nav .nav-phone svg { width: 16px; height: 16px; color: var(--palm); }
+@media (min-width: 881px) and (max-width: 1179px) { .nav .nav-phone { display: none; } }
+.cta-contact { flex-basis: 100%; margin: 4px 0 0; font-size: 0.95rem; color: var(--text-dim); }
+.cta-contact a { color: var(--text); font-weight: 600; white-space: nowrap; }
 .menu-toggle { display: none; background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; }
 @media (max-width: 880px) {
   .menu-toggle { display: inline-flex; }
