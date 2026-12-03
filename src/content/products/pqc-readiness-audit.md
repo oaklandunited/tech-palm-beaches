@@ -1,7 +1,7 @@
 ---
 title: Post-Quantum Readiness Audit
 category: service
-summary: "A fixed-fee review of where your business relies on encryption that quantum computers are expected to break, how long your data must stay private, and a ranked plan to migrate."
+summary: A fixed-fee review of where your business relies on encryption that quantum computers are expected to break, how long your data must stay private, and a ranked plan to migrate.
 priceNote: fixed fee, quoted up front
 delivery: Report within 15 business days
 platforms:
@@ -13,9 +13,9 @@ outcomes:
   - How long each kind of data must stay confidential
   - Exposure checked against several planning dates, not one guess
   - A ranked migration roadmap your IT team or vendor can follow
-featured: false
+featured: true
 order: 50
-draft: true
+draft: false
 ---
 
 ## What it does

@@ -1,7 +1,7 @@
 ---
 title: Quantum-Safe Connector Hardening
 category: integration
-summary: "A build sprint that moves your MCP servers, agent connectors and internal APIs onto hybrid post-quantum TLS and mutual authentication, protecting data in transit against harvest-now, decrypt-later."
+summary: A build sprint that moves your MCP servers, agent connectors and internal APIs onto hybrid post-quantum TLS and mutual authentication, protecting data in transit against harvest-now, decrypt-later.
 priceNote: fixed quote after review
 delivery: 1 to 3 weeks
 platforms:
@@ -14,9 +14,9 @@ outcomes:
   - Hybrid post-quantum key exchange on every connector we harden
   - Mutual TLS between agents, tools and data sources
   - Short-lived credentials with automatic rotation
-featured: false
+featured: true
 order: 52
-draft: true
+draft: false
 ---
 
 ## What it does

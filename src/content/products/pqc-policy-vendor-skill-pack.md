@@ -1,7 +1,7 @@
 ---
 title: PQC Policy and Vendor Review Skill Pack
 category: skill
-summary: "Claude skills that help your IT, security and legal teams review vendors' post-quantum plans, check contracts against a clause checklist, and estimate how long each kind of data stays exposed."
+summary: Claude skills that help your IT, security and legal teams review vendors' post-quantum plans, check contracts against a clause checklist, and estimate how long each kind of data stays exposed.
 priceNote: fixed fee
 delivery: 2 weeks
 platforms:
@@ -13,9 +13,9 @@ outcomes:
   - A standard vendor questionnaire with scored answers
   - A contract clause checklist your counsel reviews and approves
   - An exposure-window calculator tied to your retention schedule
-featured: false
+featured: true
 order: 53
-draft: true
+draft: false
 ---
 
 ## What it does

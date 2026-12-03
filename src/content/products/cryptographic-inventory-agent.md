@@ -1,7 +1,7 @@
 ---
 title: Cryptographic Inventory Agent
 category: agent
-summary: "An agent that scans your code, containers, certificates and public endpoints, then delivers a CycloneDX 1.6 cryptographic bill of materials and a plain-language summary of what needs to change."
+summary: An agent that scans your code, containers, certificates and public endpoints, then delivers a CycloneDX 1.6 cryptographic bill of materials and a plain-language summary of what needs to change.
 priceNote: quoted after a scoping call
 delivery: First inventory in 2 to 3 weeks
 platforms:
@@ -14,9 +14,9 @@ outcomes:
   - Every algorithm, key and certificate found, with where it lives
   - Quantum-vulnerable items flagged with a recommended replacement
   - Re-runs on a schedule so the inventory stays current
-featured: false
+featured: true
 order: 51
-draft: true
+draft: false
 ---
 
 ## What it does
