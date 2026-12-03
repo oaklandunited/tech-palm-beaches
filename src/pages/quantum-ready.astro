@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ExposureCalculator from '../components/ExposureCalculator.astro';
 import { site, categories } from '../data/site';
 import { postQuantumFaqs, faqSchema } from '../data/faq';
 
@@ -66,6 +67,7 @@ const schema = [
       <div class="btn-row" style="margin-top:28px">
         <a class="btn" href="#offers">See the services <Icon name="arrow" /></a>
         <a class="btn btn--ghost" href="#exposure">Check your exposure window</a>
+        <a class="btn btn--ghost" href="/quantum/">Explore Quantum Ready</a>
       </div>
     </div>
   </section>
@@ -79,26 +81,7 @@ const schema = [
         <p class="muted" style="font-size:.95rem">Researchers call this Mosca's inequality: shelf life plus migration time, compared with the arrival date. Nobody knows that date, so we plan against several.</p>
       </div>
 
-      <div class="card pq-calc reveal" aria-labelledby="calc-title">
-        <h3 id="calc-title" style="margin-top:0">Exposure window</h3>
-        <div class="pq-inputs">
-          <div class="field"><label for="pq-life">Years your most sensitive data must stay private</label><input id="pq-life" type="number" min="1" max="60" value="10" inputmode="numeric" /></div>
-          <div class="field"><label for="pq-mig">Years a migration would take you</label><input id="pq-mig" type="number" min="1" max="15" value="3" inputmode="numeric" /></div>
-        </div>
-        <fieldset class="pq-scen">
-          <legend>Planning date for a quantum computer that can break today's encryption</legend>
-          <div class="pq-chips">
-            {[2029, 2032, 2035, 2040].map((y) => <label><input type="radio" name="pq-z" value={y} checked={y === 2032} /><span>{y}</span></label>)}
-          </div>
-        </fieldset>
-        <div class="pq-bars" aria-hidden="true">
-          <div class="pq-axis"><span id="pq-a0"></span><span id="pq-a1"></span></div>
-          <div class="pq-row"><span>Data must stay private</span><div class="pq-track"><i id="pq-bar-life" class="pq-fill pq-fill--life"></i><b id="pq-mark" class="pq-mark"></b></div></div>
-          <div class="pq-row"><span>Migration done</span><div class="pq-track"><i id="pq-bar-mig" class="pq-fill pq-fill--mig"></i><b id="pq-mark2" class="pq-mark"></b></div></div>
-        </div>
-        <p id="pq-verdict" class="pq-verdict" role="status" aria-live="polite"></p>
-        <p class="muted" style="font-size:.8rem;margin:0">Planning dates are scenarios for comparison, not predictions.</p>
-      </div>
+      <ExposureCalculator />
     </div>
   </section>
 
@@ -177,29 +160,6 @@ const schema = [
 
 <style>
   .pq-split { align-items: start; }
-  .pq-calc { display: grid; gap: 18px; }
-  .pq-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .pq-inputs input { width: 100%; }
-  .pq-scen { border: 0; padding: 0; margin: 0; }
-  .pq-scen legend { font-size: .9rem; font-weight: 600; margin-bottom: 10px; }
-  .pq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pq-chips label { position: relative; }
-  .pq-chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .pq-chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: .95rem; color: var(--text-dim); }
-  .pq-chips input:checked + span { background: var(--sun); border-color: var(--sun); color: #1a1205; }
-  .pq-chips input:focus-visible + span { outline: 2px solid var(--palm); outline-offset: 2px; }
-  .pq-bars { display: grid; gap: 10px; }
-  .pq-axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .75rem; color: var(--text-dim); padding-left: 150px; }
-  .pq-row { display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: center; font-size: .85rem; color: var(--text-dim); }
-  .pq-track { position: relative; height: 14px; border-radius: 7px; background: rgb(255 255 255 / .06); }
-  .pq-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; transition: width .3s; }
-  .pq-fill--life { background: var(--palm); }
-  .pq-fill--mig { background: var(--lagoon); }
-  .pq-mark { position: absolute; top: -5px; bottom: -5px; width: 3px; border-radius: 2px; background: var(--sun); transition: left .3s; }
-  .pq-verdict { margin: 0; padding: 14px 16px; border-radius: 12px; background: rgb(255 255 255 / .04); border: 1px solid var(--line); font-size: .95rem; }
-  .pq-verdict b { color: var(--text); }
-  .pq-verdict.is-exposed { border-color: rgb(255 122 89 / .5); }
-  .pq-verdict.is-ok { border-color: rgb(61 220 151 / .5); }
   .pq-timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--line-strong); }
   .pq-ms { position: relative; padding: 26px 20px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .pq-ms::before { content: ''; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--palm); box-shadow: 0 0 0 4px var(--ink-2); }
@@ -213,41 +173,4 @@ const schema = [
   .pq-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
   @media (max-width: 1000px) { .pq-timeline { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--line-strong); padding-left: 22px; gap: 26px; } .pq-ms { padding: 0; } .pq-ms::before { top: 6px; left: -30px; } }
   @media (max-width: 900px) { .pq-faq { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .pq-inputs { grid-template-columns: 1fr; } .pq-row { grid-template-columns: 1fr; gap: 4px; } .pq-axis { padding-left: 0; } }
 </style>
-
-<script>
-  const $ = (id: string) => document.getElementById(id) as HTMLElement | null;
-  const life = $('pq-life') as HTMLInputElement | null;
-  const mig = $('pq-mig') as HTMLInputElement | null;
-  const now = new Date().getFullYear();
-  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-  function update() {
-    if (!life || !mig) return;
-    const x = clamp(Number(life.value) || 0, 1, 60);
-    const y = clamp(Number(mig.value) || 0, 1, 15);
-    const z = Number((document.querySelector('input[name="pq-z"]:checked') as HTMLInputElement | null)?.value || 2032);
-    const end = Math.max(now + x, now + y, z) + 2;
-    const pct = (yr: number) => `${((yr - now) / (end - now)) * 100}%`;
-    $('pq-a0')!.textContent = String(now);
-    $('pq-a1')!.textContent = String(end);
-    $('pq-bar-life')!.style.width = pct(now + x);
-    $('pq-bar-mig')!.style.width = pct(now + y);
-    $('pq-mark')!.style.left = pct(z);
-    $('pq-mark2')!.style.left = pct(z);
-    const v = $('pq-verdict')!;
-    const exposedData = now + x > z;
-    const lateMigration = now + y > z;
-    v.classList.toggle('is-exposed', exposedData || lateMigration);
-    v.classList.toggle('is-ok', !exposedData && !lateMigration);
-    if (exposedData) {
-      v.innerHTML = `<b>Exposed under the ${z} scenario.</b> Data encrypted today must stay private until ${now + x}, past ${z}. Anything copied now could be unlocked while it still matters.`;
-    } else if (lateMigration) {
-      v.innerHTML = `<b>Tight under the ${z} scenario.</b> Your data's shelf life ends before ${z}, but a ${y}-year migration finishes in ${now + y}, after it. Data you create late in the migration is at risk.`;
-    } else {
-      v.innerHTML = `<b>Not exposed under the ${z} scenario.</b> Your data stops mattering by ${now + x} and migration finishes in ${now + y}. Try a later shelf life or an earlier date to test your margin.`;
-    }
-  }
-  document.querySelectorAll('#exposure input').forEach((el) => el.addEventListener('input', update));
-  update();
-</script>

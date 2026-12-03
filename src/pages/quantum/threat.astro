@@ -1,0 +1,70 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrNext from '../../components/QrNext.astro';
+import { algorithms, SRC } from '../../data/quantum';
+---
+<QuantumLayout title="The Quantum Threat to Encryption" description="How quantum computers threaten today's encryption, what stays safe, and why data copied now is already at risk. A plain-language guide from Quantum Ready.">
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">The threat</span>
+      <h1 style="margin-top:20px">What breaks, what doesn't, and <span class="grad-q">why it matters now.</span></h1>
+      <p class="lede">Quantum computers won't break all encryption. They threaten the public-key methods that set up secure connections and prove identity. Those methods are everywhere: websites, email, VPNs, file sharing and the connectors your AI tools use.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Harvest now, decrypt later</span><h2>Data copied today can be read tomorrow.</h2><p class="lede">Attackers don't need a quantum computer to start. They only need to keep what they copy until one exists.</p></div></div>
+      <div class="qr-flow reveal">
+        <div><h3>Capture</h3><p>Encrypted traffic or files are copied today, through a breach, a compromised vendor or an intercepted connection.</p></div>
+        <div><h3>Store</h3><p>Storage is cheap. The data can be kept for years at little cost.</p></div>
+        <div><h3>Decrypt</h3><p>Once a large enough quantum computer exists, the key exchange can be broken and the data read, if it still matters.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">What quantum computers break</span><h2>Public-key encryption is the weak point.</h2><p class="lede">Symmetric encryption such as AES-256 holds up. The methods that exchange keys and sign things do not.</p></div></div>
+      <div class="qr-table-wrap reveal">
+        <table class="qr-table">
+          <thead><tr><th>Today's method</th><th>Used for</th><th>Quantum impact</th><th>Replacement</th></tr></thead>
+          <tbody>
+            {algorithms.map((a) => (
+              <tr><td>{a.today}</td><td>{a.use}</td><td><span class={`qr-pill qr-pill--${a.status}`}>{a.impact}</span></td><td>{a.next}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:16px;font-size:.9rem">Replacements are the NIST standards published in August 2024: <a href={SRC.fips203.url} rel="noopener">FIPS 203</a>, 204 and 205. See <a href={SRC.nist.url} rel="noopener">NIST's standardization page</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">Where to start</span>
+        <h2>Protect data in transit first.</h2>
+        <p class="lede">A forged signature only works once a quantum computer exists. Copied data is at risk today. So the first priority is the key exchange that protects data moving between systems.</p>
+        <p>The practical tool is <strong>hybrid key exchange</strong>: a proven classical algorithm (X25519) paired with the new ML-KEM standard. An attacker would have to break both. Modern servers and browsers already support it, so the change is often a configuration update, not a rebuild.</p>
+      </div>
+      <div class="qr-callout reveal">
+        <h3>AI agents add new connections</h3>
+        <p>Every AI agent, MCP connector and automation that reads one system and writes to another opens a channel that carries sensitive data. Most security reviews don't cover them yet.</p>
+        <p>We harden those connections with hybrid post-quantum TLS, mutual authentication and short-lived credentials. <a href="/quantum/services/#quantum-safe-connector-hardening">See connector hardening</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">How much time is there?</span><h2>Nobody knows the date. Plan against several.</h2><p class="lede">Estimates differ, and they have moved earlier as research progresses. The useful question is whether your data must stay private longer than you can afford to wait.</p></div></div>
+      <div class="btn-row"><a class="btn btn--lagoon" href="/quantum/readiness-check/">Work out your exposure window <Icon name="arrow" /></a></div>
+      <QrNext />
+    </div>
+  </section>
+
+  <CtaBand title="Know which of your systems are exposed." text="A free 30-minute call is enough to tell whether you need a full readiness audit." />
+</QuantumLayout>

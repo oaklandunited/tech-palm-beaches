@@ -1,0 +1,37 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FaqList from '../../components/FaqList.astro';
+import QrNext from '../../components/QrNext.astro';
+import { postQuantumFaqs, faqSchema } from '../../data/faq';
+import { extraFaqs, glossary } from '../../data/quantum';
+const faqs = [...postQuantumFaqs, ...extraFaqs];
+---
+<QuantumLayout title="Post-Quantum FAQ and Glossary" description="Plain answers about post-quantum security: harvest now, decrypt later, deadlines, CBOMs, hybrid key exchange, plus a glossary of the terms vendors use." schema={faqSchema(faqs)}>
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">FAQ and glossary</span>
+      <h1 style="margin-top:20px">Post-quantum, <span class="grad-q">plainly.</span></h1>
+      <p class="lede">The questions owners and partners ask us most, and the terms you'll hear from vendors.</p>
+      <nav class="qr-chips" aria-label="On this page"><a href="#questions">Questions</a><a href="#glossary">Glossary</a></nav>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <div class="wrap" style="max-width:900px">
+      <FaqList items={faqs} openFirst />
+    </div>
+  </section>
+
+  <section class="section section--ink2" id="glossary">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Glossary</span><h2>The words you'll hear.</h2></div></div>
+      <dl class="qr-gloss">
+        {glossary.map((g) => <div><dt>{g.term}</dt><dd>{g.def}</dd></div>)}
+      </dl>
+      <QrNext />
+    </div>
+  </section>
+
+  <CtaBand title="Still have a question?" text="Ask it on a free 30-minute call. If we can't help, we'll say so." />
+</QuantumLayout>

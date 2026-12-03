@@ -1,0 +1,28 @@
+---
+// Quantum Ready microsite shell: the main site's header and footer (via Base),
+// plus the microsite's own sticky sub-header and navigation.
+import Base from './Base.astro';
+import { qr, qrNav } from '../data/quantum';
+import '../styles/quantum.css';
+
+type Props = { title: string; description: string; schema?: Record<string, unknown> | Record<string, unknown>[] };
+const { title, description, schema } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="qr-bar">
+    <div class="wrap qr-bar-in">
+      <a class="qr-brand" href={qr.base} aria-label="Quantum Ready by Tech Palm Beaches, overview">
+        <svg class="qr-mark" viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none" opacity=".55"><path d="M6 6L16 10L26 6M6 16L16 20L26 16M6 26L16 30L26 26M6 6V26M16 10V30M26 6V26"/></g><g fill="currentColor"><circle cx="6" cy="6" r="2.6"/><circle cx="16" cy="10" r="2.6"/><circle cx="26" cy="6" r="2.6"/><circle cx="6" cy="16" r="2.6"/><circle cx="16" cy="20" r="3.4" class="qr-mark-hot"/><circle cx="26" cy="16" r="2.6"/><circle cx="6" cy="26" r="2.6"/><circle cx="16" cy="30" r="1.8"/><circle cx="26" cy="26" r="2.6"/></g></svg>
+        <span><b>{qr.name}</b><small>{qr.byline}</small></span>
+      </a>
+      <nav class="qr-nav" aria-label="Quantum Ready">
+        {qrNav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="btn btn--sm qr-bar-cta" href={qr.cta}>Book a readiness call</a>
+    </div>
+  </div>
+  <div class="qr">
+    <slot />
+  </div>
+</Base>

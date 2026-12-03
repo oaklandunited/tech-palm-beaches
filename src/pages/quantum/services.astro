@@ -1,0 +1,75 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrNext from '../../components/QrNext.astro';
+import QrOffers from '../../components/QrOffers.astro';
+import { site } from '../../data/site';
+const path = [
+  { title: 'Scoping call', text: 'Free, 30 minutes. We find out what you hold, how long it must stay private and whether an audit is worth it.' },
+  { title: 'Readiness audit', text: 'A fixed-fee review that ends in your exposure window and a ranked migration roadmap.' },
+  { title: 'Inventory', text: 'An automated cryptographic bill of materials (CBOM), re-run on a schedule.' },
+  { title: 'Hardening sprints', text: 'Hybrid post-quantum TLS and mutual authentication on the connections that matter most.' },
+  { title: 'Ongoing', text: 'Vendor tracking, policy skills and re-scans as standards and products change.' },
+];
+const keep = ['Your CBOM in the CycloneDX 1.6 standard', 'A written roadmap your IT team or vendor can follow', 'Runbooks for every change we make', 'All code and configuration, in your accounts'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Quantum Ready post-quantum security services',
+  serviceType: 'Post-quantum cryptography readiness and migration',
+  provider: { '@id': `${site.url}/#org` },
+  areaServed: ['South Florida', 'Northern California', 'Worldwide (remote)'],
+  url: `${site.url}/quantum/services/`,
+};
+---
+<QuantumLayout title="Post-Quantum Security Services" description="Post-quantum readiness audits, cryptographic inventory agents, quantum-safe connector hardening and policy skills, from Quantum Ready by Tech Palm Beaches." schema={schema}>
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">Services</span>
+      <h1 style="margin-top:20px">From first question to <span class="grad-q">quantum-safe connections.</span></h1>
+      <p class="lede">Four services that work alone or together. Each one is scoped and quoted before work starts, and everything we build stays yours.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">What we offer</span><h2>Pick a starting point.</h2></div></div>
+      <QrOffers />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">How an engagement runs</span><h2>One step at a time, each worth doing on its own.</h2></div></div>
+      <div class="qr-flow qr-flow--5 reveal">
+        {path.map((p) => <div><h3>{p.title}</h3><p>{p.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">What you keep</span>
+        <h2>No lock-in. No black boxes.</h2>
+        <p class="lede">We build on open standards and open-source scanners, inside your environment. If you stop working with us, everything keeps working.</p>
+      </div>
+      <div class="card reveal">
+        <ul class="checklist" style="margin:0">{keep.map((k) => <li><Icon name="check" /><span>{k}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="qr-callout reveal">
+        <h3>Technology work, not legal advice</h3>
+        <p>Where contracts, retention rules or regulations are involved, we prepare the facts and checklists your counsel needs to make the call.</p>
+      </div>
+      <QrNext />
+    </div>
+  </section>
+
+  <CtaBand title="Not sure where to start?" text="Tell us what you hold and who you work with. We'll recommend the smallest useful first step." />
+</QuantumLayout>

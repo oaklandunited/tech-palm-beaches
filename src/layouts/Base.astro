@@ -46,7 +46,7 @@ const org = {
 const extra = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
 // BreadcrumbList from the URL, matching the visible breadcrumbs on inner pages.
-const sectionNames: Record<string, string> = { marketplace: 'Marketplace', locations: 'Where we work', services: 'Services', about: 'About', contact: 'Contact', faq: 'FAQ', privacy: 'Privacy' };
+const sectionNames: Record<string, string> = { quantum: 'Quantum Ready', marketplace: 'Marketplace', locations: 'Where we work', services: 'Services', about: 'About', contact: 'Contact', faq: 'FAQ', privacy: 'Privacy' };
 const segs = Astro.url.pathname.split('/').filter(Boolean);
 if (segs.length && !noindex) {
   let path = '';
