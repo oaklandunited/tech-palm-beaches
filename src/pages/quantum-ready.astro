@@ -1,0 +1,253 @@
+---
+// Post-quantum readiness hub. Offers come from the products collection: a published
+// listing links to its page; a draft listing shows here and links to the contact form.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, categories } from '../data/site';
+import { postQuantumFaqs, faqSchema } from '../data/faq';
+
+const offerIds = ['pqc-readiness-audit', 'cryptographic-inventory-agent', 'quantum-safe-connector-hardening', 'pqc-policy-vendor-skill-pack'];
+const all = await getCollection('products');
+const offers = offerIds.map((id) => all.find((p) => p.id === id)).filter(Boolean);
+
+const SRC = {
+  eo: 'https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks',
+  nist: 'https://csrc.nist.gov/pqc-standardization',
+  cnsa: 'https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF',
+  cdx: 'https://cyclonedx.org/use-cases/cryptographic-algorithm/',
+};
+
+const milestones = [
+  { when: 'Aug 2024', what: 'NIST publishes the first post-quantum standards: FIPS 203, 204 and 205.', src: SRC.nist, tone: 'palm' },
+  { when: '2030', what: 'NSA CNSA 2.0: software signing and network equipment move exclusively to quantum-resistant algorithms.', src: SRC.cnsa, tone: 'lagoon' },
+  { when: 'Dec 31, 2030', what: 'Executive Order 14412: federal agencies’ most sensitive systems on post-quantum encryption. Federal contractors meet the standards by the end of 2030.', src: SRC.eo, tone: 'sun' },
+  { when: 'Dec 31, 2031', what: 'Executive Order 14412: post-quantum authentication across those systems.', src: SRC.eo, tone: 'sun' },
+  { when: '2033', what: 'NSA CNSA 2.0: web browsers, servers, cloud services and operating systems.', src: SRC.cnsa, tone: 'lagoon' },
+];
+
+const audiences = [
+  { icon: 'scale', title: 'Law firms', text: 'Privileged files, estate plans and settlement terms that must stay private for decades.' },
+  { icon: 'shield', title: 'Healthcare practices', text: 'Patient records with long retention periods and strict privacy rules.' },
+  { icon: 'layers', title: 'Financial and insurance firms', text: 'Account data, underwriting files and long-term contracts.' },
+  { icon: 'globe', title: 'Government contractors', text: 'Vendors to agencies that now have firm post-quantum deadlines.' },
+];
+
+const steps = [
+  { title: 'Find it', text: 'Build a cryptographic bill of materials: every algorithm, key, certificate and protocol, and where it lives.' },
+  { title: 'Rank it', text: 'Weigh each item by how long its data must stay private and how hard it is to change.' },
+  { title: 'Protect data in transit', text: 'Turn on hybrid post-quantum key exchange where your systems support it.' },
+  { title: 'Plan the rest', text: 'Signatures, certificates and vendor products, on a schedule your team can meet.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Post-quantum readiness',
+    serviceType: 'Post-quantum cryptography readiness assessment and migration',
+    provider: { '@id': `${site.url}/#org` },
+    areaServed: ['South Florida', 'Northern California', 'Worldwide (remote)'],
+    url: `${site.url}/quantum-ready/`,
+  },
+  faqSchema(postQuantumFaqs),
+];
+---
+<Base title="Post-Quantum Readiness for Businesses" description="Find where your business relies on encryption quantum computers are expected to break, how long your data stays exposed, and what to fix first." schema={schema}>
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Post-quantum readiness</div>
+      <span class="eyebrow">Post-quantum readiness</span>
+      <h1>Your encrypted data has a shelf life. <span class="grad">Know yours.</span></h1>
+      <p class="lede">Attackers can copy encrypted files today and unlock them once quantum computers are strong enough. We find where your business is exposed, how long for, and what to fix first, in plain language.</p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn" href="#offers">See the services <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="#exposure">Check your exposure window</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exposure">
+    <div class="wrap split pq-split">
+      <div class="reveal">
+        <span class="eyebrow">Harvest now, decrypt later</span>
+        <h2>The risk starts before the quantum computer exists.</h2>
+        <p class="lede">Data copied today only has to stay locked until it no longer matters. If it must stay private longer than it will take a quantum computer to arrive, plus the time you need to migrate, it is already exposed.</p>
+        <p class="muted" style="font-size:.95rem">Researchers call this Mosca's inequality: shelf life plus migration time, compared with the arrival date. Nobody knows that date, so we plan against several.</p>
+      </div>
+
+      <div class="card pq-calc reveal" aria-labelledby="calc-title">
+        <h3 id="calc-title" style="margin-top:0">Exposure window</h3>
+        <div class="pq-inputs">
+          <div class="field"><label for="pq-life">Years your most sensitive data must stay private</label><input id="pq-life" type="number" min="1" max="60" value="10" inputmode="numeric" /></div>
+          <div class="field"><label for="pq-mig">Years a migration would take you</label><input id="pq-mig" type="number" min="1" max="15" value="3" inputmode="numeric" /></div>
+        </div>
+        <fieldset class="pq-scen">
+          <legend>Planning date for a quantum computer that can break today's encryption</legend>
+          <div class="pq-chips">
+            {[2029, 2032, 2035, 2040].map((y) => <label><input type="radio" name="pq-z" value={y} checked={y === 2032} /><span>{y}</span></label>)}
+          </div>
+        </fieldset>
+        <div class="pq-bars" aria-hidden="true">
+          <div class="pq-axis"><span id="pq-a0"></span><span id="pq-a1"></span></div>
+          <div class="pq-row"><span>Data must stay private</span><div class="pq-track"><i id="pq-bar-life" class="pq-fill pq-fill--life"></i><b id="pq-mark" class="pq-mark"></b></div></div>
+          <div class="pq-row"><span>Migration done</span><div class="pq-track"><i id="pq-bar-mig" class="pq-fill pq-fill--mig"></i><b id="pq-mark2" class="pq-mark"></b></div></div>
+        </div>
+        <p id="pq-verdict" class="pq-verdict" role="status" aria-live="polite"></p>
+        <p class="muted" style="font-size:.8rem;margin:0">Planning dates are scenarios for comparison, not predictions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">The deadlines</span><h2>The standards are final and the dates are set.</h2><p class="lede">Federal deadlines tend to reach private companies through contracts, insurers and auditors.</p></div></div>
+      <ol class="pq-timeline reveal">
+        {milestones.map((m) => (
+          <li class={`pq-ms pq-ms--${m.tone}`}>
+            <span class="pq-when">{m.when}</span>
+            <p>{m.what}</p>
+            <a class="go" href={m.src} rel="noopener">Source <Icon name="arrow" class="si" /></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Who should start now</span><h2>Anyone holding data that has to stay private for years.</h2></div></div>
+      <div class="grid grid-4">
+        {audiences.map((a) => (
+          <div class="card reveal">
+            <div class="icon-tile"><Icon name={a.icon} /></div>
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="offers">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Services</span><h2>Four ways to get ready.</h2><p class="lede">Start with the audit, or go straight to the piece you need. Every engagement is quoted before work starts.</p></div></div>
+      <div class="grid grid-2">
+        {offers.map((p) => {
+          const d = p!.data;
+          const href = d.draft ? `/contact/?interest=quantum` : `/marketplace/${p!.id}/`;
+          return (
+            <a class="card pq-offer reveal" href={href}>
+              <span class={`tag tag--${d.category}`}>{categories[d.category as keyof typeof categories].label.replace(/s$/, '')}</span>
+              <h3>{d.title}</h3>
+              <p>{d.summary}</p>
+              <ul class="checklist" style="gap:8px;font-size:.92rem;margin:14px 0 0">
+                {d.outcomes.map((o) => <li><Icon name="check" /><span>{o}</span></li>)}
+              </ul>
+              <span class="go" style="margin-top:18px">{d.draft ? 'Ask about this' : 'Details'} <Icon name="arrow" class="si" /></span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">How a migration works</span><h2>In order, without the panic.</h2></div></div>
+      <div class="steps pq-steps reveal">
+        {steps.map((s) => <div class="step"><h3>{s.title}</h3><p>{s.text}</p></div>)}
+      </div>
+      <p class="muted" style="margin-top:22px;max-width:70ch">We build on open standards: NIST <a href={SRC.nist} rel="noopener">FIPS 203, 204 and 205</a>, the <a href={SRC.cdx} rel="noopener">CycloneDX 1.6</a> CBOM format, and proven open-source scanners. You own every report and every line of code. This is technology work, not legal advice; where contracts are involved, we prepare the facts for your counsel.</p>
+    </div>
+  </section>
+
+  <section class="section section--ink2" id="faq">
+    <div class="wrap pq-faq">
+      <div><span class="eyebrow">Questions</span><h2>Post-quantum, plainly.</h2><p class="lede">More answers on the <a href="/faq/#post-quantum">FAQ page</a>.</p></div>
+      <FaqList items={postQuantumFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand title="Find out how long your data stays exposed." text="Start with a free 30-minute call. We'll tell you whether a full audit is worth it for your business." />
+</Base>
+
+<style>
+  .pq-split { align-items: start; }
+  .pq-calc { display: grid; gap: 18px; }
+  .pq-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pq-inputs input { width: 100%; }
+  .pq-scen { border: 0; padding: 0; margin: 0; }
+  .pq-scen legend { font-size: .9rem; font-weight: 600; margin-bottom: 10px; }
+  .pq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pq-chips label { position: relative; }
+  .pq-chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .pq-chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: .95rem; color: var(--text-dim); }
+  .pq-chips input:checked + span { background: var(--sun); border-color: var(--sun); color: #1a1205; }
+  .pq-chips input:focus-visible + span { outline: 2px solid var(--palm); outline-offset: 2px; }
+  .pq-bars { display: grid; gap: 10px; }
+  .pq-axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .75rem; color: var(--text-dim); padding-left: 150px; }
+  .pq-row { display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: center; font-size: .85rem; color: var(--text-dim); }
+  .pq-track { position: relative; height: 14px; border-radius: 7px; background: rgb(255 255 255 / .06); }
+  .pq-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; transition: width .3s; }
+  .pq-fill--life { background: var(--palm); }
+  .pq-fill--mig { background: var(--lagoon); }
+  .pq-mark { position: absolute; top: -5px; bottom: -5px; width: 3px; border-radius: 2px; background: var(--sun); transition: left .3s; }
+  .pq-verdict { margin: 0; padding: 14px 16px; border-radius: 12px; background: rgb(255 255 255 / .04); border: 1px solid var(--line); font-size: .95rem; }
+  .pq-verdict b { color: var(--text); }
+  .pq-verdict.is-exposed { border-color: rgb(255 122 89 / .5); }
+  .pq-verdict.is-ok { border-color: rgb(61 220 151 / .5); }
+  .pq-timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--line-strong); }
+  .pq-ms { position: relative; padding: 26px 20px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .pq-ms::before { content: ''; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--palm); box-shadow: 0 0 0 4px var(--ink-2); }
+  .pq-ms--lagoon::before { background: var(--lagoon); }
+  .pq-ms--sun::before { background: var(--sun); }
+  .pq-when { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em; }
+  .pq-ms p { margin: 0; color: var(--text-dim); font-size: .93rem; flex: 1; }
+  .pq-steps h3 { color: var(--sand-ink); }
+  .pq-offer { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .pq-offer h3 { margin-top: 12px; }
+  .pq-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  @media (max-width: 1000px) { .pq-timeline { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--line-strong); padding-left: 22px; gap: 26px; } .pq-ms { padding: 0; } .pq-ms::before { top: 6px; left: -30px; } }
+  @media (max-width: 900px) { .pq-faq { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .pq-inputs { grid-template-columns: 1fr; } .pq-row { grid-template-columns: 1fr; gap: 4px; } .pq-axis { padding-left: 0; } }
+</style>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLElement | null;
+  const life = $('pq-life') as HTMLInputElement | null;
+  const mig = $('pq-mig') as HTMLInputElement | null;
+  const now = new Date().getFullYear();
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  function update() {
+    if (!life || !mig) return;
+    const x = clamp(Number(life.value) || 0, 1, 60);
+    const y = clamp(Number(mig.value) || 0, 1, 15);
+    const z = Number((document.querySelector('input[name="pq-z"]:checked') as HTMLInputElement | null)?.value || 2032);
+    const end = Math.max(now + x, now + y, z) + 2;
+    const pct = (yr: number) => `${((yr - now) / (end - now)) * 100}%`;
+    $('pq-a0')!.textContent = String(now);
+    $('pq-a1')!.textContent = String(end);
+    $('pq-bar-life')!.style.width = pct(now + x);
+    $('pq-bar-mig')!.style.width = pct(now + y);
+    $('pq-mark')!.style.left = pct(z);
+    $('pq-mark2')!.style.left = pct(z);
+    const v = $('pq-verdict')!;
+    const exposedData = now + x > z;
+    const lateMigration = now + y > z;
+    v.classList.toggle('is-exposed', exposedData || lateMigration);
+    v.classList.toggle('is-ok', !exposedData && !lateMigration);
+    if (exposedData) {
+      v.innerHTML = `<b>Exposed under the ${z} scenario.</b> Data encrypted today must stay private until ${now + x}, past ${z}. Anything copied now could be unlocked while it still matters.`;
+    } else if (lateMigration) {
+      v.innerHTML = `<b>Tight under the ${z} scenario.</b> Your data's shelf life ends before ${z}, but a ${y}-year migration finishes in ${now + y}, after it. Data you create late in the migration is at risk.`;
+    } else {
+      v.innerHTML = `<b>Not exposed under the ${z} scenario.</b> Your data stops mattering by ${now + x} and migration finishes in ${now + y}. Try a later shelf life or an earlier date to test your margin.`;
+    }
+  }
+  document.querySelectorAll('#exposure input').forEach((el) => el.addEventListener('input', update));
+  update();
+</script>

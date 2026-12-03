@@ -34,6 +34,6 @@ export const GET: APIRoute = async () => {
   lines.push(`- Contact form: ${site.url}/contact/`);
   lines.push('');
   lines.push('## Key pages');
-  lines.push(`- Home: ${site.url}/`, `- Marketplace: ${site.url}/marketplace/`, `- Services: ${site.url}/services/`, `- Where we work: ${site.url}/locations/`, `- About: ${site.url}/about/`, `- FAQ: ${site.url}/faq/`);
+  lines.push(`- Home: ${site.url}/`, `- Marketplace: ${site.url}/marketplace/`, `- Services: ${site.url}/services/`, `- Where we work: ${site.url}/locations/`, `- About: ${site.url}/about/`, `- Post-quantum readiness: ${site.url}/quantum-ready/`, `- FAQ: ${site.url}/faq/`);
   return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

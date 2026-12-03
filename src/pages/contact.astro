@@ -36,6 +36,7 @@ const products = (await getCollection('products', ({ data }) => import.meta.env.
           <select id="interest" name="interest">
             <option value="call">A free scoping call</option>
             <option value="custom">A custom build</option>
+            <option value="quantum">Post-quantum readiness</option>
             <optgroup label="Marketplace">
               {products.map((p) => <option value={p.id}>{p.data.title}</option>)}
             </optgroup>

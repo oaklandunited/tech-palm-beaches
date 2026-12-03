@@ -134,6 +134,42 @@ export const faqGroups: FaqGroup[] = [
       },
     ],
   },
+  {
+    id: 'post-quantum',
+    title: 'Post-quantum security',
+    items: [
+      {
+        id: 'harvest-now-decrypt-later',
+        q: 'What is "harvest now, decrypt later"?',
+        a: '<p>Attackers can copy encrypted data today, from a breach or by intercepting traffic, and store it until a quantum computer can unlock it. Data that only needs to stay private for a few months is not at much risk. Client files, health records, contracts and trade secrets that must stay confidential for ten years or more are. See our <a href="/quantum-ready/">post-quantum readiness</a> page.</p>',
+      },
+      {
+        id: 'when-quantum',
+        q: 'When will quantum computers break today\'s encryption?',
+        a: '<p>Nobody knows, and estimates differ. What is fixed are the deadlines. <a href="https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks" rel="noopener">Executive Order 14412</a> (June 2026) gives federal agencies until December 31, 2030 to move their most sensitive systems to post-quantum encryption, and until December 31, 2031 for post-quantum authentication. We plan against several dates rather than betting on one prediction.</p>',
+      },
+      {
+        id: 'not-a-contractor',
+        q: 'Does this matter if we don\'t work with the federal government?',
+        a: '<p>It matters most if you hold data that must stay private for years. Federal rules also spread outward: the same order directs federal contractors to meet the post-quantum standards by the end of 2030, and large clients, insurers and auditors tend to pass those expectations on to their vendors.</p>',
+      },
+      {
+        id: 'what-is-cbom',
+        q: 'What is a cryptographic bill of materials (CBOM)?',
+        a: '<p>A structured list of every algorithm, key, certificate and protocol your systems use, and where each one lives. It is the starting point for any migration plan. We deliver it in the CycloneDX 1.6 standard, so auditors and security tools can read it. Our <a href="/quantum-ready/#offers">Cryptographic Inventory Agent</a> builds and updates it for you.</p>',
+      },
+      {
+        id: 'replace-everything',
+        q: 'Do we have to replace all our encryption at once?',
+        a: '<p>No. The usual order is:</p><ol><li>Find what you use.</li><li>Protect data in transit first, with hybrid key exchange that pairs a proven algorithm with the new ML-KEM standard.</li><li>Move signatures and certificates as your vendors support the new standards.</li></ol><p>Symmetric encryption such as AES-256 is not the main concern.</p>',
+      },
+      {
+        id: 'pqc-legal-advice',
+        q: 'Is your post-quantum work legal advice?',
+        a: '<p>No. We assess and build the technology. Where contracts, retention rules or regulations are involved, we prepare the facts and checklists for your counsel to review.</p>',
+      },
+    ],
+  },
 ];
 
 export const homeFaqs = faqGroups.flatMap((g) => g.items).filter((f) => f.home);
@@ -147,3 +183,5 @@ export const faqSchema = (items: Faq[]) => ({
     acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() },
   })),
 });
+
+export const postQuantumFaqs = faqGroups.find((g) => g.id === 'post-quantum')!.items;
