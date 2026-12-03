@@ -27,6 +27,8 @@ const org = {
   name: site.name,
   url: site.url,
   email: site.email,
+  telephone: site.phoneE164,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: site.phoneE164, email: site.email, areaServed: 'US', availableLanguage: 'English' },
   description: site.description,
   logo: `${site.url}/favicon.svg`,
   founder: { '@type': 'Person', name: site.founder },

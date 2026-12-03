@@ -29,6 +29,7 @@ export const GET: APIRoute = async () => {
   for (const g of faqGroups) for (const f of g.items) lines.push(`- [${f.q}](${site.url}/faq/#${f.id})`);
   lines.push('');
   lines.push('## Contact');
+  lines.push(`- Phone: ${site.phone}`);
   lines.push(`- Email: ${site.email}`);
   lines.push(`- Contact form: ${site.url}/contact/`);
   lines.push('');

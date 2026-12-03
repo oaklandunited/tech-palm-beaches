@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { site, nav } from '../data/site';
 const path = Astro.url.pathname;
 ---
@@ -14,6 +15,7 @@ const path = Astro.url.pathname;
       {nav.map((item) => (
         <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
       ))}
+      <a class="nav-phone" href={`tel:${site.phoneE164}`} aria-label={`Call ${site.phone}`}><Icon name="phone" /> {site.phone}</a>
       <a class="btn btn--sm" href="/contact/">Start a project</a>
     </nav>
   </div>

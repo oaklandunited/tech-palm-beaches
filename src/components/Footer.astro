@@ -9,6 +9,7 @@ const year = new Date().getFullYear();
       <div>
         <a class="brand" href="/"><Logo /><span>Tech Palm Beaches</span></a>
         <p class="muted" style="margin-top:18px;max-width:34ch">{site.tagline}</p>
+        <p style="margin:0 0 6px"><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
         <p style="margin:0"><a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
       <div>
