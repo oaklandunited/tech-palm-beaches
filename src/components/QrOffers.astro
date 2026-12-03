@@ -1,0 +1,31 @@
+---
+// The four post-quantum offers, read from the marketplace collection.
+// Published listings link to their page; drafts link to the contact form.
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { categories } from '../data/site';
+const { compact = false } = Astro.props as { compact?: boolean };
+const ids = ['pqc-readiness-audit', 'cryptographic-inventory-agent', 'quantum-safe-connector-hardening', 'pqc-policy-vendor-skill-pack'];
+const all = await getCollection('products');
+const offers = ids.map((id) => all.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+---
+<div class={`grid ${compact ? 'grid-4' : 'grid-2'}`}>
+  {offers.map((p) => {
+    const d = p.data;
+    const href = d.draft ? '/contact/?interest=quantum' : `/marketplace/${p.id}/`;
+    return (
+      <a class="card qr-card-link reveal" href={href} id={p.id}>
+        <span class={`tag tag--${d.category}`} style="align-self:flex-start">{categories[d.category as keyof typeof categories].label.replace(/s$/, '')}</span>
+        <h3>{d.title}</h3>
+        {!compact && <p>{d.summary}</p>}
+        {!compact && (
+          <ul class="checklist" style="gap:8px;font-size:.92rem;margin:6px 0 0">
+            {d.outcomes.map((o) => <li><Icon name="check" /><span>{o}</span></li>)}
+          </ul>
+        )}
+        {compact && <p style="font-size:.93rem">{d.outcomes[0]}</p>}
+        <span class="go">{d.draft ? 'Ask about this' : 'Details'} <Icon name="arrow" class="si" /></span>
+      </a>
+    );
+  })}
+</div>

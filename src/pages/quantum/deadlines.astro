@@ -1,0 +1,88 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrNext from '../../components/QrNext.astro';
+import { milestones, cnsaTable, SRC } from '../../data/quantum';
+const sources = [SRC.eo, SRC.cnsa, SRC.cnsaFaq, SRC.nist, SRC.fips203];
+---
+<QuantumLayout title="Post-Quantum Deadlines and Standards" description="Executive Order 14412, NSA CNSA 2.0 and NIST FIPS 203, 204 and 205: the post-quantum dates from 2030 to 2033, and what they mean for private companies.">
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">Deadlines</span>
+      <h1 style="margin-top:20px">The standards are final. <span class="grad-q">The dates are set.</span></h1>
+      <p class="lede">The US government has put firm dates on the move to post-quantum cryptography. They apply directly to federal agencies, contractors and national security systems, and they reach everyone else through contracts, insurers and auditors.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Timeline</span><h2>2024 to 2033 at a glance.</h2></div></div>
+      <ol class="qr-tl reveal">
+        {milestones.map((m) => (
+          <li class={`t-${m.tone}`}><b>{m.when}</b><p>{m.what}</p><a class="go" href={m.src} rel="noopener">Source <Icon name="arrow" class="si" /></a></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">Executive Order 14412</span>
+        <h2>Securing the Nation Against Advanced Cryptographic Attacks.</h2>
+        <p class="lede">Signed June 22, 2026 and published in the Federal Register on June 25, 2026.</p>
+        <a class="btn btn--ghost" href={SRC.eo.url} rel="noopener">Read the order <Icon name="arrow" /></a>
+      </div>
+      <div class="card reveal">
+        <ul class="checklist" style="margin:0">
+          <li><Icon name="check" /><span><strong>December 31, 2030:</strong> federal agencies move their most sensitive systems to post-quantum encryption.</span></li>
+          <li><Icon name="check" /><span><strong>December 31, 2031:</strong> post-quantum authentication across those systems.</span></li>
+          <li><Icon name="check" /><span><strong>End of 2030:</strong> federal contractors comply with the post-quantum standards (FIPS).</span></li>
+          <li><Icon name="check" /><span>Agencies appoint migration leads and work to shorter, defined schedules.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">NSA CNSA 2.0</span><h2>Category by category, through 2033.</h2><p class="lede">CNSA 2.0 is mandatory for national security systems. Many commercial organizations use it as their reference timeline.</p></div></div>
+      <div class="qr-table-wrap reveal">
+        <table class="qr-table">
+          <thead><tr><th>Technology</th><th>Support and prefer by</th><th>Use exclusively by</th></tr></thead>
+          <tbody>{cnsaTable.map((r) => <tr><td>{r.cat}</td><td class="num">{r.prefer}</td><td class="num">{r.only}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:16px;font-size:.9rem">Source: <a href={SRC.cnsa.url} rel="noopener">NSA CNSA 2.0 advisory</a>. The NSA's FAQ states its intent for all national security systems to be quantum-resistant by 2035.</p>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">If you aren't a federal contractor</span>
+        <h2>The dates still reach you.</h2>
+        <p class="lede">Government deadlines have a way of becoming market expectations, as they did for multi-factor login and software bills of materials.</p>
+      </div>
+      <div class="card reveal">
+        <ul class="checklist" style="margin:0">
+          <li><Icon name="check" /><span>Large clients start asking vendors for a post-quantum plan.</span></li>
+          <li><Icon name="check" /><span>Cyber insurers and auditors add cryptography questions.</span></li>
+          <li><Icon name="check" /><span>Software vendors ship the new standards, and old settings become a liability.</span></li>
+          <li><Icon name="check" /><span>Data you hold for years is exposed now, whatever the deadline.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 style="font-size:1.4rem">Sources</h2>
+      <ul class="qr-sources">{sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+      <QrNext />
+    </div>
+  </section>
+
+  <CtaBand title="Map your systems to these dates." text="A readiness audit shows which of your systems each deadline touches, and in what order to act." />
+</QuantumLayout>

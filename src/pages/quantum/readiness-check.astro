@@ -1,0 +1,74 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrNext from '../../components/QrNext.astro';
+import ExposureCalculator from '../../components/ExposureCalculator.astro';
+import { checklist } from '../../data/quantum';
+---
+<QuantumLayout title="Post-Quantum Readiness Check" description="Work out how long your data stays exposed to quantum attacks and score your post-quantum readiness in ten questions. Free, private, runs in your browser.">
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">Readiness check</span>
+      <h1 style="margin-top:20px">Two minutes to see <span class="grad-q">where you stand.</span></h1>
+      <p class="lede">Two quick tools. Both run in your browser, and nothing you enter is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exposure">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">Part 1: Exposure window</span>
+        <h2>How long is your data exposed?</h2>
+        <p class="lede">Data copied today stays at risk as long as it still matters. Compare that with how long a migration would take and a planning date for a quantum computer that can break today's encryption.</p>
+        <p class="muted" style="font-size:.95rem">This is Mosca's inequality. Try a few dates: if you're exposed under the earlier ones, it's time to start.</p>
+      </div>
+      <ExposureCalculator />
+    </div>
+  </section>
+
+  <section class="section section--ink2" id="self-check">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <span class="eyebrow">Part 2: Readiness self-check</span>
+        <h2 style="margin-bottom:24px">Tick what is true today.</h2>
+        <ul class="qr-check">
+          {checklist.map((c, i) => <li><label><input type="checkbox" data-qr-check /><span>{c}</span></label></li>)}
+        </ul>
+      </div>
+      <div class="card qr-score" aria-live="polite">
+        <span class="eyebrow">Your result</span>
+        <div class="qr-score-num"><span id="qr-n">0</span><small> of {checklist.length}</small></div>
+        <div class="qr-meter" aria-hidden="true"><i id="qr-meter"></i></div>
+        <h3 id="qr-band" style="margin:0">Starting point</h3>
+        <p id="qr-advice" style="margin:0">Most businesses start here. The first step is finding what you use: an inventory of your systems, vendors and the data they hold.</p>
+        <a class="btn btn--lagoon" href="/contact/?interest=quantum">Talk through your result</a>
+        <p class="muted" style="font-size:.8rem;margin:0">A rough guide for conversation, not a security rating.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><QrNext /></div>
+  </section>
+
+  <CtaBand title="Want a real answer, not a quiz?" text="A readiness audit measures your exposure system by system and gives you a ranked plan." />
+</QuantumLayout>
+
+<script>
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-qr-check]'));
+  const bands = [
+    { max: 3, name: 'Starting point', text: 'Most businesses start here. The first step is finding what you use: an inventory of your systems, vendors and the data they hold.' },
+    { max: 7, name: 'Partway there', text: 'You have the basics. The gaps are usually vendor commitments, certificate tracking and a named owner. A readiness audit turns them into a ranked plan.' },
+    { max: 10, name: 'Well placed', text: 'You are ahead of most. Next: protect data in transit with hybrid key exchange and keep your inventory current with scheduled scans.' },
+  ];
+  function score() {
+    const n = boxes.filter((b) => b.checked).length;
+    const band = bands.find((b) => n <= b.max)!;
+    document.getElementById('qr-n')!.textContent = String(n);
+    (document.getElementById('qr-meter') as HTMLElement).style.width = `${(n / boxes.length) * 100}%`;
+    document.getElementById('qr-band')!.textContent = band.name;
+    document.getElementById('qr-advice')!.textContent = band.text;
+  }
+  boxes.forEach((b) => b.addEventListener('change', score));
+  score();
+</script>

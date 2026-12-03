@@ -1,0 +1,96 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrOffers from '../../components/QrOffers.astro';
+import { site } from '../../data/site';
+import { SRC } from '../../data/quantum';
+
+const explore = [
+  { href: '/quantum/threat/', icon: 'shield', title: 'The threat', text: 'What quantum computers break, what they don’t, and why data copied today is already at risk.' },
+  { href: '/quantum/deadlines/', icon: 'compass', title: 'Deadlines', text: 'The federal and NSA dates for 2030 to 2033, and how they reach private companies.' },
+  { href: '/quantum/services/', icon: 'layers', title: 'Services', text: 'An audit, an inventory agent, connector hardening and policy skills.' },
+  { href: '/quantum/industries/', icon: 'scale', title: 'Industries', text: 'Where to start for law firms, healthcare, finance, contractors and software teams.' },
+  { href: '/quantum/readiness-check/', icon: 'check', title: 'Readiness check', text: 'Work out your exposure window and score your readiness in two minutes.' },
+  { href: '/quantum/faq/', icon: 'book', title: 'FAQ and glossary', text: 'Plain answers, and the terms you will hear from vendors.' },
+];
+const why = [
+  { title: 'Builder-led', text: 'The person who scopes the work builds it. No hand-offs to a junior team.' },
+  { title: 'Technology and law', text: `${site.founderCredential}. We prepare the facts your counsel needs; we never give legal advice.` },
+  { title: 'Open standards', text: 'NIST FIPS 203, 204 and 205, CycloneDX 1.6 and proven open-source scanners. You own every report.' },
+  { title: 'AI-native', text: 'We build AI agents and MCP connectors, so we harden the connections most security reviews miss.' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Quantum Ready by Tech Palm Beaches',
+  url: `${site.url}/quantum/`,
+  about: 'Post-quantum cryptography readiness',
+  isPartOf: { '@id': `${site.url}/#org` },
+};
+---
+<QuantumLayout title="Quantum Ready: Post-Quantum Security" description="Quantum Ready by Tech Palm Beaches: post-quantum readiness audits, cryptographic inventories and quantum-safe connectors for businesses that keep secrets." schema={schema}>
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">Quantum Ready by Tech Palm Beaches</span>
+      <h1 style="margin-top:20px">Keep today's secrets safe from <span class="grad-q">tomorrow's computers.</span></h1>
+      <p class="lede">Encrypted data copied today can be unlocked once quantum computers are strong enough. Quantum Ready finds where your business is exposed, how long for, and what to fix first, before the deadlines arrive.</p>
+      <div class="btn-row" style="margin-top:30px">
+        <a class="btn btn--lagoon" href="/quantum/readiness-check/">Check your readiness <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="/quantum/deadlines/">See the deadlines</a>
+      </div>
+      <div class="qr-facts">
+        <div><b>Aug 2024</b><span>NIST's first post-quantum standards are final.</span><a href={SRC.nist.url} rel="noopener">NIST</a></div>
+        <div><b>Dec 31, 2030</b><span>Federal deadline to move the most sensitive systems to post-quantum encryption.</span><a href={SRC.eo.url} rel="noopener">Executive Order 14412</a></div>
+        <div><b>2033</b><span>NSA deadline for web browsers, servers, cloud services and operating systems.</span><a href={SRC.cnsa.url} rel="noopener">NSA CNSA 2.0</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Harvest now, decrypt later</span><h2>The risk starts before the quantum computer exists.</h2></div>
+        <a class="btn btn--ghost" href="/quantum/threat/">How the threat works <Icon name="arrow" /></a></div>
+      <div class="qr-flow reveal">
+        <div><h3>Capture</h3><p>An attacker copies encrypted files or traffic today, from a breach or a tapped connection.</p></div>
+        <div><h3>Store</h3><p>The data sits in storage. Today's encryption keeps it locked, for now.</p></div>
+        <div><h3>Decrypt</h3><p>A large enough quantum computer breaks the key exchange. Anything still sensitive is exposed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Explore Quantum Ready</span><h2>Everything you need to plan, in one place.</h2></div></div>
+      <div class="grid grid-3">
+        {explore.map((e) => (
+          <a class="card qr-card-link reveal" href={e.href}>
+            <div class="icon-tile icon-tile--lagoon"><Icon name={e.icon} /></div>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+            <span class="go">Open <Icon name="arrow" class="si" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Services</span><h2>Four ways to get ready.</h2><p class="lede">Start with the audit, or go straight to the piece you need.</p></div>
+        <a class="btn btn--ghost" href="/quantum/services/">All services <Icon name="arrow" /></a></div>
+      <QrOffers compact />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Why Tech Palm Beaches</span><h2>Security work that holds up to scrutiny.</h2></div></div>
+      <div class="grid grid-4">
+        {why.map((w) => <div class="card reveal"><h3 style="margin-top:0">{w.title}</h3><p>{w.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Find out how long your data stays exposed." text="Start with a free 30-minute call. We'll tell you whether a full readiness audit is worth it for your business." />
+</QuantumLayout>

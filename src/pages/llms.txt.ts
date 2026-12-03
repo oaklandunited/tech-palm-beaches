@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site, regions, categories } from '../data/site';
 import { faqGroups } from '../data/faq';
+import { qrNav } from '../data/quantum';
 
 export const GET: APIRoute = async () => {
   const products = (await getCollection('products', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
@@ -32,6 +33,10 @@ export const GET: APIRoute = async () => {
   lines.push(`- Phone: ${site.phone}`);
   lines.push(`- Email: ${site.email}`);
   lines.push(`- Contact form: ${site.url}/contact/`);
+  lines.push('');
+  lines.push('## Quantum Ready (post-quantum security microsite)');
+  lines.push('Quantum Ready by Tech Palm Beaches covers post-quantum cryptography readiness: harvest-now-decrypt-later risk, the federal and NSA deadlines (2030 to 2033), services, industries, a readiness check and a glossary.');
+  for (const n of qrNav) lines.push(`- ${n.label}: ${site.url}${n.href}`);
   lines.push('');
   lines.push('## Key pages');
   lines.push(`- Home: ${site.url}/`, `- Marketplace: ${site.url}/marketplace/`, `- Services: ${site.url}/services/`, `- Where we work: ${site.url}/locations/`, `- About: ${site.url}/about/`, `- Post-quantum readiness: ${site.url}/quantum-ready/`, `- FAQ: ${site.url}/faq/`);

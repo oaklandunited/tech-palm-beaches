@@ -1,0 +1,12 @@
+---
+// "Previous / Next" links between Quantum Ready pages, in navigation order.
+import { qrNav } from '../data/quantum';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const i = qrNav.findIndex((n) => n.href === path);
+const prev = i > 0 ? qrNav[i - 1] : null;
+const next = i >= 0 && i < qrNav.length - 1 ? qrNav[i + 1] : null;
+---
+<nav class="qr-next" aria-label="Quantum Ready pages">
+  {prev ? <a href={prev.href}><small>Previous</small><span>{prev.label}</span></a> : <span></span>}
+  {next ? <a href={next.href} style="text-align:right"><small>Next</small><span>{next.label}</span></a> : <a href="/contact/?interest=quantum" style="text-align:right"><small>Ready to start?</small><span>Book a readiness call</span></a>}
+</nav>

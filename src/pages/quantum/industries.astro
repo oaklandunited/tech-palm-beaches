@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrNext from '../../components/QrNext.astro';
+import { industries } from '../../data/quantum';
+const all = await getCollection('products');
+const title = (id: string) => all.find((p) => p.id === id)?.data.title ?? 'Readiness audit';
+---
+<QuantumLayout title="Post-Quantum Readiness by Industry" description="Where post-quantum risk sits and where to start for law firms, healthcare practices, financial firms, government contractors and software teams.">
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">Industries</span>
+      <h1 style="margin-top:20px">The longer your data stays secret, <span class="grad-q">the sooner you start.</span></h1>
+      <p class="lede">Post-quantum risk follows the data. These are the businesses we see with the longest-lived secrets, and the first three steps we'd take with each.</p>
+      <nav class="qr-chips" aria-label="Industries on this page">
+        {industries.map((i) => <a href={`#${i.id}`}>{i.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {industries.map((i) => (
+        <article class="qr-ind reveal" id={i.id}>
+          <div>
+            <div class="icon-tile icon-tile--lagoon"><Icon name={i.icon} /></div>
+            <h2 style="margin-top:14px">{i.name}</h2>
+            <a class="go" href={`/quantum/services/#${i.offer}`}>Suggested start: {title(i.offer)} <Icon name="arrow" class="si" /></a>
+          </div>
+          <dl>
+            <div><dt>What's at stake</dt><dd>{i.data}</dd></div>
+            <div><dt>Why it matters</dt><dd>{i.why}</dd></div>
+            <div><dt>First three steps</dt><dd><ol style="margin:6px 0 0;padding-left:1.2em;display:grid;gap:6px">{i.first.map((f) => <li>{f}</li>)}</ol></dd></div>
+          </dl>
+        </article>
+      ))}
+      <p class="muted" style="font-size:.9rem;margin-top:24px">This is general information about technology, not legal or compliance advice for your business.</p>
+      <QrNext />
+    </div>
+  </section>
+
+  <CtaBand title="See what this looks like for your business." text="A free 30-minute call is enough to map your highest-risk data to a first step." />
+</QuantumLayout>
