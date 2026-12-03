@@ -3,8 +3,14 @@ import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import QrNext from '../../components/QrNext.astro';
-import { milestones, cnsaTable, SRC } from '../../data/quantum';
+import { getCollection } from 'astro:content';
+import { milestones, cnsaTable, SRC, industries, mapperIndustries } from '../../data/quantum';
 const sources = [SRC.eo, SRC.cnsa, SRC.cnsaFaq, SRC.nist, SRC.fips203];
+const products = await getCollection('products');
+const mapData = JSON.stringify({
+  src: { eo: SRC.eo.url, cnsa: SRC.cnsa.url, nist: SRC.nist.url },
+  ind: Object.fromEntries(industries.map((i) => [i.id, { first: i.first[0], offer: i.offer, offerTitle: products.find((p) => p.id === i.offer)?.data.title ?? '' }])),
+});
 ---
 <QuantumLayout title="Post-Quantum Deadlines and Standards" description="Executive Order 14412, NSA CNSA 2.0 and NIST FIPS 203, 204 and 205: the post-quantum dates from 2030 to 2033, and what they mean for private companies.">
   <section class="qr-hero">
@@ -15,7 +21,30 @@ const sources = [SRC.eo, SRC.cnsa, SRC.cnsaFaq, SRC.nist, SRC.fips203];
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="mapper">
+    <div class="wrap qr-gen">
+      <form class="card qr-gen-form qr-map" id="dm-form" onsubmit="return false">
+        <span class="eyebrow">Deadline mapper</span>
+        <h2 style="font-size:1.5rem;margin:6px 0 4px">Which dates apply to you?</h2>
+        <div class="field"><label for="dm-ind">Your business</label>
+          <select id="dm-ind">{mapperIndustries.map((m) => <option value={m.id}>{m.label}</option>)}</select>
+        </div>
+        <ul class="qr-check">
+          <li><label><input type="checkbox" id="dm-fed" /><span>We sell to federal agencies or to their contractors</span></label></li>
+          <li><label><input type="checkbox" id="dm-nss" /><span>We build or run systems for defense or national security customers</span></label></li>
+        </ul>
+        <div class="field"><label for="dm-life">Years your most sensitive data must stay private</label><input id="dm-life" type="number" min="1" max="60" value="10" inputmode="numeric" /></div>
+      </form>
+      <div class="qr-gen-out">
+        <div class="qr-gen-head"><h2 style="font-size:1.35rem;margin:0">Your timeline</h2><button class="btn btn--sm btn--ghost" type="button" id="dm-copy">Copy</button></div>
+        <ol class="qr-mytl" id="dm-out" aria-live="polite"></ol>
+        <p class="qr-callout" id="dm-next" style="margin-top:18px"></p>
+        <p class="muted" style="font-size:.8rem;margin-top:12px">General information from the published sources below, not legal or compliance advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Timeline</span><h2>2024 to 2033 at a glance.</h2></div></div>
       <ol class="qr-tl reveal">
@@ -26,7 +55,7 @@ const sources = [SRC.eo, SRC.cnsa, SRC.cnsaFaq, SRC.nist, SRC.fips203];
     </div>
   </section>
 
-  <section class="section section--ink2">
+  <section class="section">
     <div class="wrap split" style="align-items:start">
       <div class="reveal">
         <span class="eyebrow">Executive Order 14412</span>
@@ -45,7 +74,7 @@ const sources = [SRC.eo, SRC.cnsa, SRC.cnsaFaq, SRC.nist, SRC.fips203];
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--ink2">
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">NSA CNSA 2.0</span><h2>Category by category, through 2033.</h2><p class="lede">CNSA 2.0 is mandatory for national security systems. Many commercial organizations use it as their reference timeline.</p></div></div>
       <div class="qr-table-wrap reveal">
@@ -58,7 +87,7 @@ const sources = [SRC.eo, SRC.cnsa, SRC.cnsaFaq, SRC.nist, SRC.fips203];
     </div>
   </section>
 
-  <section class="section section--ink2">
+  <section class="section">
     <div class="wrap split" style="align-items:start">
       <div class="reveal">
         <span class="eyebrow">If you aren't a federal contractor</span>
@@ -76,7 +105,7 @@ const sources = [SRC.eo, SRC.cnsa, SRC.cnsaFaq, SRC.nist, SRC.fips203];
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--ink2">
     <div class="wrap">
       <h2 style="font-size:1.4rem">Sources</h2>
       <ul class="qr-sources">{sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
@@ -86,3 +115,45 @@ const sources = [SRC.eo, SRC.cnsa, SRC.cnsaFaq, SRC.nist, SRC.fips203];
 
   <CtaBand title="Map your systems to these dates." text="A readiness audit shows which of your systems each deadline touches, and in what order to act." />
 </QuantumLayout>
+
+<script define:vars={{ mapData }}>
+  const D = JSON.parse(mapData);
+  const $ = (id) => document.getElementById(id);
+  const now = new Date().getFullYear();
+  let plain = '';
+  function esc(t) { return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function build() {
+    const ind = $('dm-ind').value;
+    const fed = $('dm-fed').checked || ind === 'contractors';
+    const nss = $('dm-nss').checked;
+    const life = Math.min(60, Math.max(1, Number($('dm-life').value) || 1));
+    const rows = [
+      { y: 2024.6, when: 'Aug 2024', what: 'NIST post-quantum standards are final. Vendors can now ship them.', src: D.src.nist, tone: 'done' },
+    ];
+    if (nss) {
+      rows.push({ y: 2030.1, when: '2030', what: 'CNSA 2.0: software signing and network equipment must use quantum-resistant algorithms exclusively.', src: D.src.cnsa, tone: 'lagoon' });
+      rows.push({ y: 2033, when: '2033', what: 'CNSA 2.0: web browsers, servers, cloud services and operating systems.', src: D.src.cnsa, tone: 'lagoon' });
+    }
+    if (fed) {
+      rows.push({ y: 2030.9, when: 'End of 2030', what: 'Executive Order 14412: federal contractors meet the post-quantum standards.', src: D.src.eo, tone: 'sun' });
+      rows.push({ y: 2031.9, when: 'Dec 31, 2031', what: 'Your federal customers must have post-quantum authentication in place. Expect it in contract terms.', src: D.src.eo, tone: 'sun' });
+    } else {
+      rows.push({ y: 2030.95, when: '2030 to 2031', what: 'Federal deadlines. Large clients, insurers and auditors often pass these expectations on to their vendors.', src: D.src.eo, tone: 'sun' });
+    }
+    rows.push({ y: now + life, when: String(now + life), what: `Data you create this year must stay private until here. If it is copied today, it is exposed whenever a quantum computer arrives before ${now + life}.`, src: '', tone: 'coral' });
+    rows.sort((a, b) => a.y - b.y);
+    $('dm-out').innerHTML = rows.map((r) => `<li class="t-${r.tone}"><b>${esc(r.when)}</b><span>${esc(r.what)}${r.src ? ` <a href="${esc(r.src)}" rel="noopener">Source</a>` : ''}</span></li>`).join('');
+    const info = D.ind[ind];
+    const next = info ? `<strong>First step for you:</strong> ${esc(info.first)}. <a href="/quantum/services/#${esc(info.offer)}">Suggested start: ${esc(info.offerTitle)}</a>` : `<strong>First step for you:</strong> list the systems and vendors that hold your most sensitive data. <a href="/quantum/vendor-questions/">Ask your vendors</a>`;
+    $('dm-next').innerHTML = next;
+    plain = rows.map((r) => `${r.when}: ${r.what}`).join('\n');
+  }
+  $('dm-form').addEventListener('input', build);
+  $('dm-form').addEventListener('change', build);
+  $('dm-copy').addEventListener('click', async () => {
+    const b = $('dm-copy');
+    try { await navigator.clipboard.writeText(`My post-quantum timeline (Quantum Ready by Tech Palm Beaches)\n\n${plain}\n`); b.textContent = 'Copied'; } catch { b.textContent = 'Copy failed'; }
+    setTimeout(() => (b.textContent = 'Copy'), 2000);
+  });
+  build();
+</script>

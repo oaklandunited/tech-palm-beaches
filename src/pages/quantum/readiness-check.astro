@@ -47,6 +47,48 @@ import { checklist } from '../../data/quantum';
     </div>
   </section>
 
+  <section class="section" id="summary">
+    <div class="wrap qr-gen">
+      <div class="card qr-summary" id="qr-summary">
+        <div class="qr-summary-head">
+          <span class="eyebrow">Your readiness summary</span>
+          <span class="mono muted" style="font-size:.75rem">Quantum Ready by Tech Palm Beaches</span>
+        </div>
+        <dl class="qr-summary-grid">
+          <div><dt>Data must stay private</dt><dd id="sum-life"></dd></div>
+          <div><dt>Migration time</dt><dd id="sum-mig"></dd></div>
+          <div><dt>Planning date</dt><dd id="sum-z"></dd></div>
+          <div><dt>Self-check</dt><dd id="sum-score"></dd></div>
+        </dl>
+        <p id="sum-verdict" class="qr-summary-verdict"></p>
+        <div class="qr-summary-cols">
+          <div><h3>In place</h3><ul id="sum-have"></ul></div>
+          <div><h3>Still to do</h3><ul id="sum-todo"></ul></div>
+        </div>
+        <p class="muted qr-summary-foot">A rough guide for planning, not a security rating or legal advice. techpalmbeaches.com/quantum · (561) 260-5120</p>
+      </div>
+
+      <div>
+        <span class="eyebrow">Keep a copy</span>
+        <h2 style="margin-bottom:10px">Save or email your summary.</h2>
+        <p class="lede">The summary updates as you change your answers above.</p>
+        <div class="btn-row" style="margin:18px 0 28px"><button class="btn btn--ghost" type="button" id="sum-print">Print or save as PDF</button></div>
+        <form class="card qr-gen-form" id="sum-form" novalidate>
+          <div class="field"><label for="sum-email">Email me this summary</label><input id="sum-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@company.com" /></div>
+          <div class="qr-gen-two">
+            <div class="field"><label for="sum-name">Name (optional)</label><input id="sum-name" name="name" autocomplete="name" maxlength="80" /></div>
+            <div class="field"><label for="sum-company">Company (optional)</label><input id="sum-company" name="company" autocomplete="organization" maxlength="100" /></div>
+          </div>
+          <ul class="qr-check"><li><label><input type="checkbox" id="sum-follow" /><span>Also ask Gregg to follow up with me about my results</span></label></li></ul>
+          <div class="hp" aria-hidden="true"><label for="sum-website">Leave blank</label><input id="sum-website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <button class="btn btn--lagoon" type="submit" id="sum-send" style="justify-self:start">Email my summary</button>
+          <p id="sum-status" class="muted" role="status" aria-live="polite" style="margin:0;font-size:.9rem"></p>
+          <p class="muted" style="margin:0;font-size:.8rem">We send one email and don't add you to any list. See our <a href="/privacy/">privacy policy</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap"><QrNext /></div>
   </section>
@@ -71,4 +113,62 @@ import { checklist } from '../../data/quantum';
   }
   boxes.forEach((b) => b.addEventListener('change', score));
   score();
+</script>
+
+<script>
+  const ts = Math.floor(Date.now() / 1000);
+  const g = (id: string) => document.getElementById(id) as HTMLElement;
+  const now = new Date().getFullYear();
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  const vals = () => {
+    const life = clamp(Number((g('pq-life') as HTMLInputElement).value) || 1, 1, 60);
+    const mig = clamp(Number((g('pq-mig') as HTMLInputElement).value) || 1, 1, 15);
+    const z = Number((document.querySelector('input[name="pq-z"]:checked') as HTMLInputElement | null)?.value || 2032);
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-qr-check]'));
+    return { life, mig, z, boxes };
+  };
+  function li(t: string) { const el = document.createElement('li'); el.textContent = t; return el; }
+  function summary() {
+    const { life, mig, z, boxes } = vals();
+    g('sum-life').textContent = `${life} years (until ${now + life})`;
+    g('sum-mig').textContent = `${mig} years (done ${now + mig})`;
+    g('sum-z').textContent = `${z}`;
+    const n = boxes.filter((b) => b.checked).length;
+    g('sum-score').textContent = `${n} of ${boxes.length}`;
+    g('sum-verdict').textContent = now + life > z
+      ? `Exposed under the ${z} scenario: data encrypted today must stay private until ${now + life}.`
+      : now + mig > z ? `Tight under the ${z} scenario: a ${mig}-year migration finishes in ${now + mig}.` : `Not exposed under the ${z} scenario.`;
+    const have = g('sum-have'), todo = g('sum-todo');
+    have.replaceChildren(); todo.replaceChildren();
+    boxes.forEach((b) => { const t = b.closest('label')?.textContent?.trim() || ''; (b.checked ? have : todo).appendChild(li(t)); });
+    if (!have.children.length) have.appendChild(li('Nothing ticked yet'));
+    if (!todo.children.length) todo.appendChild(li('Nothing left on this list'));
+  }
+  document.querySelectorAll('#exposure input, [data-qr-check]').forEach((el) => { el.addEventListener('input', summary); el.addEventListener('change', summary); });
+  summary();
+  g('sum-print').addEventListener('click', () => window.print());
+  g('sum-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = g('sum-status');
+    const email = (g('sum-email') as HTMLInputElement).value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Please enter a valid email address.'; return; }
+    const { life, mig, z, boxes } = vals();
+    const fd = new FormData();
+    fd.set('email', email);
+    fd.set('name', (g('sum-name') as HTMLInputElement).value);
+    fd.set('company', (g('sum-company') as HTMLInputElement).value);
+    fd.set('followup', (g('sum-follow') as HTMLInputElement).checked ? '1' : '0');
+    fd.set('website', (g('sum-website') as HTMLInputElement).value);
+    fd.set('ts', String(ts));
+    fd.set('life', String(life)); fd.set('mig', String(mig)); fd.set('z', String(z));
+    fd.set('checks', boxes.map((b, i) => (b.checked ? i : -1)).filter((i) => i >= 0).join(','));
+    const btn = g('sum-send') as HTMLButtonElement;
+    btn.disabled = true; status.textContent = 'Sending...';
+    try {
+      const r = await fetch('/api/report.php', { method: 'POST', body: fd });
+      const j = await r.json().catch(() => ({ ok: false }));
+      status.textContent = j.ok ? 'Sent. Check your inbox in a minute or two.' : (j.error || 'Sorry, something went wrong. Please try again.');
+    } catch { status.textContent = 'Sorry, the summary could not be sent. Please try again later.'; }
+    btn.disabled = false;
+  });
 </script>

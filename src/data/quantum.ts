@@ -16,6 +16,8 @@ export const qrNav = [
   { href: '/quantum/services/', label: 'Services' },
   { href: '/quantum/industries/', label: 'Industries' },
   { href: '/quantum/readiness-check/', label: 'Readiness check' },
+  { href: '/quantum/vendor-questions/', label: 'Vendor questions' },
+  { href: '/quantum/samples/', label: 'Samples' },
   { href: '/quantum/faq/', label: 'FAQ' },
 ];
 
@@ -25,6 +27,7 @@ export const SRC = {
   fips203: { label: 'NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard', url: 'https://csrc.nist.gov/pubs/fips/203/final' },
   cnsa: { label: 'NSA, Announcing the Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)', url: 'https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF' },
   cnsaFaq: { label: 'NSA, CNSA 2.0 and Quantum Computing FAQ', url: 'https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF' },
+  nsaQkd: { label: 'NSA, Post-Quantum Cybersecurity Resources (quantum key distribution guidance)', url: 'https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/' },
   cdx: { label: 'CycloneDX, cryptographic asset use cases (CBOM)', url: 'https://cyclonedx.org/use-cases/cryptographic-algorithm/' },
 };
 
@@ -148,4 +151,65 @@ export const glossary = [
   { term: 'Mosca’s inequality', def: 'If data’s required secrecy period plus your migration time is longer than the time until a CRQC arrives, the data is already at risk.' },
   { term: 'Crypto-agility', def: 'Building systems so algorithms can be swapped without rewriting everything.' },
   { term: 'mTLS', def: 'Mutual TLS: both sides of a connection prove their identity with certificates, not just the server.' },
+];
+
+// ---------- Vendor question generator ----------
+export const vendorCore = [
+  'Do you have a published roadmap for adopting the NIST post-quantum standards (FIPS 203, 204 and 205)? If so, please share it.',
+  'Does your service support hybrid post-quantum key exchange (for example X25519MLKEM768) for connections to and from our account today? If not, when do you expect to?',
+  'Which encryption algorithms and key sizes protect our data in transit and at rest?',
+  'Can you provide a cryptographic bill of materials (CBOM) or an equivalent inventory for the product we use?',
+  'When do you plan to move certificates and digital signatures to post-quantum standards such as ML-DSA?',
+  'Who is the right contact for follow-up questions about cryptography and security?',
+];
+export const vendorCategories = [
+  { id: 'email', label: 'Email and calendar', qs: ['Are connections between mail servers, and from our users\' email apps, protected with TLS 1.3 and hybrid post-quantum key exchange?'] },
+  { id: 'files', label: 'File sharing and document storage', qs: ['Is stored data encrypted with AES-256, and how are the encryption keys protected?', 'Are sharing links, sync clients and web access protected with hybrid post-quantum key exchange?'] },
+  { id: 'web', label: 'Website hosting and CDN', qs: ['Can we enable TLS 1.3 with hybrid post-quantum key exchange for our domains, and is it on by default?'] },
+  { id: 'vpn', label: 'VPN and remote access', qs: ['Does your VPN or remote access product support hybrid post-quantum key exchange, and in which versions?'] },
+  { id: 'practice', label: 'Practice or case management', qs: ['How long do you keep our records and backups, and how are archived copies encrypted?', 'Are client portals and document exchange protected with hybrid post-quantum key exchange?'] },
+  { id: 'ehr', label: 'Patient records (EHR)', qs: ['How long do you keep patient records and backups, and how are archived copies encrypted?', 'Are connections to labs, pharmacies and other providers covered by your post-quantum roadmap?'] },
+  { id: 'finance', label: 'Accounting, banking and payments', qs: ['What is your plan for post-quantum protection of banking, payment and payroll connections?'] },
+  { id: 'crm', label: 'CRM and marketing tools', qs: ['Do your APIs and webhooks support TLS 1.3 with hybrid post-quantum key exchange?'] },
+  { id: 'backup', label: 'Backup and archiving', qs: ['Are backups encrypted with AES-256, who holds the keys, and how are the keys transported and stored?'] },
+  { id: 'ai', label: 'AI tools and connectors', qs: ['Which connections to your AI service and its connectors support hybrid post-quantum key exchange?', 'How are API keys and connector credentials scoped, and how often are they rotated?'] },
+  { id: 'custom', label: 'Custom or in-house software', qs: ['Which cryptographic libraries does the software use, and can they be upgraded to versions that support ML-KEM and ML-DSA?'] },
+];
+
+// ---------- Myths and facts ----------
+export const myths = [
+  { myth: 'Quantum computers will break all encryption.', fact: 'They threaten public-key methods such as RSA and elliptic-curve cryptography. Symmetric encryption like AES-256 holds up.' },
+  { myth: 'We can wait until a quantum computer exists.', fact: 'Data copied today can be decrypted later. If it must stay private longer than you can afford to wait, the risk has already started.' },
+  { myth: 'This only matters to government and banks.', fact: 'It matters to anyone holding data that must stay private for years. Federal deadlines also reach contractors and vendors.' },
+  { myth: 'Post-quantum means buying quantum hardware.', fact: 'Post-quantum cryptography is software that runs on the computers and servers you already have.' },
+  { myth: 'Our cloud providers will handle all of it.', fact: 'They handle their side. Your own systems, settings, connected apps, devices and contracts are still yours to manage.' },
+  { myth: 'The new algorithms are untested.', fact: 'NIST selected them through a multi-year public evaluation and published the standards in August 2024. Hybrid mode keeps today\'s proven protection alongside them.' },
+  { myth: 'Our encrypted backups are safe forever.', fact: 'They are safe if they use AES-256 and their keys were never sent or stored using RSA or elliptic-curve methods. How the keys are handled is what matters.' },
+  { myth: 'It is a one-time upgrade.', fact: 'Standards keep evolving. NIST is still adding algorithms, so systems should be built to swap them without a rewrite.' },
+];
+
+// ---------- FAQs: your systems and vendors ----------
+export const systemsFaqs: Faq[] = [
+  { id: 'certificates', q: 'Do we need to replace our website\'s SSL/TLS certificates now?', a: '<p>Not yet, for most businesses. Public website certificates still use RSA or elliptic-curve signatures, and post-quantum certificates depend on support from certificate authorities and browsers. The priority today is the key exchange, which protects confidentiality. Plan certificate changes with your provider; the federal deadline for post-quantum authentication is December 31, 2031.</p>' },
+  { id: 'm365-google', q: 'Do Microsoft 365 and Google Workspace handle this for us?', a: '<p>Large providers are moving, and they handle the encryption on their own servers. Your settings, connected apps, devices, exported data and the other vendors you use are still your responsibility. Ask each provider for its post-quantum plan in writing; our <a href="/quantum/vendor-questions/">vendor question generator</a> drafts the request.</p>' },
+  { id: 'vpn', q: 'Are our VPN and remote access affected?', a: '<p>Yes. VPNs use public-key methods to set up each connection, so recorded VPN traffic is a harvest-now, decrypt-later target. Some products now offer hybrid post-quantum key exchange. Remote access is usually one of the first things we recommend updating.</p>' },
+  { id: 'aes-at-rest', q: 'Does data encrypted at rest with AES-256 need to change?', a: '<p>The AES-256 cipher itself is fine. What needs checking is how its keys are handled: if keys are wrapped, sent or stored using RSA or elliptic-curve methods, those steps need the post-quantum update.</p>' },
+  { id: 'backups', q: 'Are our backups and archives at risk?', a: '<p>Archives are attractive targets because they hold years of data in one place. They are protected if they use AES-256 with well-managed keys. They are exposed if they were copied over connections, or keyed with methods, that a quantum computer could later break.</p>' },
+  { id: 'email-encryption', q: 'Is email encryption affected?', a: '<p>Mail moving between servers is protected by TLS, which gains protection as providers add hybrid key exchange. End-to-end email encryption such as S/MIME and PGP relies on RSA or elliptic-curve keys today. For long-lived sensitive documents, a secure portal or file share with modern encryption is usually the better choice for now.</p>' },
+  { id: 'wait-for-vendors', q: 'Should we just wait for our vendors to fix it?', a: '<p>Vendors will fix their products on their own schedules. Your exposure depends on how long your data must stay private. Finding what you use and asking vendors for dates costs little and tells you whether waiting is safe.</p>' },
+  { id: 'crypto-agility', q: 'What is crypto-agility, and why build for it now?', a: '<p>Crypto-agility means building systems so encryption methods can be swapped without rewriting everything: settings instead of hard-coded choices, current libraries and a known inventory. Standards will keep changing, so agility saves money on every future change.</p>' },
+  { id: 'ai-find-crypto', q: 'Can AI tools help find the encryption we use?', a: '<p>Yes. Open-source scanners find cryptography in code, containers and configurations, and an AI agent can check live endpoints, combine the results and explain them in plain language. A person still reviews the findings. That is how our <a href="/quantum/services/#cryptographic-inventory-agent">Cryptographic Inventory Agent</a> works.</p>' },
+  { id: 'inventory-disruption', q: 'What does an inventory involve, and will it disrupt our systems?', a: '<p>It uses read-only scans of code and configuration plus checks of your public endpoints, the same kind of connection any visitor makes. Nothing is changed, and heavier scans can run outside business hours.</p>' },
+  { id: 'passwords', q: 'Are passwords and password storage affected?', a: '<p>Password hashing with modern methods such as bcrypt or Argon2 is not seriously affected. Logins still travel over connections that rely on key exchange, and passkeys and many sign-in systems use elliptic-curve signatures, so they will need updates over time.</p>' },
+  { id: 'qkd', q: 'Isn\'t quantum key distribution the real answer?', a: '<p>Quantum key distribution needs special-purpose hardware and links. The NSA <a href="https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/" rel="noopener">does not recommend it</a> for national security systems unless its limitations are overcome, and favors quantum-resistant algorithms that run on existing systems. For businesses, post-quantum cryptography is the practical path.</p>' },
+];
+
+// ---------- Deadline mapper ----------
+export const mapperIndustries = [
+  { id: 'law', label: 'Law firm' },
+  { id: 'healthcare', label: 'Healthcare practice' },
+  { id: 'finance', label: 'Financial or insurance firm' },
+  { id: 'contractors', label: 'Government contractor' },
+  { id: 'software', label: 'Software or AI company' },
+  { id: 'other', label: 'Other business' },
 ];
