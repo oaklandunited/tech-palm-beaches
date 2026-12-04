@@ -18,6 +18,7 @@ outcomes:
 featured: false
 order: 22
 draft: false
+seoDescription: "Screens new legal inquiries by practice area, gathers conflict-check details, books qualified consultations and logs it all to your practice software."
 ---
 
 ## What it does

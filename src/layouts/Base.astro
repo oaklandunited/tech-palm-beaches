@@ -13,11 +13,12 @@ import { site, regions } from '../data/site';
 type Props = {
   title?: string;
   description?: string;
+  crumb?: string; // breadcrumb name when it differs from the title
   schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 };
-const { title, description = site.metaDescription, schema, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Custom AI Agents, Skills and Tools`;
+const { title, description = site.metaDescription, schema, noindex = false, crumb } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.homeTitle;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 
 const org = {
@@ -54,7 +55,7 @@ if (segs.length && !noindex) {
   segs.forEach((seg, i) => {
     path += `/${seg}`;
     const last = i === segs.length - 1;
-    items.push({ name: sectionNames[seg] && !(last && segs.length > 1) ? sectionNames[seg] : (last ? (title ?? seg) : seg), url: `${site.url}${path}/` });
+    items.push({ name: sectionNames[seg] && !(last && segs.length > 1) ? sectionNames[seg] : (last ? (crumb ?? title ?? seg) : seg), url: `${site.url}${path}/` });
   });
   extra.push({
     '@context': 'https://schema.org',

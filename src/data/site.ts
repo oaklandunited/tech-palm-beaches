@@ -4,6 +4,8 @@ export const site = {
   name: 'Tech Palm Beaches',
   domain: 'techpalmbeaches.com',
   url: 'https://techpalmbeaches.com',
+  // Homepage <title>: leads with the search phrase "AI consultant" (8,100 US searches a month, Dec 2026).
+  homeTitle: 'AI Consultant and Custom AI Agents | Tech Palm Beaches',
   tagline: 'Custom AI agents, skills and tools, built for the way your business actually works.',
   // Short version for search result snippets (keep under ~155 characters).
   metaDescription:
@@ -59,11 +61,11 @@ export const regions: Region[] = [
     name: 'South Florida',
     short: 'Palm Beach, Broward and Miami-Dade',
     mode: 'In person + remote',
-    headline: 'Custom AI development in South Florida',
-    seoTitle: 'AI Development in South Florida',
-    metaDescription: 'Custom AI agents, skills and connectors for South Florida businesses, with on-site workshops in Palm Beach, Broward and Miami-Dade, plus remote work.',
+    headline: 'AI consulting in South Florida',
+    seoTitle: 'AI Consultant in South Florida',
+    metaDescription: 'AI consultant for South Florida businesses: custom AI agents, skills and connectors, with on-site workshops in Palm Beach, Boca Raton and Fort Lauderdale.',
     intro:
-      'Home base. On-site discovery workshops, team training and build sessions across Palm Beach County and the wider South Florida region.',
+      'Home base. On-site AI consulting, discovery workshops, team training and build sessions in West Palm Beach, Boca Raton, Fort Lauderdale and across South Florida.',
     areas: ['West Palm Beach', 'Boca Raton', 'Delray Beach', 'Jupiter', 'Lake Worth Beach', 'Fort Lauderdale', 'Miami'],
     points: [
       'In-person discovery workshop at your office',

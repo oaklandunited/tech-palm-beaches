@@ -18,6 +18,7 @@ outcomes:
 featured: false
 order: 40
 draft: false
+seoDescription: "Fixed-fee security review of your AI agents, MCP connectors and skills: prompt-injection testing, permission cleanup and a prioritized fix list."
 ---
 
 ## What it does

@@ -17,7 +17,13 @@ outcomes:
 featured: true
 order: 51
 draft: false
+seoTitle: "Cryptographic Inventory and CBOM Agent"
+seoDescription: "An agent that builds your cryptographic inventory: scans code, certificates and endpoints, then delivers a CycloneDX 1.6 CBOM and a plain-English summary."
 ---
+
+## What is a cryptographic inventory?
+
+A cryptographic inventory lists every place your systems use encryption: the algorithms, keys, certificates and protocols, and where each one lives. It is the first step in any post-quantum migration. A CBOM (cryptographic bill of materials) is the same inventory in a standard, machine-readable format that auditors, insurers and security tools can read.
 
 ## What it does
 

@@ -19,6 +19,7 @@ outcomes:
 featured: false
 order: 23
 draft: false
+seoDescription: "A secure MCP connector linking your firm's AI tools to matter data in Clio, MyCase or PracticePanther, with permissions and a full audit log."
 ---
 
 ## What it does

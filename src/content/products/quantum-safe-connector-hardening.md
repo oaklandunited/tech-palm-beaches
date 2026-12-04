@@ -17,6 +17,7 @@ outcomes:
 featured: true
 order: 52
 draft: false
+seoDescription: "Move your MCP servers, agent connectors and APIs to hybrid post-quantum TLS and mutual authentication, protecting data from harvest now, decrypt later."
 ---
 
 ## What it does
