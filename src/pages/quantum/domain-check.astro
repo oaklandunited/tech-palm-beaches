@@ -1,0 +1,229 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrNext from '../../components/QrNext.astro';
+import { qr, SRC } from '../../data/quantum';
+import { site } from '../../data/site';
+
+const outcomes = [
+  { pill: 'safe', label: 'Ready', title: 'Accepts post-quantum key exchange', text: 'Connections from browsers and apps that also support it are protected against harvest-now, decrypt-later. Keep it on when you change hosting or CDN.' },
+  { pill: 'weakened', label: 'Not yet', title: 'TLS 1.3, no post-quantum yet', text: 'Usually a server or hosting upgrade, such as a newer TLS library, web server or CDN setting. Rarely a rebuild.' },
+  { pill: 'broken', label: 'Needs TLS 1.3', title: 'Older TLS only', text: 'Post-quantum key exchange only works over TLS 1.3, so turning TLS 1.3 on comes first. Ask your host when it is available.' },
+];
+const notCovered = ['Email, VPNs and remote access', 'APIs, mobile apps and AI connectors', 'Internal systems and databases', 'Stored data and backups', 'Your vendors’ products'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Quantum Ready Domain Check',
+  url: `${site.url}/quantum/domain-check/`,
+  applicationCategory: 'SecurityApplication',
+  operatingSystem: 'Any',
+  description: 'Tests whether a website accepts hybrid post-quantum key exchange (ML-KEM) over TLS 1.3, and reports its TLS version and certificate.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  provider: { '@id': `${site.url}/#org` },
+};
+---
+<QuantumLayout title="Post-Quantum Domain Check" description="Test whether a website accepts post-quantum key exchange over TLS 1.3. See its TLS version and certificate in seconds. Free, no sign-up." schema={schema}>
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">Domain check</span>
+      <h1 style="margin-top:20px">Is your website's encryption <span class="grad-q">quantum-ready?</span></h1>
+      <p class="lede">Enter a domain. We open a secure connection that offers only post-quantum key exchange and see whether the site accepts it. That's the protection for data in transit against harvest-now, decrypt-later.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap qr-gen">
+      <div>
+        <form class="card qr-dc-form" id="dc-form" novalidate>
+          <div class="field">
+            <label for="dc-domain">Website domain</label>
+            <input id="dc-domain" name="domain" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="253" placeholder="yourcompany.com" required />
+          </div>
+          <button class="btn btn--lagoon" type="submit" id="dc-go"><span>Check domain</span> <Icon name="arrow" /></button>
+          <p class="muted qr-dc-fine">We make the same kind of connection any browser makes, on port 443 only. We don't log the domains you check; results are kept for one hour so repeat checks are fast, then deleted. <a href="/privacy/">Privacy</a></p>
+        </form>
+        <div class="qr-callout" style="margin-top:24px">
+          <h3>What a "ready" result covers</h3>
+          <p>Only your public website's HTTPS connection. A readiness audit also covers what this check can't reach:</p>
+          <ul class="qr-dc-list">{notCovered.map((n) => <li>{n}</li>)}</ul>
+        </div>
+      </div>
+
+      <div class="card qr-dc-result" id="dc-result" aria-live="polite">
+        <div class="qr-dc-empty" id="dc-empty">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="qr-dc-art"><g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c7 7 7 37 0 44M32 10c-7 7-7 37 0 44"/></g><circle cx="32" cy="32" r="4" fill="var(--sun)"/></svg>
+          <h2>Your result appears here.</h2>
+          <p class="muted">Try your own site, a vendor's portal, or a well-known site for comparison.</p>
+          <div class="qr-dc-try">{['cloudflare.com', 'google.com', site.url.replace('https://', '')].map((d) => <button type="button" class="qr-chip" data-try={d}>{d}</button>)}</div>
+        </div>
+
+        <div class="qr-dc-busy" id="dc-busy" hidden>
+          <div class="qr-dc-spin" aria-hidden="true"></div>
+          <p>Testing <b id="dc-busy-host"></b>. This takes a few seconds.</p>
+        </div>
+
+        <div class="qr-dc-err" id="dc-err" hidden>
+          <span class="qr-pill qr-pill--broken">Couldn't check</span>
+          <p id="dc-err-msg"></p>
+        </div>
+
+        <div id="dc-out" hidden>
+          <div class="qr-dc-head">
+            <span class="eyebrow">Domain check</span>
+            <span class="mono muted" id="dc-when"></span>
+          </div>
+          <h2 class="qr-dc-host" id="dc-host"></h2>
+          <div class="qr-dc-verdict" id="dc-verdict">
+            <span class="qr-pill" id="dc-pill"></span>
+            <h3 id="dc-title"></h3>
+            <p id="dc-text"></p>
+          </div>
+          <dl class="qr-summary-grid">
+            <div><dt>Post-quantum key exchange</dt><dd id="dc-pq"></dd><small class="muted">X25519MLKEM768</small></div>
+            <div><dt>NIST-curve hybrids</dt><dd id="dc-secp"></dd><small class="muted">SecP256r1MLKEM768, SecP384r1MLKEM1024</small></div>
+            <div><dt>TLS version</dt><dd id="dc-tls"></dd><small class="muted" id="dc-cipher"></small></div>
+            <div><dt>Certificate key</dt><dd id="dc-key"></dd><small class="muted" id="dc-issuer"></small></div>
+            <div><dt>Certificate expires</dt><dd id="dc-exp"></dd><small class="muted" id="dc-days"></small></div>
+            <div><dt>Certificate chain</dt><dd id="dc-trust"></dd><small class="muted">Checked against public roots</small></div>
+          </dl>
+          <ul class="qr-dc-notes" id="dc-notes"></ul>
+          <div class="qr-gen-actions">
+            <button class="btn btn--lagoon" type="button" id="dc-copy"><span>Copy result</span></button>
+            <a class="btn btn--ghost" href={qr.cta}>Talk through your result</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Reading your result</span><h2>Three outcomes, and what to do next.</h2></div></div>
+      <div class="grid grid-3">
+        {outcomes.map((o) => (
+          <div class="card reveal">
+            <span class={`qr-pill qr-pill--${o.pill}`}>{o.label}</span>
+            <h3>{o.title}</h3>
+            <p>{o.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>One handshake, one question.</h2>
+        <p>Every HTTPS connection starts with a key exchange that sets up the encryption for that visit. Our checker offers the server only the hybrid post-quantum options. Each one pairs a classical key exchange with ML-KEM, the NIST post-quantum standard in <a href={SRC.fips203.url} rel="noopener" target="_blank">FIPS 203</a>. If the handshake completes, the site supports it. If not, the site only speaks classical key exchange.</p>
+        <p>We also make one ordinary connection to read the TLS version, the cipher and the certificate.</p>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Worth knowing</span>
+        <h2>Encryption first, certificates later.</h2>
+        <p>Your certificate proves the site is really yours. Today's certificates still use classical signatures (RSA or ECDSA), and that's normal: post-quantum certificates come in a later phase. The federal timeline follows the same order, with post-quantum encryption due by the end of 2030 and post-quantum authentication by the end of 2031 under <a href={SRC.eo.url} rel="noopener" target="_blank">Executive Order 14412</a>.</p>
+        <p class="muted" style="font-size:.95rem">Behind a CDN or proxy? The result shows the CDN's settings, which is what your visitors connect to. The link from the CDN to your own server needs its own check.</p>
+      </div>
+    </div>
+    <div class="wrap"><QrNext /></div>
+  </section>
+  <CtaBand title="Your website is one door. Let's check the rest." text="A readiness audit covers your email, vendors, APIs, AI connectors and stored data, then ranks what to fix first." />
+</QuantumLayout>
+
+<script define:vars={{ api: qr.checkerUrl }}>
+  const $ = (id) => document.getElementById(id);
+  const form = $('dc-form'), input = $('dc-domain'), go = $('dc-go');
+  const panes = ['dc-empty', 'dc-busy', 'dc-err', 'dc-out'];
+  const show = (id) => panes.forEach((p) => { $(p).hidden = p !== id; });
+  let last = null;
+
+  const V = {
+    ready: ['safe', 'Post-quantum ready', 'This site accepts hybrid post-quantum key exchange. Connections from browsers and apps that also support it are protected against harvest-now, decrypt-later.'],
+    not_yet: ['weakened', 'Not yet', 'This site uses TLS 1.3 but did not accept post-quantum key exchange. That is usually fixed by a server or hosting upgrade, not a rebuild.'],
+    needs_tls13: ['broken', 'Needs TLS 1.3', 'Post-quantum key exchange only works over TLS 1.3, and this site did not offer it. Turning TLS 1.3 on is the first step.'],
+    unknown: ['weakened', 'Inconclusive', 'The test connection did not finish cleanly, so we cannot say either way. Please try again in a few minutes.'],
+  };
+  const yn = (v) => (v === true ? 'Supported' : v === false ? 'Not supported' : 'Not tested');
+
+  function render(r) {
+    last = r;
+    const [pill, title, text] = V[r.verdict] || V.unknown;
+    $('dc-host').textContent = r.domain;
+    $('dc-when').textContent = `Checked ${new Date(r.checked_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}${r.cached ? ' (cached)' : ''}`;
+    $('dc-verdict').className = `qr-dc-verdict qr-dc-verdict--${pill}`;
+    $('dc-pill').className = `qr-pill qr-pill--${pill}`;
+    $('dc-pill').textContent = title;
+    $('dc-title').textContent = r.verdict === 'ready' ? 'Encryption in transit is quantum-ready.' : r.verdict === 'not_yet' ? 'Classical key exchange only.' : r.verdict === 'needs_tls13' ? 'TLS 1.3 comes first.' : 'We could not tell.';
+    $('dc-text').textContent = text;
+    $('dc-pq').textContent = yn(r.pq.x25519mlkem768);
+    $('dc-secp').textContent = yn(r.pq.secp_hybrid);
+    $('dc-pq').dataset.state = String(r.pq.x25519mlkem768);
+    // A missing secondary hybrid isn't a problem when the main one is supported.
+    $('dc-secp').dataset.state = r.pq.x25519mlkem768 === true && r.pq.secp_hybrid !== true ? 'na' : String(r.pq.secp_hybrid);
+    if ($('dc-secp').dataset.state === 'na') $('dc-secp').textContent = 'Not offered (optional)';
+    $('dc-tls').textContent = (r.tls.version || 'Unknown').replace('TLSv', 'TLS ');
+    $('dc-cipher').textContent = r.tls.cipher || '';
+    const c = r.certificate || {};
+    $('dc-key').textContent = c.key_type ? `${c.key_type}${c.key_detail ? ' ' + c.key_detail : ''}` : 'Unknown';
+    $('dc-issuer').textContent = c.issuer ? `Issued by ${c.issuer}` : '';
+    $('dc-exp').textContent = c.expires || 'Unknown';
+    $('dc-days').textContent = typeof c.days_left === 'number' ? (c.days_left < 0 ? 'Expired' : `${c.days_left} days left`) : '';
+    $('dc-trust').textContent = c.trusted ? 'Trusted' : 'Not trusted';
+    $('dc-trust').dataset.state = String(!!c.trusted);
+
+    const notes = [];
+    if (r.verdict === 'ready' && r.pq.x25519mlkem768 !== true) notes.push('The site accepts a NIST-curve hybrid but not X25519MLKEM768, the option most browsers send first. Ask your host to enable both.');
+    if (typeof c.days_left === 'number' && c.days_left >= 0 && c.days_left < 30) notes.push(`The certificate expires in ${c.days_left} days. Check that automatic renewal is working.`);
+    if (!c.trusted) notes.push('The certificate did not validate against public roots. Visitors may see a browser warning.');
+    if (r.ipv6_only) notes.push('This site only has an IPv6 address, so we tested over IPv6.');
+    notes.push('Certificates still use classical signatures everywhere today. That is expected; post-quantum certificates come later.');
+    $('dc-notes').replaceChildren(...notes.map((n) => Object.assign(document.createElement('li'), { textContent: n })));
+    show('dc-out');
+  }
+
+  async function check(domain) {
+    const d = domain.trim();
+    if (!d) { input.focus(); return; }
+    $('dc-busy-host').textContent = d;
+    show('dc-busy');
+    go.disabled = true;
+    try {
+      const res = await fetch(`${api}?domain=${encodeURIComponent(d)}`, { headers: { Accept: 'application/json' } });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok || !r.ok) throw new Error(r.error || 'The checker could not complete this test. Please try again.');
+      render(r);
+    } catch (e) {
+      $('dc-err-msg').textContent = e instanceof TypeError ? 'The checker could not be reached. Please try again in a moment.' : e.message;
+      show('dc-err');
+    } finally {
+      go.disabled = false;
+    }
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); check(input.value); });
+  document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => { input.value = b.dataset.try; check(b.dataset.try); }));
+  const q = new URLSearchParams(location.search).get('domain');
+  if (q) { input.value = q; check(q); }
+
+  $('dc-copy').addEventListener('click', async () => {
+    if (!last) return;
+    const c = last.certificate || {};
+    const t = [
+      `Quantum Ready domain check: ${last.domain}`,
+      `Checked: ${last.checked_at}`,
+      `Result: ${(V[last.verdict] || V.unknown)[1]}`,
+      `Post-quantum key exchange (X25519MLKEM768): ${yn(last.pq.x25519mlkem768)}`,
+      `NIST-curve hybrids: ${yn(last.pq.secp_hybrid)}`,
+      `TLS: ${last.tls.version || 'unknown'} ${last.tls.cipher || ''}`.trim(),
+      `Certificate: ${c.key_type || 'unknown'} ${c.key_detail || ''}, issued by ${c.issuer || 'unknown'}, expires ${c.expires || 'unknown'}${c.trusted ? '' : ' (not trusted)'}`,
+      '',
+      'Check yours: https://techpalmbeaches.com/quantum/domain-check/',
+    ].join('\n');
+    const s = $('dc-copy').querySelector('span');
+    try { await navigator.clipboard.writeText(t); s.textContent = 'Copied'; } catch { s.textContent = 'Copy failed'; }
+    setTimeout(() => (s.textContent = 'Copy result'), 1800);
+  });
+</script>

@@ -1,0 +1,20 @@
+# checker.techpalmbeaches.com
+Options -Indexes
+DirectoryIndex index.php
+
+# Force HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# Only the API and the one-time test are reachable.
+<FilesMatch "^(?!(index|pq-test)\.php$).+\.(php|md|txt|json|log)$">
+  Require all denied
+</FilesMatch>

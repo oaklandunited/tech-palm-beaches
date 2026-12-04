@@ -39,7 +39,7 @@ jobs:
         run: npm run build
 
       - name: Lint PHP endpoints
-        run: for f in dist/api/*.php; do php -l "$f"; done
+        run: for f in dist/api/*.php checker/*.php; do php -l "$f"; done
 
       - name: Upload build
         if: github.event_name != 'pull_request'
@@ -47,6 +47,19 @@ jobs:
         with:
           name: site
           path: dist/
+          include-hidden-files: true # keeps .htaccess
+          retention-days: 14
+
+      # The domain checker (checker.techpalmbeaches.com) ships separately.
+      # pq-test.php is a one-time manual upload and is never deployed.
+      - name: Upload checker
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: checker
+          path: |
+            checker/
+            !checker/pq-test.php
           include-hidden-files: true # keeps .htaccess
           retention-days: 14
 
@@ -60,6 +73,7 @@ jobs:
       url: https://techpalmbeaches.com
     env:
       HAS_KEY: ${{ secrets.SITEGROUND_SSH_KEY != '' && secrets.SITEGROUND_HOST != '' }}
+      HAS_CHECKER: ${{ secrets.CHECKER_TARGET_PATH != '' }}
     steps:
       - name: Skip if deploy secrets are not configured yet
         if: env.HAS_KEY != 'true'
@@ -116,6 +130,30 @@ jobs:
             --exclude '/.well-known/' --exclude '/cgi-bin/' --exclude '.user.ini' \
             -e "ssh -i ~/.ssh/id_deploy -p $SSH_PORT -o StrictHostKeyChecking=yes" \
             dist/ "$SSH_USER@$SSH_HOST:$TARGET"
+
+      - name: Download checker
+        if: env.HAS_KEY == 'true' && env.HAS_CHECKER == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: checker
+          path: checker
+
+      - name: Deploy domain checker
+        # Off until the CHECKER_TARGET_PATH secret is set (see docs/domain-checker.md).
+        if: env.HAS_KEY == 'true' && env.HAS_CHECKER == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SITEGROUND_HOST }}
+          SSH_USER: ${{ secrets.SITEGROUND_USERNAME }}
+          SSH_PORT: ${{ secrets.SITEGROUND_PORT || '18765' }}
+          CHECKER_TARGET: ${{ secrets.CHECKER_TARGET_PATH }}
+        run: |
+          rsync -rlzvc --exclude 'pq-test.php' --exclude '*.log' --exclude 'error_log' --exclude '.user.ini' \
+            -e "ssh -i ~/.ssh/id_deploy -p $SSH_PORT -o StrictHostKeyChecking=yes" \
+            checker/ "$SSH_USER@$SSH_HOST:$CHECKER_TARGET"
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://checker.techpalmbeaches.com/")
+          echo "checker / -> $code"
+          [ "$code" = "302" ] || echo "::warning::checker.techpalmbeaches.com did not redirect to the tool page (got $code)"
 
       - name: Health check
         if: env.HAS_KEY == 'true'
