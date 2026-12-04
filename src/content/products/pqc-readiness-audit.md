@@ -16,6 +16,7 @@ outcomes:
 featured: true
 order: 50
 draft: false
+seoDescription: "A fixed-fee post-quantum readiness assessment: where you rely on breakable encryption, how long your data must stay private, and a ranked migration plan."
 ---
 
 ## What it does

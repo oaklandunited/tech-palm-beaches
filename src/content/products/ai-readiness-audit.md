@@ -12,6 +12,9 @@ outcomes:
   - No obligation to build with us
 featured: true
 order: 6
+seoTitle: "AI Readiness Assessment"
+subtitle: "An AI readiness assessment for small businesses"
+seoDescription: "An AI readiness assessment for small businesses: a fixed-fee review of how you work today and a ranked roadmap of the AI that would save the most time."
 ---
 
 ## How it works

@@ -14,6 +14,10 @@ outcomes:
 featured: false # true = eligible for the homepage
 order: 50 # lower numbers appear first
 draft: true # set to false when ready to publish
+# Optional search overrides (leave out to use title and summary):
+# seoTitle: "Search phrase people use"   # 40 characters max; " | Tech Palm Beaches" is added
+# seoDescription: "Search snippet"         # 155 characters max
+# subtitle: "Short line under the heading" # 120 characters max
 ---
 
 ## What it does

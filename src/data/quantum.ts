@@ -119,6 +119,11 @@ export const checklist = [
 
 export const extraFaqs: Faq[] = [
   {
+    id: 'ml-kem',
+    q: 'What is ML-KEM?',
+    a: '<p>ML-KEM is the post-quantum key-establishment method that NIST standardized in <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener">FIPS 203</a> in August 2024. It lets two systems agree on an encryption key in a way quantum computers are not expected to break. On the web it is paired with today\'s X25519 method as X25519MLKEM768, so a connection stays protected even if one of the two is ever broken. Our <a href="/quantum/domain-check/">domain check</a> tests whether a website accepts it.</p>',
+  },
+  {
     id: 'hybrid-key-exchange',
     q: 'What is hybrid key exchange?',
     a: '<p>It combines a proven classical algorithm (usually X25519) with the new ML-KEM standard when two systems set up an encrypted connection. An attacker would have to break both, so you are protected against future quantum attacks without giving up today’s proven protection.</p>',

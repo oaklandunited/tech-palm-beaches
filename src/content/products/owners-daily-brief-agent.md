@@ -18,6 +18,7 @@ outcomes:
 featured: false
 order: 32
 draft: false
+seoDescription: "One short morning briefing with the numbers and to-dos from your CRM, books, calendar, reviews and phones, so you stop checking six apps before coffee."
 ---
 
 ## What it does

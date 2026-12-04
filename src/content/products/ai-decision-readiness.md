@@ -16,6 +16,7 @@ outcomes:
 featured: false
 order: 41
 draft: false
+seoDescription: "Get ready for the Colorado and California automated decision rules that apply from Jan 1, 2027: inventory, notices and human review, with your counsel."
 ---
 
 ## What it does

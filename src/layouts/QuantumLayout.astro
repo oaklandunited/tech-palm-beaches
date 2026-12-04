@@ -5,11 +5,11 @@ import Base from './Base.astro';
 import { qr, qrNav } from '../data/quantum';
 import '../styles/quantum.css';
 
-type Props = { title: string; description: string; schema?: Record<string, unknown> | Record<string, unknown>[] };
-const { title, description, schema } = Astro.props;
+type Props = { title: string; description: string; schema?: Record<string, unknown> | Record<string, unknown>[]; crumb?: string };
+const { title, description, schema, crumb } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
-<Base title={title} description={description} schema={schema}>
+<Base title={title} description={description} schema={schema} crumb={crumb}>
   <div class="qr-bar">
     <div class="wrap qr-bar-in">
       <a class="qr-brand" href={qr.base} aria-label="Quantum Ready by Tech Palm Beaches, overview">

@@ -402,3 +402,4 @@ a:hover .go svg, .go:hover svg { transform: translateX(3px); }
   .page-hero::after, .has-watermark::after, .cta-band::after { display: none; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.listing-sub { margin: -8px 0 20px; font-family: var(--font-mono); font-size: 0.86rem; letter-spacing: 0.02em; color: var(--lagoon); }

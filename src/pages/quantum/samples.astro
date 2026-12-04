@@ -74,6 +74,10 @@ const notes = [
         <span class="eyebrow">Sample: CBOM excerpt</span>
         <h2>A real standard, not a spreadsheet.</h2>
         <p class="lede">Your inventory comes as a CycloneDX 1.6 file that security tools can read. Here are three findings from the sample, as they appear in the file.</p>
+        <div class="qr-callout" style="margin-top:18px">
+          <h3>What is a CBOM?</h3>
+          <p>A CBOM (cryptographic bill of materials) lists every algorithm, key, certificate and protocol in a system, and where each one is used. CycloneDX 1.6 is the open standard for writing it down, so auditors, insurers and security tools can all read the same file.</p>
+        </div>
         <dl class="qr-gloss" style="grid-template-columns:1fr;margin-top:18px">
           {notes.map(([k, v]) => <div><dt><code>{k}</code></dt><dd>{v}</dd></div>)}
         </dl>

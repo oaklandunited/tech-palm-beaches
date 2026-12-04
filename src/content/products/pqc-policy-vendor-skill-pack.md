@@ -16,6 +16,7 @@ outcomes:
 featured: true
 order: 53
 draft: false
+seoDescription: "Claude skills that review vendors' post-quantum plans, check contracts against a clause checklist and estimate how long each kind of data stays exposed."
 ---
 
 ## What it does

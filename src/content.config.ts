@@ -22,6 +22,12 @@ const products = defineCollection({
     order: z.number().default(100),
     // draft: true hides a listing from the production build.
     draft: z.boolean().default(false),
+    // Optional search overrides. seoTitle replaces the title in the browser tab and search results
+    // (the site name is added after it, so keep it to 40 characters). seoDescription replaces the
+    // summary as the search snippet. subtitle shows under the page heading.
+    seoTitle: z.string().max(40).optional(),
+    seoDescription: z.string().max(155).optional(),
+    subtitle: z.string().max(120).optional(),
   }),
 });
 
