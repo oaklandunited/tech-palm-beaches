@@ -1,4 +1,5 @@
 ---
+import QrDomainCheck from '../../components/QrDomainCheck.astro';
 import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import QrNext from '../../components/QrNext.astro';
@@ -90,7 +91,10 @@ import { checklist } from '../../data/quantum';
   </section>
 
   <section class="section">
-    <div class="wrap"><QrNext /></div>
+    <div class="wrap">
+      <QrDomainCheck id="dc-readiness" title="One more check: your website" text="The tools above run in your browser. This one tests your public website from our checker, so the domain you enter is sent to us." />
+      <QrNext />
+    </div>
   </section>
 
   <CtaBand title="Want a real answer, not a quiz?" text="A readiness audit measures your exposure system by system and gives you a ranked plan." />

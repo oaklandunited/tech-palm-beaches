@@ -1,0 +1,26 @@
+---
+// Promotes the Quantum Ready domain check. The form submits straight to the
+// tool page (GET ?domain=), which runs the check on arrival. Works without JS.
+// variant "feature": larger block for the overview; "band": standard in-page block.
+type Props = { title: string; text: string; variant?: 'feature' | 'band'; placeholder?: string; id?: string };
+const { title, text, variant = 'band', placeholder = 'yourcompany.com', id = 'domain-check' } = Astro.props;
+const inputId = `${id}-domain`;
+---
+<div class:list={['qr-dcb', `qr-dcb--${variant}`]} id={id}>
+  <div class="qr-dcb-copy">
+    <svg class="qr-dcb-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="17" opacity=".45"/><path d="M7 24h34M24 7c6 5 6 29 0 34M24 7c-6 5-6 29 0 34" opacity=".45"/></g>
+      <path d="M31 33l4 4 8-9" fill="none" stroke="var(--palm)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      {variant === 'feature' ? <h2>{title}</h2> : <h3>{title}</h3>}
+      <p>{text}</p>
+    </div>
+  </div>
+  <form class="qr-dcb-form" action="/quantum/domain-check/" method="get" role="search" aria-label="Post-quantum domain check">
+    <label class="sr-only" for={inputId}>Website domain</label>
+    <input id={inputId} name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="253" placeholder={placeholder} required />
+    <button class="btn btn--lagoon" type="submit">Check domain</button>
+    <p class="qr-dcb-fine">Free, no sign-up. Results in seconds.</p>
+  </form>
+</div>

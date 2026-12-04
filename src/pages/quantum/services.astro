@@ -1,4 +1,5 @@
 ---
+import QrDomainCheck from '../../components/QrDomainCheck.astro';
 import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -36,6 +37,7 @@ const schema = {
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">What we offer</span><h2>Pick a starting point.</h2></div></div>
       <QrOffers />
+      <div class="qr-dcb-gap"><QrDomainCheck id="dc-services" title="Not ready for an audit? Start with a free check." text="Test your website's encryption in seconds. If it isn't post-quantum yet, it's usually a quick fix and a good first line on your roadmap." /></div>
     </div>
   </section>
 

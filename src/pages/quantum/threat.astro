@@ -1,4 +1,5 @@
 ---
+import QrDomainCheck from '../../components/QrDomainCheck.astro';
 import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -39,6 +40,7 @@ import { algorithms, myths, SRC } from '../../data/quantum';
         </table>
       </div>
       <p class="muted" style="margin-top:16px;font-size:.9rem">Replacements are the NIST standards published in August 2024: <a href={SRC.fips203.url} rel="noopener">FIPS 203</a>, 204 and 205. See <a href={SRC.nist.url} rel="noopener">NIST's standardization page</a>.</p>
+      <div class="qr-dcb-gap"><QrDomainCheck id="dc-threat" title="Can your website's traffic be recorded now and read later?" text="Only if it still uses classical key exchange. Check which kind your site uses." /></div>
     </div>
   </section>
 
