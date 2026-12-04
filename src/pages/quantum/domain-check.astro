@@ -182,6 +182,9 @@ const schema = {
     notes.push('Certificates still use classical signatures everywhere today. That is expected; post-quantum certificates come later.');
     $('dc-notes').replaceChildren(...notes.map((n) => Object.assign(document.createElement('li'), { textContent: n })));
     show('dc-out');
+    // Arriving from a promo form on a phone: bring the result into view.
+    if (arrived && window.matchMedia('(max-width: 900px)').matches) $('dc-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    arrived = false;
   }
 
   async function check(domain) {
@@ -206,6 +209,7 @@ const schema = {
   form.addEventListener('submit', (e) => { e.preventDefault(); check(input.value); });
   document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => { input.value = b.dataset.try; check(b.dataset.try); }));
   const q = new URLSearchParams(location.search).get('domain');
+  let arrived = !!q;
   if (q) { input.value = q; check(q); }
 
   $('dc-copy').addEventListener('click', async () => {

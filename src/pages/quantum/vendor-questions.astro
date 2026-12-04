@@ -1,4 +1,5 @@
 ---
+import QrDomainCheck from '../../components/QrDomainCheck.astro';
 import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -53,7 +54,10 @@ const data = JSON.stringify({ core: vendorCore, cats: vendorCategories });
         </div>
       </div>
     </div>
-    <div class="wrap"><QrNext /></div>
+    <div class="wrap qr-dcb-gap">
+      <QrDomainCheck id="dc-vendors" title="Check a vendor before you send the email" text="Enter a vendor's portal or login address. If it already supports post-quantum key exchange, say thanks. If not, your email has something specific to ask about." placeholder="login.vendor.com" />
+      <QrNext />
+    </div>
   </section>
 
   <CtaBand title="Not sure who your vendors are?" text="That's normal. A readiness audit maps every system and vendor that touches your sensitive data." />

@@ -1,4 +1,5 @@
 ---
+import QrDomainCheck from '../../components/QrDomainCheck.astro';
 import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -40,13 +41,19 @@ const schema = {
       <p class="lede">Encrypted data copied today can be unlocked once quantum computers are strong enough. Quantum Ready finds where your business is exposed, how long for, and what to fix first, before the deadlines arrive.</p>
       <div class="btn-row" style="margin-top:30px">
         <a class="btn btn--lagoon" href="/quantum/readiness-check/">Check your readiness <Icon name="arrow" /></a>
-        <a class="btn btn--ghost" href="/quantum/deadlines/">See the deadlines</a>
+        <a class="btn btn--ghost" href="/quantum/domain-check/">Check your website</a>
       </div>
       <div class="qr-facts">
         <div><b>Aug 2024</b><span>NIST's first post-quantum standards are final.</span><a href={SRC.nist.url} rel="noopener">NIST</a></div>
         <div><b>Dec 31, 2030</b><span>Federal deadline to move the most sensitive systems to post-quantum encryption.</span><a href={SRC.eo.url} rel="noopener">Executive Order 14412</a></div>
         <div><b>2033</b><span>NSA deadline for web browsers, servers, cloud services and operating systems.</span><a href={SRC.cnsa.url} rel="noopener">NSA CNSA 2.0</a></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section qr-dcb-lead">
+    <div class="wrap">
+      <QrDomainCheck variant="feature" id="dc-overview" title="Is your website already quantum-ready?" text="Enter your domain and we'll test whether it accepts post-quantum key exchange, the protection for data in transit. Free, and the answer takes seconds." />
     </div>
   </section>
 

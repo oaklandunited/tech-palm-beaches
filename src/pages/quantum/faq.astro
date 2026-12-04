@@ -1,4 +1,5 @@
 ---
+import QrDomainCheck from '../../components/QrDomainCheck.astro';
 import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import FaqList from '../../components/FaqList.astro';
@@ -40,6 +41,7 @@ const all = groups.flatMap((g) => g.items);
       <dl class="qr-gloss">
         {glossary.map((g) => <div><dt>{g.term}</dt><dd>{g.def}</dd></div>)}
       </dl>
+      <div class="qr-dcb-gap"><QrDomainCheck id="dc-faq" title="Check your own website" text="The fastest answer to “are we exposed?” for your public site. Free, and it takes seconds." /></div>
       <QrNext />
     </div>
   </section>

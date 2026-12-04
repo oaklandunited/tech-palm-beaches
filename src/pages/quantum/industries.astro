@@ -1,4 +1,5 @@
 ---
+import QrDomainCheck from '../../components/QrDomainCheck.astro';
 import { getCollection } from 'astro:content';
 import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import Icon from '../../components/Icon.astro';
@@ -36,6 +37,7 @@ const title = (id: string) => all.find((p) => p.id === id)?.data.title ?? 'Readi
           </dl>
         </article>
       ))}
+      <div class="qr-dcb-gap"><QrDomainCheck id="dc-industries" title="Check your client portal" text="Law firms, medical practices and lenders all run portals where clients upload sensitive files. See whether yours accepts post-quantum key exchange." placeholder="portal.yourfirm.com" /></div>
       <p class="muted" style="font-size:.9rem;margin-top:24px">This is general information about technology, not legal or compliance advice for your business.</p>
       <QrNext />
     </div>

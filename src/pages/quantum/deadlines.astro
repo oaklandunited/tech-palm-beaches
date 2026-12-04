@@ -1,4 +1,5 @@
 ---
+import QrDomainCheck from '../../components/QrDomainCheck.astro';
 import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -41,6 +42,9 @@ const mapData = JSON.stringify({
         <p class="qr-callout" id="dm-next" style="margin-top:18px"></p>
         <p class="muted" style="font-size:.8rem;margin-top:12px">General information from the published sources below, not legal or compliance advice.</p>
       </div>
+    </div>
+    <div class="wrap qr-dcb-gap">
+      <QrDomainCheck id="dc-deadlines" title="Start with the part anyone can see" text="The 2030 deadlines are about encryption. Your public website is the quickest place to see where you stand today." />
     </div>
   </section>
 
