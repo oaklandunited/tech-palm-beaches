@@ -7,6 +7,8 @@ post-quantum key exchange (X25519MLKEM768, then SecP256r1MLKEM768 /
 SecP384r1MLKEM1024). If the handshake completes, the site supports it. It also
 reports the TLS version, cipher and certificate (key type, issuer, expiry, trust).
 
+**Status: live since Dec 3, 2026.** SiteGround passed the capability test, and the checker was uploaded by hand.
+
 It needs PHP 8.2+ with cURL built on **OpenSSL 3.5 or later** (the first OpenSSL
 with ML-KEM). `checker/pq-test.php` confirms that before anything goes live.
 
