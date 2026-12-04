@@ -7,6 +7,8 @@ export const qr = {
   byline: 'by Tech Palm Beaches',
   base: '/quantum/',
   cta: '/contact/?interest=quantum',
+  // The domain check runs on its own subdomain (checker/ folder in this repo).
+  checkerUrl: (import.meta.env.PUBLIC_CHECKER_URL as string | undefined) ?? 'https://checker.techpalmbeaches.com/',
 };
 
 export const qrNav = [
@@ -16,6 +18,7 @@ export const qrNav = [
   { href: '/quantum/services/', label: 'Services' },
   { href: '/quantum/industries/', label: 'Industries' },
   { href: '/quantum/readiness-check/', label: 'Readiness check' },
+  { href: '/quantum/domain-check/', label: 'Domain check' },
   { href: '/quantum/vendor-questions/', label: 'Vendor questions' },
   { href: '/quantum/samples/', label: 'Samples' },
   { href: '/quantum/faq/', label: 'FAQ' },
