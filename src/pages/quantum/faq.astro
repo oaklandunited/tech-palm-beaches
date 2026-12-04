@@ -4,24 +4,35 @@ import CtaBand from '../../components/CtaBand.astro';
 import FaqList from '../../components/FaqList.astro';
 import QrNext from '../../components/QrNext.astro';
 import { postQuantumFaqs, faqSchema } from '../../data/faq';
-import { extraFaqs, glossary } from '../../data/quantum';
-const faqs = [...postQuantumFaqs, ...extraFaqs];
+import { extraFaqs, systemsFaqs, glossary } from '../../data/quantum';
+const groups = [
+  { id: 'basics', title: 'The basics', items: postQuantumFaqs },
+  { id: 'systems', title: 'Your systems and vendors', items: systemsFaqs },
+  { id: 'working-with-us', title: 'Working with us', items: extraFaqs },
+];
+const all = groups.flatMap((g) => g.items);
 ---
-<QuantumLayout title="Post-Quantum FAQ and Glossary" description="Plain answers about post-quantum security: harvest now, decrypt later, deadlines, CBOMs, hybrid key exchange, plus a glossary of the terms vendors use." schema={faqSchema(faqs)}>
+<QuantumLayout title="Post-Quantum FAQ and Glossary" description="Plain answers about post-quantum security: harvest now, decrypt later, deadlines, certificates, VPNs, backups and vendors, plus a glossary." schema={faqSchema(all)}>
   <section class="qr-hero">
     <div class="wrap">
       <span class="qr-kicker">FAQ and glossary</span>
       <h1 style="margin-top:20px">Post-quantum, <span class="grad-q">plainly.</span></h1>
-      <p class="lede">The questions owners and partners ask us most, and the terms you'll hear from vendors.</p>
-      <nav class="qr-chips" aria-label="On this page"><a href="#questions">Questions</a><a href="#glossary">Glossary</a></nav>
+      <p class="lede">{all.length} questions owners and partners ask us, and the terms you'll hear from vendors.</p>
+      <nav class="qr-chips" aria-label="On this page">
+        {groups.map((g) => <a href={`#${g.id}`}>{g.title} ({g.items.length})</a>)}
+        <a href="#glossary">Glossary</a>
+      </nav>
     </div>
   </section>
 
-  <section class="section" id="questions">
-    <div class="wrap" style="max-width:900px">
-      <FaqList items={faqs} openFirst />
-    </div>
-  </section>
+  {groups.map((g, i) => (
+    <section class={`section${i % 2 ? ' section--ink2' : ''}`} id={g.id} style="scroll-margin-top:130px">
+      <div class="wrap qr-faq-group">
+        <div><span class="eyebrow">{String(i + 1).padStart(2, '0')}</span><h2>{g.title}</h2></div>
+        <FaqList items={g.items} openFirst={i === 0} />
+      </div>
+    </section>
+  ))}
 
   <section class="section section--ink2" id="glossary">
     <div class="wrap">

@@ -1,0 +1,99 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrNext from '../../components/QrNext.astro';
+import cbom from '../../data/sample-cbom.json';
+import { SRC } from '../../data/quantum';
+const cbomText = JSON.stringify(cbom, null, 2);
+const deliverables = [
+  { icon: 'book', title: 'Executive summary', text: 'Two pages in plain language: where you are exposed, for how long, and the three things to do first.' },
+  { icon: 'compass', title: 'Exposure window', text: 'Each kind of data, how long it must stay private, and how it fares under several planning dates.' },
+  { icon: 'layers', title: 'Ranked roadmap', text: 'Every system and vendor, what to change, who owns it and when. Written so your IT provider can act on it.' },
+  { icon: 'code', title: 'CBOM file', text: 'A machine-readable inventory in the CycloneDX 1.6 standard, for auditors, insurers and security tools.' },
+];
+const stats = [
+  { n: '11', t: 'systems and vendors reviewed' },
+  { n: '4', t: 'exposed under a 2032 planning date' },
+  { n: '3', t: 'vendor answers still pending' },
+];
+const roadmap = [
+  { p: 1, sys: 'Remote access VPN', found: 'Classical key exchange only', life: '10+ years', act: 'Turn on hybrid post-quantum key exchange; the current version supports it', who: 'IT provider', when: 'Q1 2027' },
+  { p: 2, sys: 'Client portal (custom)', found: 'X25519 key exchange; RSA-2048 token signing', life: '10+ years', act: 'Enable hybrid TLS (X25519MLKEM768) now; plan ML-DSA token signing', who: 'Developer', when: 'Q1 and Q3 2027' },
+  { p: 3, sys: 'Document management (cloud)', found: 'Vendor roadmap unknown', life: '10+ years', act: 'Send vendor questions; make it a renewal condition', who: 'Office manager', when: 'Q1 2027' },
+  { p: 4, sys: 'Cloud backups', found: 'AES-256 at rest; provider-managed keys', life: '7 years', act: 'Get key handling confirmed in writing', who: 'IT provider', when: 'Q2 2027' },
+  { p: 5, sys: 'Email (cloud)', found: 'Provider rolling out hybrid TLS', life: '3 to 7 years', act: 'Confirm status; no change needed once it is on', who: 'Office manager', when: 'Q2 2027' },
+  { p: 6, sys: 'Marketing website', found: 'Host supports hybrid TLS; not enabled', life: 'Under 1 year', act: 'Turn it on at the next update', who: 'Web agency', when: 'Q3 2027' },
+];
+const notes = [
+  ['type: "cryptographic-asset"', 'Each finding is a component of its own, so it can sit beside your software bill of materials.'],
+  ['nistQuantumSecurityLevel', '0 means no protection against a quantum computer. RSA-2048 and X25519 score 0; AES-256 scores 5.'],
+  ['evidence.occurrences', 'Exactly where each algorithm was found, down to the file and line.'],
+  ['cryptoFunctions', 'What the algorithm is used for: signing, key exchange, encryption. That decides its replacement.'],
+];
+---
+<QuantumLayout title="Sample Post-Quantum Deliverables" description="See what a Quantum Ready engagement delivers: a sample exposure summary, a ranked migration roadmap and a CycloneDX 1.6 cryptographic bill of materials.">
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">Samples</span>
+      <h1 style="margin-top:20px">See what you get <span class="grad-q">before you buy.</span></h1>
+      <p class="lede">These samples are based on a fictional 25-person professional services firm. Real deliverables follow the same structure, built from your systems.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">What a readiness audit delivers</span><h2>Four things you keep.</h2></div></div>
+      <div class="grid grid-4">
+        {deliverables.map((d) => <div class="card reveal"><div class="icon-tile icon-tile--lagoon"><Icon name={d.icon} /></div><h3>{d.title}</h3><p>{d.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2" id="roadmap">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Sample: exposure summary and roadmap</span><h2>Ranked, owned and dated.</h2><p class="lede">The roadmap puts data in transit first, then the things that wait on vendors.</p></div></div>
+      <div class="qr-facts" style="margin:0 0 28px">
+        {stats.map((s) => <div><b>{s.n}</b><span>{s.t}</span></div>)}
+      </div>
+      <div class="qr-table-wrap reveal">
+        <table class="qr-table">
+          <thead><tr><th>#</th><th>System</th><th>What we found</th><th>Data must stay private</th><th>Action</th><th>Owner</th><th>Target</th></tr></thead>
+          <tbody>{roadmap.map((r) => <tr><td class="num">{r.p}</td><td>{r.sys}</td><td>{r.found}</td><td>{r.life}</td><td>{r.act}</td><td>{r.who}</td><td style="white-space:nowrap">{r.when}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:12px">Sample only. The firm, systems and findings are fictional.</p>
+    </div>
+  </section>
+
+  <section class="section" id="cbom">
+    <div class="wrap qr-gen">
+      <div>
+        <span class="eyebrow">Sample: CBOM excerpt</span>
+        <h2>A real standard, not a spreadsheet.</h2>
+        <p class="lede">Your inventory comes as a CycloneDX 1.6 file that security tools can read. Here are three findings from the sample, as they appear in the file.</p>
+        <dl class="qr-gloss" style="grid-template-columns:1fr;margin-top:18px">
+          {notes.map(([k, v]) => <div><dt><code>{k}</code></dt><dd>{v}</dd></div>)}
+        </dl>
+        <p class="muted" style="font-size:.85rem">Format reference: <a href={SRC.cdx.url} rel="noopener">CycloneDX cryptographic asset use cases</a>.</p>
+      </div>
+      <div class="qr-gen-out">
+        <div class="qr-gen-head"><span class="mono muted" style="font-size:.8rem">client-portal.cbom.json (excerpt)</span><button class="btn btn--sm btn--ghost" type="button" id="cbom-copy">Copy</button></div>
+        <pre class="qr-code" id="cbom-code">{cbomText}</pre>
+      </div>
+    </div>
+    <div class="wrap"><QrNext /></div>
+  </section>
+
+  <CtaBand title="Want this for your business?" text="Start with a free 30-minute call. We'll tell you which of these you actually need." />
+</QuantumLayout>
+
+<script>
+  const btn = document.getElementById('cbom-copy');
+  btn?.addEventListener('click', async () => {
+    const code = document.getElementById('cbom-code')!;
+    try { await navigator.clipboard.writeText(code.textContent || ''); btn.textContent = 'Copied'; }
+    catch { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection()!; s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
+    setTimeout(() => (btn.textContent = 'Copy'), 2000);
+  });
+</script>

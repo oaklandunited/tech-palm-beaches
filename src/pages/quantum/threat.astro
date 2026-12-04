@@ -3,7 +3,7 @@ import QuantumLayout from '../../layouts/QuantumLayout.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import QrNext from '../../components/QrNext.astro';
-import { algorithms, SRC } from '../../data/quantum';
+import { algorithms, myths, SRC } from '../../data/quantum';
 ---
 <QuantumLayout title="The Quantum Threat to Encryption" description="How quantum computers threaten today's encryption, what stays safe, and why data copied now is already at risk. A plain-language guide from Quantum Ready.">
   <section class="qr-hero">
@@ -42,7 +42,21 @@ import { algorithms, SRC } from '../../data/quantum';
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="myths">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Myths and facts</span><h2>What people get wrong.</h2><p class="lede">Eight common misconceptions, and what is actually true.</p></div></div>
+      <div class="qr-myths">
+        {myths.map((m) => (
+          <div class="qr-myth reveal">
+            <p class="qr-myth-m"><span>Myth</span><del>{m.myth}</del></p>
+            <p class="qr-myth-f"><span>Fact</span>{m.fact}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
     <div class="wrap split" style="align-items:start">
       <div class="reveal">
         <span class="eyebrow">Where to start</span>
@@ -58,7 +72,7 @@ import { algorithms, SRC } from '../../data/quantum';
     </div>
   </section>
 
-  <section class="section section--ink2">
+  <section class="section">
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">How much time is there?</span><h2>Nobody knows the date. Plan against several.</h2><p class="lede">Estimates differ, and they have moved earlier as research progresses. The useful question is whether your data must stay private longer than you can afford to wait.</p></div></div>
       <div class="btn-row"><a class="btn btn--lagoon" href="/quantum/readiness-check/">Work out your exposure window <Icon name="arrow" /></a></div>

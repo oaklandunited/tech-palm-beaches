@@ -12,6 +12,8 @@ const explore = [
   { href: '/quantum/services/', icon: 'layers', title: 'Services', text: 'An audit, an inventory agent, connector hardening and policy skills.' },
   { href: '/quantum/industries/', icon: 'scale', title: 'Industries', text: 'Where to start for law firms, healthcare, finance, contractors and software teams.' },
   { href: '/quantum/readiness-check/', icon: 'check', title: 'Readiness check', text: 'Work out your exposure window and score your readiness in two minutes.' },
+  { href: '/quantum/vendor-questions/', icon: 'chat', title: 'Vendor questions', text: 'Pick the systems you use and get a ready-to-send email asking each vendor for its plan.' },
+  { href: '/quantum/samples/', icon: 'code', title: 'Sample deliverables', text: 'A sample roadmap and a real-format CBOM, so you see what you get before you buy.' },
   { href: '/quantum/faq/', icon: 'book', title: 'FAQ and glossary', text: 'Plain answers, and the terms you will hear from vendors.' },
 ];
 const why = [
@@ -62,7 +64,7 @@ const schema = {
   <section class="section section--ink2">
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Explore Quantum Ready</span><h2>Everything you need to plan, in one place.</h2></div></div>
-      <div class="grid grid-3">
+      <div class="grid grid-4">
         {explore.map((e) => (
           <a class="card qr-card-link reveal" href={e.href}>
             <div class="icon-tile icon-tile--lagoon"><Icon name={e.icon} /></div>

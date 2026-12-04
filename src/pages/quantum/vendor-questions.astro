@@ -1,0 +1,108 @@
+---
+import QuantumLayout from '../../layouts/QuantumLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QrNext from '../../components/QrNext.astro';
+import { vendorCore, vendorCategories } from '../../data/quantum';
+const data = JSON.stringify({ core: vendorCore, cats: vendorCategories });
+---
+<QuantumLayout title="Post-Quantum Vendor Question Generator" description="Pick the systems you use and get a ready-to-send email asking each vendor about its post-quantum plan. Free, private, runs in your browser.">
+  <section class="qr-hero">
+    <div class="wrap">
+      <span class="qr-kicker">Vendor questions</span>
+      <h1 style="margin-top:20px">Ask your vendors <span class="grad-q">the right questions.</span></h1>
+      <p class="lede">Most of your encryption lives inside other companies' products. Tick the systems you use, and we'll write the email asking each vendor for its post-quantum plan. Nothing you type leaves your browser.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap qr-gen">
+      <form class="card qr-gen-form" id="vq-form" onsubmit="return false">
+        <h2 style="font-size:1.35rem;margin-top:0">1. About you</h2>
+        <div class="qr-gen-two">
+          <div class="field"><label for="vq-name">Your name</label><input id="vq-name" autocomplete="name" maxlength="80" placeholder="Jane Smith" /></div>
+          <div class="field"><label for="vq-company">Company</label><input id="vq-company" autocomplete="organization" maxlength="100" placeholder="Smith &amp; Partners" /></div>
+        </div>
+        <div class="field"><label for="vq-days">Ask for a reply within</label>
+          <select id="vq-days"><option value="30">30 days</option><option value="45">45 days</option><option value="60">60 days</option></select>
+        </div>
+        <h2 style="font-size:1.35rem;margin:28px 0 12px">2. Systems you use</h2>
+        <ul class="qr-check qr-check--tight">
+          {vendorCategories.map((c, i) => <li><label><input type="checkbox" value={c.id} checked={i < 3} data-vq /><span>{c.label}</span></label></li>)}
+        </ul>
+      </form>
+
+      <div class="qr-gen-out">
+        <div class="qr-gen-head">
+          <h2 style="font-size:1.35rem;margin:0">3. Your email</h2>
+          <span class="muted" style="font-size:.85rem" id="vq-count"></span>
+        </div>
+        <div class="qr-email">
+          <div class="qr-email-subj"><span>Subject</span><b id="vq-subject"></b></div>
+          <pre id="vq-body"></pre>
+        </div>
+        <div class="btn-row" style="margin-top:16px">
+          <button class="btn btn--lagoon" type="button" id="vq-copy"><span>Copy email</span></button>
+          <a class="btn btn--ghost" id="vq-mail" href="#">Open in email app</a>
+          <button class="btn btn--ghost" type="button" id="vq-dl">Download .txt</button>
+        </div>
+        <p class="muted" style="font-size:.85rem;margin-top:14px">Send one email per vendor. Keep their answers together; they become the start of your vendor review.</p>
+        <div class="qr-callout" style="margin-top:22px">
+          <h3>Want this run for you?</h3>
+          <p>Our <a href="/quantum/services/#pqc-policy-vendor-skill-pack">PQC Policy and Vendor Review Skill Pack</a> sends the questions, tracks replies and scores each vendor's answers.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap"><QrNext /></div>
+  </section>
+
+  <CtaBand title="Not sure who your vendors are?" text="That's normal. A readiness audit maps every system and vendor that touches your sensitive data." />
+</QuantumLayout>
+
+<script define:vars={{ data }}>
+  const { core, cats } = JSON.parse(data);
+  const $ = (id) => document.getElementById(id);
+  const name = $('vq-name'), company = $('vq-company'), days = $('vq-days');
+  const boxes = Array.from(document.querySelectorAll('[data-vq]'));
+  let subject = '', body = '';
+  function build() {
+    const picked = cats.filter((c) => boxes.find((b) => b.value === c.id && b.checked));
+    const co = company.value.trim() || 'our company';
+    const nm = name.value.trim();
+    const due = new Date(Date.now() + Number(days.value) * 864e5).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    subject = `Post-quantum cryptography plans: request from ${company.value.trim() || 'a customer'}`;
+    const lines = [
+      'Hello,',
+      '',
+      `${co === 'our company' ? 'We are' : co + ' is'} reviewing how our vendors plan to adopt post-quantum cryptography, following the NIST standards published in August 2024 and the federal timelines set by Executive Order 14412. Please answer the questions below as they apply to the service we use.`,
+      '',
+      'General',
+      ...core.map((q, i) => `${i + 1}. ${q}`),
+    ];
+    let n = core.length;
+    for (const c of picked) {
+      lines.push('', c.label);
+      for (const q of c.qs) { n += 1; lines.push(`${n}. ${q}`); }
+    }
+    lines.push('', `We would appreciate a reply by ${due}. Published documentation is welcome where it answers a question.`, '', 'Thank you,', nm || '[Your name]', company.value.trim() || '[Company]');
+    body = lines.join('\n');
+    $('vq-subject').textContent = subject;
+    $('vq-body').textContent = body;
+    $('vq-count').textContent = `${n} questions`;
+    $('vq-mail').href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+  document.getElementById('vq-form').addEventListener('input', build);
+  boxes.forEach((b) => b.addEventListener('change', build));
+  $('vq-copy').addEventListener('click', async () => {
+    const t = $('vq-copy').querySelector('span');
+    try { await navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`); t.textContent = 'Copied'; }
+    catch { const r = document.createRange(); r.selectNodeContents($('vq-body')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); t.textContent = 'Selected: press Ctrl+C'; }
+    setTimeout(() => (t.textContent = 'Copy email'), 2200);
+  });
+  $('vq-dl').addEventListener('click', () => {
+    const blob = new Blob([`Subject: ${subject}\n\n${body}\n`], { type: 'text/plain' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'post-quantum-vendor-questions.txt'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  build();
+</script>

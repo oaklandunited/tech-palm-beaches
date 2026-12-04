@@ -19,7 +19,6 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
       <nav class="qr-nav" aria-label="Quantum Ready">
         {qrNav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
       </nav>
-      <a class="btn btn--sm qr-bar-cta" href={qr.cta}>Book a readiness call</a>
     </div>
   </div>
   <div class="qr">
