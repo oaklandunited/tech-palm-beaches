@@ -7,7 +7,8 @@
 - [ ] Add booking link (`bookingUrl`) if using Calendly / Cal.com
 - [ ] Add LinkedIn URL and an Open Graph image at `public/og.png` (1200×630)
 - [x] Self-hosted fonts
-- [ ] Final review of the privacy policy; add terms of sale if selling online
+- [x] Privacy policy published at `/privacy/`
+- [ ] Add terms of sale if selling online
 - [ ] SiteGround secrets + first deploy (docs/deployment.md)
 - [ ] Google Search Console + submit `sitemap-index.xml`
 
