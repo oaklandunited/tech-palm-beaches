@@ -2,21 +2,61 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
-<Base title="Privacy Policy" description="How Tech Palm Beaches handles what you share: contact forms, emailed readiness summaries, the domain check, and your choices about your information.">
-  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Privacy</div><h1>Privacy policy</h1><p class="lede">Last updated November 30, 2026.</p></div></section>
+<Base title="Privacy Policy" description="How Tech Palm Beaches handles what you share: contact forms, emailed readiness summaries, the domain check, Microsoft Clarity analytics, and your choices about your information.">
+  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Privacy</div><h1>Privacy policy</h1><p class="lede">Last updated December 11, 2026.</p></div></section>
   <section class="section" style="padding-top:48px"><div class="wrap prose">
-    <p><strong>Draft for review before launch.</strong></p>
+    <p><strong>Draft for review.</strong> This page is a good-faith summary of how this site works today. It is not legal advice; have counsel review it before you rely on it.</p>
+
+    <h2>Who we are</h2>
+    <p>Tech Palm Beaches is a custom AI build and consulting brand operated by Capitol CoDesign. This website is <a href={site.url}>{site.domain}</a>.</p>
+    <p>Contact: <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+
     <h2>What we collect</h2>
-    <p>When you use our contact form we receive the details you enter: name, email, company, region and message. If you buy through a Stripe Payment Link, Stripe processes your payment details; we receive the order and contact information Stripe shares with us, never your full card number.</p>
-    <p>The Quantum Ready tools (the exposure calculator, readiness self-check, deadline mapper and vendor question generator) run in your browser, and what you enter stays there. If you ask us to email your readiness summary, we use your email address, and the optional name and company you provide, to send that one email. If you also ask for a follow-up, we receive the same details and your results so we can reply.</p>
+    <p>When you use our contact form we receive the details you enter: name, email, company, region, interest, and message. If you buy through a Stripe Payment Link, Stripe processes your payment details; we receive the order and contact information Stripe shares with us, never your full card number.</p>
+    <p>The Quantum Ready tools (the exposure calculator, readiness self-check, deadline mapper and vendor question generator) run in your browser, and what you enter stays there unless you choose to share it. If you ask us to email your readiness summary, we use your email address, and the optional name and company you provide, to send that one email. If you also ask for a follow-up, we receive the same details and your results so we can reply.</p>
     <p>The Quantum Ready domain check is different: to test a website, the domain you enter is sent to our checker at checker.techpalmbeaches.com, which connects to that site's public HTTPS address. We don't log which domains are checked. Each result is kept for one hour so repeat checks are fast, then deleted. To limit misuse, we keep a count of checks per visitor IP address for one hour; we store a one-way hash of the address, not the address itself.</p>
-    <h2>How we use it</h2>
+    <p>Like most websites, our hosting provider may keep standard server logs (for example request time, URL, status code, and IP address) needed to operate and secure the site.</p>
+
+    <h2>Analytics (Microsoft Clarity)</h2>
+    <p>If you Accept analytics on the consent bar, we load Microsoft Clarity. Clarity records anonymized session replays, heatmaps, clicks, scrolling, and device, browser, and approximate location data so we can improve how the site works. Clarity loads only after you Accept. Decline keeps it off. Form fields and any elements marked <code>data-clarity-mask</code> are masked in recordings.</p>
+    <p>Clarity data is processed by Microsoft under the <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft Privacy Statement</a> and <a href="https://clarity.microsoft.com/terms" rel="noopener">Clarity Terms of Use</a>.</p>
+    <p>When Clarity is enabled it may set cookies such as <code>_clck</code>, <code>_clsk</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>MR</code>, <code>MUID</code>, and <code>SM</code>.</p>
+
+    <h2>Your analytics choice</h2>
+    <p>Your Accept or Decline choice is stored in this browser under <code>tpb-analytics-consent</code>. You can clear that choice and see the bar again:</p>
+    <p><button type="button" class="btn btn--ghost" data-tpb-consent-reset>Reset cookie choice</button></p>
+    <p>We honor Global Privacy Control (GPC) and Do Not Track (DNT). When either is active, Clarity does not load.</p>
+
+    <h2>How we use form data</h2>
     <p>To reply to you, scope and deliver work you request, and send related project communication. We do not sell personal information or add you to marketing lists without consent.</p>
+
     <h2>Client data in AI builds</h2>
     <p>Data you share during an engagement is used only to build and operate what you engaged us for, under the access you grant, and can be removed at the end of the engagement on request.</p>
+
+    <h2>Sharing and service providers</h2>
+    <p>We use service providers that help us run the site and related tools:</p>
+    <ul>
+      <li>SiteGround hosts this website.</li>
+      <li>Stripe processes payments when you buy through a Payment Link.</li>
+      <li>Microsoft Clarity provides optional session analytics after you Accept.</li>
+      <li>Email delivery for contact and readiness-summary messages uses the mail path configured on our host.</li>
+    </ul>
+    <p>We do not sell your personal information.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask us for access to, or deletion of, personal information we hold about you by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. We will respond in a reasonable time.</p>
+    <p>If you are a California resident, you may have rights under the CCPA/CPRA to know, delete, and correct personal information, and to opt out of the “sale” or “sharing” of personal information. We do not sell personal information. Optional Clarity analytics runs only after you Accept; Decline or use Reset cookie choice to keep it off. You will not be discriminated against for exercising these rights.</p>
+
+    <h2>Children</h2>
+    <p>This site is for business use. We do not knowingly collect personal information from children under 13. If you believe a child provided information to us, contact us and we will delete it.</p>
+
+    <h2>Policy updates</h2>
+    <p>We may update this page when the site or our practices change. The “Last updated” date at the top will change when we do.</p>
+
     <h2>Hosting</h2>
-    <p>This site is hosted on SiteGround. Fonts are served from our own server; no third-party trackers are loaded.</p>
+    <p>This site is hosted on SiteGround. Fonts are served from our own server.</p>
+
     <h2>Contact</h2>
-    <p>Questions or requests: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <p>Questions or requests: <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
   </div></section>
 </Base>

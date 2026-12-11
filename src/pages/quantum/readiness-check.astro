@@ -74,7 +74,7 @@ import { checklist } from '../../data/quantum';
         <h2 style="margin-bottom:10px">Save or email your summary.</h2>
         <p class="lede">The summary updates as you change your answers above.</p>
         <div class="btn-row" style="margin:18px 0 28px"><button class="btn btn--ghost" type="button" id="sum-print">Print or save as PDF</button></div>
-        <form class="card qr-gen-form" id="sum-form" novalidate>
+        <form class="card qr-gen-form" id="sum-form" data-clarity-mask="true" novalidate>
           <div class="field"><label for="sum-email">Email me this summary</label><input id="sum-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@company.com" /></div>
           <div class="qr-gen-two">
             <div class="field"><label for="sum-name">Name (optional)</label><input id="sum-name" name="name" autocomplete="name" maxlength="80" /></div>

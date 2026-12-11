@@ -18,7 +18,7 @@ const data = JSON.stringify({ core: vendorCore, cats: vendorCategories });
 
   <section class="section">
     <div class="wrap qr-gen">
-      <form class="card qr-gen-form" id="vq-form" onsubmit="return false">
+      <form class="card qr-gen-form" id="vq-form" data-clarity-mask="true" onsubmit="return false">
         <h2 style="font-size:1.35rem;margin-top:0">1. About you</h2>
         <div class="qr-gen-two">
           <div class="field"><label for="vq-name">Your name</label><input id="vq-name" autocomplete="name" maxlength="80" placeholder="Jane Smith" /></div>
@@ -38,7 +38,7 @@ const data = JSON.stringify({ core: vendorCore, cats: vendorCategories });
           <h2 style="font-size:1.35rem;margin:0">3. Your email</h2>
           <span class="muted" style="font-size:.85rem" id="vq-count"></span>
         </div>
-        <div class="qr-email">
+        <div class="qr-email" data-clarity-mask="true">
           <div class="qr-email-subj"><span>Subject</span><b id="vq-subject"></b></div>
           <pre id="vq-body"></pre>
         </div>

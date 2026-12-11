@@ -50,3 +50,13 @@ docs/                deployment setup, listing template, roadmap
 ```
 
 See `AGENTS.md` for conventions that AI assistants should follow, and `docs/deployment.md` for the one-time SiteGround setup.
+
+## Microsoft Clarity (analytics)
+
+Session analytics via Microsoft Clarity, loaded only after visitor consent.
+
+- **Project ID:** `zrfhj2splw`, defined once as `CLARITY_PROJECT_ID` in [`public/js/clarity-consent.js`](public/js/clarity-consent.js).
+- **Consent:** Public pages load that shared script from `Base.astro`. First visit shows an Accept / Decline bar (with a Learn more link to `/privacy/`). The choice is stored in `localStorage` under `tpb-analytics-consent`. Clarity’s tag and Consent API (`consentv2`) run only after Accept (`analytics_Storage` granted, `ad_Storage` denied). Global Privacy Control and Do Not Track skip the tag. Forms that collect visitor details use `data-clarity-mask`. The privacy page has a Reset cookie choice control.
+- **Insights:** [clarity.microsoft.com](https://clarity.microsoft.com) → project **zrfhj2splw**.
+- **Headers:** This deploy uses SiteGround/`public/.htaccess` security headers. There is no Content-Security-Policy today; if one is added later, allow `https://www.clarity.ms`, `https://*.clarity.ms`, and `https://c.bing.com` for scripts and network calls.
+

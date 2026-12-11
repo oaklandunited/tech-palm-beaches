@@ -17,7 +17,7 @@ const inputId = `${id}-domain`;
       <p>{text}</p>
     </div>
   </div>
-  <form class="qr-dcb-form" action="/quantum/domain-check/" method="get" role="search" aria-label="Post-quantum domain check">
+  <form class="qr-dcb-form" action="/quantum/domain-check/" method="get" role="search" aria-label="Post-quantum domain check" data-clarity-mask="true">
     <label class="sr-only" for={inputId}>Website domain</label>
     <input id={inputId} name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="253" placeholder={placeholder} required />
     <button class="btn btn--lagoon" type="submit">Check domain</button>
