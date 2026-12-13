@@ -1,0 +1,31 @@
+---
+// Legacy URL shim. Keeps /quantum-ready/ bookmarks working after the hub moved to /quantum/.
+// Fragments are client-only: #exposure opens the calculator; everything else goes to the hub.
+import { site } from '../data/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting to Quantum Ready</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${site.url}/quantum/`} />
+    <script is:inline>
+      (function () {
+        var hash = (location.hash || '').toLowerCase();
+        var dest = '/quantum/';
+        if (hash === '#exposure') dest = '/quantum/readiness-check/#exposure';
+        else if (hash === '#offers') dest = '/quantum/services/';
+        location.replace(dest);
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/quantum/" />
+    </noscript>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/quantum/">Quantum Ready</a>.</p>
+    <p>Looking for the exposure calculator? <a href="/quantum/readiness-check/#exposure">Open it here</a>.</p>
+  </body>
+</html>

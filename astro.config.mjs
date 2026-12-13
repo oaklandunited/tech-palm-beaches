@@ -6,13 +6,9 @@ export default defineConfig({
   site: 'https://techpalmbeaches.com',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  // /quantum/ is the primary post-quantum hub; retire the overlapping URL.
-  redirects: {
-    '/quantum-ready': '/quantum/',
-    '/quantum-ready/': '/quantum/',
-  },
   integrations: [
     sitemap({
+      // quantum-ready.astro is a noindex legacy shim; keep it out of the sitemap.
       filter: (page) => !/\/(thank-you|404|admin|quantum-ready)\/?$/.test(page),
     }),
   ],
