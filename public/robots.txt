@@ -4,3 +4,6 @@ Disallow: /api/
 Disallow: /admin/
 
 Sitemap: https://techpalmbeaches.com/sitemap-index.xml
+# Machine-readable site summary for answer engines
+# https://techpalmbeaches.com/llms.txt
+Llms: https://techpalmbeaches.com/llms.txt
