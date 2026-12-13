@@ -61,11 +61,15 @@ export type BusinessProfile = {
 
 export const businessProfile = raw as BusinessProfile;
 
-/** Reviews allowed on the public site. */
-export const publishedReviews = businessProfile.reviews.filter((r) => r.permissionGranted === true);
+/** Reviews allowed on the public site. Blank quotes stay unpublished. */
+export const publishedReviews = businessProfile.reviews.filter(
+  (r) => r.permissionGranted === true && Boolean(r.quote?.trim()),
+);
 
-/** Named clients allowed on the public site. */
-export const publishedClients = businessProfile.clients.filter((c) => c.permissionGranted === true);
+/** Named clients allowed on the public site. Blank names stay unpublished. */
+export const publishedClients = businessProfile.clients.filter(
+  (c) => c.permissionGranted === true && Boolean(c.name?.trim()),
+);
 
 export const publishedAwards = businessProfile.awards.filter((a) => Boolean(a.title?.trim()));
 
@@ -85,11 +89,12 @@ export function formatAddressLine(addr: StreetAddress = businessProfile.streetAd
   return line || null;
 }
 
-/** tel: href from a display phone, or empty string when unusable. */
+/** tel: href from a display phone, or empty string when unusable. Extensions are dropped, not dialed. */
 export function phoneTelHref(phone: string = businessProfile.phone): string {
   const trimmed = phone?.trim() ?? '';
   if (!trimmed) return '';
-  const digits = trimmed.replace(/[^\d+]/g, '');
+  const withoutExt = trimmed.replace(/\s*(?:ext(?:ension)?\.?|x)\s*\d+\s*$/i, '').trim();
+  const digits = withoutExt.replace(/[^\d+]/g, '');
   if (digits.startsWith('+') && digits.length >= 11) return digits;
   const national = digits.replace(/\D/g, '');
   if (national.length === 10) return `+1${national}`;
