@@ -11,6 +11,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://techpalmbeaches.com%{REQUEST_URI} [L,R=301]
   # Soft-duplicate: /index.html -> /
   RewriteRule ^index\.html$ / [L,R=301]
+  # Quantum hub: /quantum/ is primary; retire /quantum-ready/
+  RewriteRule ^quantum-ready/?$ /quantum/ [L,R=301]
   # Add trailing slash to directory-style pages (/about -> /about/)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME}/index.html -f
