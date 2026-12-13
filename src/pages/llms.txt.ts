@@ -71,6 +71,11 @@ export const GET: APIRoute = async () => {
   for (const n of qrNav) lines.push(`- ${n.label}: ${site.url}${n.href}`);
   lines.push('');
   lines.push('## Key pages');
-  lines.push(`- Home: ${site.url}/`, `- Marketplace: ${site.url}/marketplace/`, `- Services: ${site.url}/services/`, `- Where we work: ${site.url}/locations/`, `- About: ${site.url}/about/`, `- Post-quantum readiness: ${site.url}/quantum-ready/`, `- FAQ: ${site.url}/faq/`);
+  lines.push(`- Home: ${site.url}/`, `- Marketplace: ${site.url}/marketplace/`, `- Services: ${site.url}/services/`, `- Where we work: ${site.url}/locations/`, `- About: ${site.url}/about/`, `- Quantum Ready (post-quantum hub): ${site.url}/quantum/`, `- FAQ: ${site.url}/faq/`);
+  lines.push('');
+  lines.push('## Sister studios (related, not the same company)');
+  lines.push('- Capitol CoDesign (parent studio): https://capitolcodesign.com');
+  lines.push('- Web Palm Beaches (web, SEO and AI consulting for Palm Beach County): https://webpalmbeaches.com');
+  lines.push('- Grand Strand Digital (web, SEO and AI for the Myrtle Beach / Grand Strand market): https://grandstranddigital.com');
   return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

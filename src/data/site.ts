@@ -15,8 +15,8 @@ export const site = {
   metaDescription:
     'Custom AI agents, Claude and ChatGPT skills, MCP connectors and AI tools for small businesses and law firms. South Florida, Northern California and remote.',
   alternateName: ['TechPalmBeaches.com'],
-  description:
-    'Tech Palm Beaches designs and builds custom AI agents, Claude and ChatGPT skills, MCP connectors and automation tools. Consulting in South Florida and Northern California, delivered remotely worldwide.',
+    description:
+    'Tech Palm Beaches designs and builds custom AI agents, Claude and ChatGPT skills, MCP connectors and automation tools for South Florida and Northern California teams, delivered remotely worldwide.',
   founder: 'Gregg Maynard',
   founderCredential: '30 years in technology and the legal field',
   email: businessProfile.email?.trim() ?? '',
@@ -65,15 +65,16 @@ export const regions: Region[] = [
     name: 'South Florida',
     short: 'Palm Beach, Broward and Miami-Dade',
     mode: 'In person + remote',
-    headline: 'AI consulting in South Florida',
-    seoTitle: 'AI Consultant in South Florida',
-    metaDescription: 'AI consultant for South Florida businesses: custom AI agents, skills and connectors, with on-site workshops in Palm Beach, Boca Raton and Fort Lauderdale.',
+    headline: 'Custom AI agents and MCP builds in South Florida',
+    seoTitle: 'Custom AI Agents in South Florida',
+    metaDescription:
+      'Custom AI agents, Claude skills and MCP connectors for South Florida teams, with on-site discovery and build sessions in Palm Beach, Boca Raton and Fort Lauderdale.',
     intro:
-      'Home base. On-site AI consulting, discovery workshops, team training and build sessions in West Palm Beach, Boca Raton, Fort Lauderdale and across South Florida.',
+      'Home base for specialist AI builds. On-site discovery, agent and MCP workshops, team training and launch support in West Palm Beach, Boca Raton, Fort Lauderdale and across South Florida.',
     areas: ['West Palm Beach', 'Boca Raton', 'Delray Beach', 'Jupiter', 'Lake Worth Beach', 'Fort Lauderdale', 'Miami'],
     points: [
       'In-person discovery workshop at your office',
-      'Hands-on team training for the tools we build',
+      'Hands-on team training for the agents and skills we build',
       'Same-week support visits during rollout',
     ],
   },
