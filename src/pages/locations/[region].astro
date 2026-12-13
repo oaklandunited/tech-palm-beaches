@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import FaqList from '../../components/FaqList.astro';
 import { getCollection } from 'astro:content';
 import { regions, site, type Region } from '../../data/site';
 import {
@@ -14,6 +15,7 @@ import {
   hasStreetAddress,
   postalAddressSchema,
 } from '../../data/businessProfile';
+import { faqSchema, type Faq } from '../../data/faq';
 
 export function getStaticPaths() {
   return regions.map((r) => ({ params: { region: r.slug }, props: { r } }));
@@ -24,20 +26,47 @@ const products = (await getCollection('products', ({ data }) => import.meta.env.
 const others = regions.filter((x) => x.slug !== r.slug);
 const address = postalAddressSchema();
 const addressLine = formatAddressLine();
-const schema: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: r.headline,
-  serviceType: 'Custom AI agent, skill and MCP connector development',
-  provider: {
-    '@id': `${site.url}/#org`,
-    ...(hasPhone() ? { telephone: site.phoneE164 } : {}),
-    ...(address ? { address } : {}),
+
+const sfFaqs: Faq[] = [
+  {
+    id: 'sf-what-we-build',
+    q: 'What does Tech Palm Beaches build for South Florida teams?',
+    a: '<p>Custom <strong>AI agents</strong>, <strong>Claude and ChatGPT skills</strong>, <strong>MCP connectors</strong> and focused tools, plus fixed-fee audits and care plans. We do not publish city “AI consulting” doorway pages; that territory belongs to sister studio <a href="https://webpalmbeaches.com" rel="noopener">Web Palm Beaches</a>.</p>',
   },
-  areaServed: r.slug === 'remote'
-    ? (hasServiceArea() ? businessProfile.serviceArea.trim() : 'Worldwide')
-    : r.areas.map((a) => ({ '@type': 'Place', name: a })),
-};
+  {
+    id: 'sf-onsite',
+    q: 'Do you work on site in Palm Beach, Broward or Miami-Dade?',
+    a: '<p>Yes, by appointment. Discovery workshops, kickoffs and launch support can happen at your office. Most of the build still happens in your accounts between visits.</p>',
+  },
+  {
+    id: 'sf-vs-wpb',
+    q: 'When should I call Web Palm Beaches instead?',
+    a: '<p>For websites, local SEO, AEO and city AI consulting pages across Palm Beach County, start with <a href="https://webpalmbeaches.com" rel="noopener">Web Palm Beaches</a>. Call Tech Palm Beaches when you need a specialist custom agent, skill pack or MCP connector.</p>',
+  },
+  {
+    id: 'sf-law',
+    q: 'Do you build for South Florida law firms?',
+    a: '<p>Yes. See the <a href="/for/law-firms/">law firm AI builds hub</a> for intake, conflict-check, citation and practice-system listings. We build technology; we do not give legal advice.</p>',
+  },
+];
+
+const schema: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: r.headline,
+    serviceType: 'Custom AI agent, skill and MCP connector development',
+    provider: {
+      '@id': `${site.url}/#org`,
+      ...(hasPhone() ? { telephone: site.phoneE164 } : {}),
+      ...(address ? { address } : {}),
+    },
+    areaServed: r.slug === 'remote'
+      ? (hasServiceArea() ? businessProfile.serviceArea.trim() : 'Worldwide')
+      : r.areas.map((a) => ({ '@type': 'Place', name: a })),
+  },
+];
+if (r.slug === 'south-florida') schema.push(faqSchema(sfFaqs));
 ---
 <Base title={r.seoTitle} crumb={r.name} description={r.metaDescription} schema={schema}>
   <section class="page-hero">
@@ -49,6 +78,7 @@ const schema: Record<string, unknown> = {
       <p class="lede">{r.intro}</p>
       <div class="btn-row" style="margin-top:28px">
         <a class="btn" href={`/contact/?region=${r.slug}`}>Start a project <Icon name="arrow" /></a>
+        {r.slug === 'south-florida' && <a class="btn btn--ghost" href="/for/law-firms/">Law firm builds</a>}
       </div>
     </div>
   </section>
@@ -79,6 +109,50 @@ const schema: Record<string, unknown> = {
       </div>
     </div>
   </section>
+
+  {r.slug === 'south-florida' && (
+    <section class="section section--sand">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">South Florida specialist builds</span>
+            <h2>Agents and MCP connectors, not city consulting clones.</h2>
+            <p class="lede">West Palm Beach, Boca Raton, Delray Beach and Jupiter teams use Tech Palm Beaches when the work is a custom agent, skill pack or system connector. Web Palm Beaches owns the city AI consulting and web/SEO pages for those same markets.</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <div class="icon-tile"><Icon name="agent" /></div>
+            <h3>Lead and ops agents</h3>
+            <p>Intake, dispatch, AR follow-up and owner briefs wired to the tools you already run.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-tile icon-tile--lagoon"><Icon name="integration" /></div>
+            <h3>MCP connectors</h3>
+            <p>Secure bridges from Claude or custom agents into CRM, calendar and industry software.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-tile icon-tile--sun"><Icon name="scale" /></div>
+            <h3>Law firm builds</h3>
+            <p>Intake, conflict-check capture, citation review and practice-system connectors with human review.</p>
+            <a class="go" href="/for/law-firms/" style="margin-top:14px">Law firm hub <Icon name="arrow" class="si" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {r.slug === 'south-florida' && (
+    <section class="section">
+      <div class="wrap split" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>South Florida questions we hear first.</h2>
+        </div>
+        <div class="reveal"><FaqList items={sfFaqs} openFirst /></div>
+      </div>
+    </section>
+  )}
 
   <section class="section section--ink2">
     <div class="wrap">

@@ -71,7 +71,7 @@ export const GET: APIRoute = async () => {
   for (const n of qrNav) lines.push(`- ${n.label}: ${site.url}${n.href}`);
   lines.push('');
   lines.push('## Key pages');
-  lines.push(`- Home: ${site.url}/`, `- Marketplace: ${site.url}/marketplace/`, `- Services: ${site.url}/services/`, `- Where we work: ${site.url}/locations/`, `- About: ${site.url}/about/`, `- Quantum Ready (post-quantum hub): ${site.url}/quantum/`, `- FAQ: ${site.url}/faq/`);
+  lines.push(`- Home: ${site.url}/`, `- Marketplace: ${site.url}/marketplace/`, `- Services: ${site.url}/services/`, `- Law firm AI builds: ${site.url}/for/law-firms/`, `- Build log: ${site.url}/build-log/`, `- Where we work: ${site.url}/locations/`, `- About: ${site.url}/about/`, `- Quantum Ready (post-quantum hub): ${site.url}/quantum/`, `- FAQ: ${site.url}/faq/`);
   lines.push('');
   lines.push('## Sister studios (related, not the same company)');
   lines.push('- Capitol CoDesign (parent studio): https://capitolcodesign.com');
