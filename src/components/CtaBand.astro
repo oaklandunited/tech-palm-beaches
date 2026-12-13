@@ -1,7 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+import { hasEmail, hasPhone } from '../data/businessProfile';
 const { title = 'Have a process that eats your week? Let’s give it to an agent.', text = 'Tell us what you do by hand today. We will come back with what an agent, skill or tool could take over, what it costs, and how fast it pays for itself.' } = Astro.props;
+const contactBits: { href: string; label: string }[] = [];
+if (hasPhone()) contactBits.push({ href: `tel:${site.phoneE164}`, label: site.phone });
+if (hasEmail()) contactBits.push({ href: `mailto:${site.email}`, label: site.email });
 ---
 <section class="section--tight"><div class="wrap">
   <div class="cta-band reveal">
@@ -14,7 +18,17 @@ const { title = 'Have a process that eats your week? Let’s give it to an agent
       <div class="btn-row">
         <a class="btn" href="/contact/">Start a project <Icon name="arrow" /></a>
         <a class="btn btn--ghost" href="/marketplace/">Browse the marketplace</a>
-        <p class="cta-contact">Or call <a href={`tel:${site.phoneE164}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        {contactBits.length > 0 && (
+          <p class="cta-contact">
+            Or {hasPhone() ? 'call' : 'email'}{' '}
+            {contactBits.map((c, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={c.href}>{c.label}</a>
+              </>
+            ))}
+          </p>
+        )}
       </div>
     </div>
   </div>

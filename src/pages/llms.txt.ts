@@ -5,6 +5,17 @@ import { getCollection } from 'astro:content';
 import { site, regions, categories } from '../data/site';
 import { faqGroups } from '../data/faq';
 import { qrNav } from '../data/quantum';
+import {
+  businessProfile,
+  formatAddressLine,
+  hasEmail,
+  hasGbpUrl,
+  hasPhone,
+  hasServiceArea,
+  publishedAwards,
+  publishedClients,
+  publishedReviews,
+} from '../data/businessProfile';
 
 export const GET: APIRoute = async () => {
   const products = (await getCollection('products', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
@@ -30,9 +41,30 @@ export const GET: APIRoute = async () => {
   for (const g of faqGroups) for (const f of g.items) lines.push(`- [${f.q}](${site.url}/faq/#${f.id})`);
   lines.push('');
   lines.push('## Contact');
-  lines.push(`- Phone: ${site.phone}`);
-  lines.push(`- Email: ${site.email}`);
+  if (hasPhone()) lines.push(`- Phone: ${site.phone}`);
+  if (hasEmail()) lines.push(`- Email: ${site.email}`);
+  const addressLine = formatAddressLine();
+  if (addressLine) lines.push(`- Address: ${addressLine}`);
+  if (hasServiceArea()) lines.push(`- Service area: ${businessProfile.serviceArea.trim()}`);
+  if (hasGbpUrl()) lines.push(`- Google Business Profile: ${businessProfile.googleBusinessProfileUrl.trim()}`);
   lines.push(`- Contact form: ${site.url}/contact/`);
+  if (publishedClients.length) {
+    lines.push('', '## Clients (permissioned)');
+    for (const c of publishedClients) lines.push(`- ${c.name}${c.url?.trim() ? ` (${c.url.trim()})` : ''}`);
+  }
+  if (publishedReviews.length) {
+    lines.push('', '## Reviews (permissioned)');
+    for (const r of publishedReviews) lines.push(`- "${r.quote}" - ${r.author}${r.source?.trim() ? `, ${r.source.trim()}` : ''}`);
+  }
+  if (publishedAwards.length) {
+    lines.push('', '## Awards');
+    for (const a of publishedAwards) {
+      const bits = [a.title];
+      if (a.issuer?.trim()) bits.push(a.issuer.trim());
+      if (a.date?.trim()) bits.push(a.date.trim());
+      lines.push(`- ${bits.join(', ')}`);
+    }
+  }
   lines.push('');
   lines.push('## Quantum Ready (post-quantum security microsite)');
   lines.push('Quantum Ready by Tech Palm Beaches covers post-quantum cryptography readiness: harvest-now-decrypt-later risk, the federal and NSA deadlines (2030 to 2033), services, industries, a readiness check and a glossary.');

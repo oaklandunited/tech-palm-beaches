@@ -5,6 +5,15 @@ import ProductCard from '../../components/ProductCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
 import { regions, site, type Region } from '../../data/site';
+import {
+  businessProfile,
+  formatAddressLine,
+  hasGbpUrl,
+  hasPhone,
+  hasServiceArea,
+  hasStreetAddress,
+  postalAddressSchema,
+} from '../../data/businessProfile';
 
 export function getStaticPaths() {
   return regions.map((r) => ({ params: { region: r.slug }, props: { r } }));
@@ -13,13 +22,21 @@ const { r } = Astro.props as { r: Region };
 const products = (await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft))
   .sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const others = regions.filter((x) => x.slug !== r.slug);
-const schema = {
+const address = postalAddressSchema();
+const addressLine = formatAddressLine();
+const schema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: r.headline,
   serviceType: 'AI consulting and custom AI development',
-  provider: { '@id': `${site.url}/#org` },
-  areaServed: r.slug === 'remote' ? 'Worldwide' : r.areas.map((a) => ({ '@type': 'Place', name: a })),
+  provider: {
+    '@id': `${site.url}/#org`,
+    ...(hasPhone() ? { telephone: site.phoneE164 } : {}),
+    ...(address ? { address } : {}),
+  },
+  areaServed: r.slug === 'remote'
+    ? (hasServiceArea() ? businessProfile.serviceArea.trim() : 'Worldwide')
+    : r.areas.map((a) => ({ '@type': 'Place', name: a })),
 };
 ---
 <Base title={r.seoTitle} crumb={r.name} description={r.metaDescription} schema={schema}>
@@ -47,6 +64,11 @@ const schema = {
         <h3>{r.slug === 'remote' ? 'Clients in' : 'Areas we serve'}</h3>
         <div class="chips" style="margin-top:14px">{r.areas.map((a) => <span class="chip" style="font-size:.85rem;padding:7px 11px">{a}</span>)}</div>
         <p style="margin-top:22px">Not listed? {r.slug === 'remote' ? 'If you have an internet connection, we can work together.' : 'Get in touch. Travel for larger engagements can be arranged.'}</p>
+        {(hasStreetAddress() && addressLine) && <p style="margin-top:14px">{addressLine}</p>}
+        {hasPhone() && <p style="margin-top:8px"><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>}
+        {hasGbpUrl() && (
+          <p style="margin-top:8px"><a href={businessProfile.googleBusinessProfileUrl.trim()} rel="noopener">Google Business Profile</a></p>
+        )}
       </div>
     </div>
   </section>

@@ -1,0 +1,81 @@
+---
+/**
+ * Awards, permissioned reviews, and permissioned client names.
+ * Renders nothing when every list is empty so pages never show blank proof blocks.
+ */
+import {
+  publishedAwards,
+  publishedReviews,
+  publishedClients,
+  hasGbpUrl,
+  businessProfile,
+} from '../data/businessProfile';
+
+const showAwards = publishedAwards.length > 0;
+const showReviews = publishedReviews.length > 0;
+const showClients = publishedClients.length > 0;
+const showGbp = hasGbpUrl();
+const show = showAwards || showReviews || showClients || showGbp;
+---
+{show && (
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Proof</span>
+          <h2>{showReviews ? 'What clients and peers say' : showClients ? 'Teams we’ve built for' : showAwards ? 'Awards and recognition' : 'Find us online'}</h2>
+        </div>
+      </div>
+
+      {showReviews && (
+        <div class="grid grid-3" style="margin-bottom:32px">
+          {publishedReviews.map((r) => (
+            <blockquote class="card reveal" style="margin:0">
+              <p style="margin:0 0 14px">“{r.quote}”</p>
+              <footer class="muted" style="font-size:.9rem">
+                <strong style="color:var(--ink)">{r.author}</strong>
+                {r.source?.trim() && <> · {r.source.trim()}</>}
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      )}
+
+      {showClients && (
+        <div style="margin-bottom:28px">
+          {(showReviews || showAwards || showGbp) && <h3 style="margin:0 0 12px;font-size:1rem">Teams we’ve built for</h3>}
+          <ul class="chips" style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px">
+            {publishedClients.map((c) => (
+              <li class="chip" style="font-size:.85rem;padding:7px 11px">
+                {c.url?.trim() ? <a href={c.url.trim()} rel="noopener">{c.name}</a> : c.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {showAwards && (
+        <div style="margin-bottom:28px">
+          {(showReviews || showClients || showGbp) && <h3 style="margin:0 0 12px;font-size:1rem">Awards and recognition</h3>}
+          <ul class="checklist" style="margin:0">
+            {publishedAwards.map((a) => (
+              <li>
+                <span>
+                  {a.url?.trim() ? <a href={a.url.trim()} rel="noopener"><strong>{a.title}</strong></a> : <strong>{a.title}</strong>}
+                  {a.issuer?.trim() && <span class="muted">, {a.issuer.trim()}</span>}
+                  {a.date?.trim() && <span class="muted"> ({a.date.trim()})</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {showGbp && (
+        <p style="margin:0">
+          <a href={businessProfile.googleBusinessProfileUrl.trim()} rel="noopener">See us on Google</a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

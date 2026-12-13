@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "brandId": "tech-palm-beaches",
+  "legalName": "Tech Palm Beaches",
+  "streetAddress": {
+    "street": "",
+    "city": "",
+    "region": "",
+    "postalCode": "",
+    "country": "US"
+  },
+  "serviceArea": "South Florida (Palm Beach, Broward and Miami-Dade) and Northern California (Bay Area, East Bay, Silicon Valley, Sacramento); remote worldwide.",
+  "phone": "(561) 260-5120",
+  "email": "hello@techpalmbeaches.com",
+  "googleBusinessProfileUrl": "",
+  "awards": [],
+  "reviews": [],
+  "clients": [],
+  "version": 1,
+  "updatedAt": "2026-12-13T16:00:00.000Z",
+  "publishedAt": null,
+  "lastPublish": null
+}
