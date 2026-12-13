@@ -21,6 +21,23 @@ const related = all
   .slice(0, 3);
 const requestHref = `/contact/?interest=${encodeURIComponent(product.id)}`;
 
+const offerUrl = d.stripeLink ?? `${site.url}${requestHref}`;
+const offer = d.priceFrom
+  ? {
+      '@type': 'Offer',
+      // String price avoids false precision; request-only SKUs are quotes, not checkout.
+      price: String(d.priceFrom),
+      priceCurrency: 'USD',
+      url: offerUrl,
+      ...(d.stripeLink
+        ? { availability: 'https://schema.org/InStock' }
+        : {
+            availability: 'https://schema.org/PreOrder',
+            description: 'Starting price. Fixed quote after scoping; request this build to begin.',
+          }),
+    }
+  : undefined;
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': d.category === 'service' ? 'Service' : 'Product',
@@ -29,9 +46,7 @@ const schema = {
   url: `${site.url}/marketplace/${product.id}/`,
   brand: { '@type': 'Brand', name: site.name },
   ...(d.category === 'service' ? { provider: { '@id': `${site.url}/#org` } } : {}),
-  ...(d.priceFrom
-    ? { offers: { '@type': 'Offer', price: d.priceFrom, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: d.stripeLink ?? `${site.url}${requestHref}` } }
-    : {}),
+  ...(offer ? { offers: offer } : {}),
 };
 ---
 <Base title={d.seoTitle ?? d.title} crumb={d.title} description={d.seoDescription ?? d.summary} schema={schema}>

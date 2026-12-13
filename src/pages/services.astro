@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
 
 const engagements = [
   { icon: 'compass', tone: '', name: 'Scoping call', price: 'Free', text: 'Thirty minutes to map the work worth automating, rule out what is not, and agree on a next step.', items: ['Your top time-sinks identified', 'Honest fit assessment', 'Ballpark cost and timeline'] },
@@ -17,8 +18,22 @@ const capabilities = [
   { icon: 'book', title: 'Training and enablement', text: 'Workshops that get your team using AI well, on site or remote.' },
   { icon: 'scale', title: 'Responsible AI and compliance', text: 'Data-flow documentation, access controls and review steps for regulated work.' },
 ];
+
+const serviceSchema = engagements.map((e) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: e.name,
+  description: e.text,
+  provider: { '@id': `${site.url}/#org` },
+  serviceType: 'Custom AI agent, skill and MCP connector development',
+  areaServed: ['South Florida', 'Northern California', 'Worldwide (remote)'],
+  url: e.href ? `${site.url}${e.href}` : `${site.url}/services/`,
+  ...(e.price === 'Free'
+    ? { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${site.url}/contact/?interest=call` } }
+    : {}),
+}));
 ---
-<Base title="Custom AI Agents, Skills and MCP Builds" description="Custom AI agent development, Claude skill packs, MCP connectors and fixed-fee build sprints for small businesses, plus scoping, readiness audits and operations care plans.">
+<Base title="Custom AI Agents, Skills and MCP Builds" description="Custom AI agent development, Claude skill packs, MCP connectors and fixed-fee build sprints for small businesses, plus scoping, readiness audits and operations care plans." schema={serviceSchema}>
   <section class="page-hero">
     <div class="grid-bg"></div>
     <div class="wrap">
