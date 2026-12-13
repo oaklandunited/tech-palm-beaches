@@ -33,7 +33,9 @@ export const site = {
 export const nav = [
   { label: 'Marketplace', href: '/marketplace/' },
   { label: 'Services', href: '/services/' },
+  { label: 'Law firms', href: '/for/law-firms/' },
   { label: 'Where we work', href: '/locations/' },
+  { label: 'Build log', href: '/build-log/' },
   { label: 'About', href: '/about/' },
   { label: 'FAQ', href: '/faq/' },
 ];

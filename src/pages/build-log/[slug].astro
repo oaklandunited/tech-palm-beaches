@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('build-log', ({ data }) => import.meta.env.DEV || !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const published = d.pubDate.toISOString().slice(0, 10);
+const modified = (d.updatedDate ?? d.pubDate).toISOString().slice(0, 10);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.summary,
+  datePublished: published,
+  dateModified: modified,
+  author: { '@type': 'Person', name: site.founder },
+  publisher: { '@id': `${site.url}/#org` },
+  mainEntityOfPage: `${site.url}/build-log/${post.id}/`,
+  url: `${site.url}/build-log/${post.id}/`,
+};
+---
+<Base title={d.seoTitle ?? d.title} crumb={d.title} description={d.seoDescription ?? d.summary} schema={schema}>
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / <a href="/build-log/">Build log</a> / {d.title}</div>
+      <span class="eyebrow">Build log</span>
+      <h1 style="max-width:18ch">{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <p class="mono muted" style="margin-top:18px;font-size:.82rem">
+        By {site.founder} · Published {d.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York' })} (America/New_York)
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:48px">
+    <div class="wrap">
+      <article class="prose"><Content /></article>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
