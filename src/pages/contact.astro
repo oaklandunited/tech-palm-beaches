@@ -3,8 +3,18 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { site, regions } from '../data/site';
+import {
+  businessProfile,
+  formatAddressLine,
+  hasEmail,
+  hasGbpUrl,
+  hasPhone,
+  hasServiceArea,
+  hasStreetAddress,
+} from '../data/businessProfile';
 const products = (await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
+const addressLine = formatAddressLine();
 ---
 <Base title="Start a Project" description="Tell us about the work you want an AI agent, skill or tool to take over. Free 30-minute scoping call.">
   <section class="page-hero">
@@ -53,16 +63,20 @@ const products = (await getCollection('products', ({ data }) => import.meta.env.
       </form>
 
       <aside class="buybox" style="display:grid;gap:18px">
-        <div class="card">
-          <div class="icon-tile"><Icon name="phone" /></div>
-          <h3>Prefer to talk?</h3>
-          <p><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
-        </div>
-        <div class="card">
-          <div class="icon-tile"><Icon name="mail" /></div>
-          <h3>Prefer email?</h3>
-          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        </div>
+        {hasPhone() && (
+          <div class="card">
+            <div class="icon-tile"><Icon name="phone" /></div>
+            <h3>Prefer to talk?</h3>
+            <p><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+          </div>
+        )}
+        {hasEmail() && (
+          <div class="card">
+            <div class="icon-tile"><Icon name="mail" /></div>
+            <h3>Prefer email?</h3>
+            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+        )}
         {site.bookingUrl && (
           <div class="card">
             <div class="icon-tile icon-tile--lagoon"><Icon name="compass" /></div>
@@ -73,7 +87,16 @@ const products = (await getCollection('products', ({ data }) => import.meta.env.
         <div class="card">
           <div class="icon-tile icon-tile--sun"><Icon name="pin" /></div>
           <h3>On site or remote</h3>
-          <p>In person in South Florida and Northern California. Remote everywhere else.</p>
+          {hasStreetAddress() && addressLine ? (
+            <p>{addressLine}</p>
+          ) : hasServiceArea() ? (
+            <p>{businessProfile.serviceArea.trim()}</p>
+          ) : (
+            <p>In person in South Florida and Northern California. Remote everywhere else.</p>
+          )}
+          {hasGbpUrl() && (
+            <p style="margin-top:10px"><a href={businessProfile.googleBusinessProfileUrl.trim()} rel="noopener">Google Business Profile</a></p>
+          )}
         </div>
       </aside>
     </div>

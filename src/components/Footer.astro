@@ -1,7 +1,17 @@
 ---
 import Logo from './Logo.astro';
 import { site, nav, family, regions } from '../data/site';
+import {
+  businessProfile,
+  formatAddressLine,
+  hasEmail,
+  hasGbpUrl,
+  hasPhone,
+  hasServiceArea,
+  hasStreetAddress,
+} from '../data/businessProfile';
 const year = new Date().getFullYear();
+const addressLine = formatAddressLine();
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -9,8 +19,15 @@ const year = new Date().getFullYear();
       <div>
         <a class="brand" href="/"><Logo /><span>Tech Palm Beaches</span></a>
         <p class="muted" style="margin-top:18px;max-width:34ch">{site.tagline}</p>
-        <p style="margin:0 0 6px"><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
-        <p style="margin:0"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        {hasPhone() && <p style="margin:0 0 6px"><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>}
+        {hasEmail() && <p style="margin:0 0 6px"><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+        {hasStreetAddress() && addressLine && <p class="muted" style="margin:0 0 6px;max-width:34ch">{addressLine}</p>}
+        {hasServiceArea() && !hasStreetAddress() && (
+          <p class="muted" style="margin:0 0 6px;max-width:40ch">{businessProfile.serviceArea.trim()}</p>
+        )}
+        {hasGbpUrl() && (
+          <p style="margin:0"><a href={businessProfile.googleBusinessProfileUrl.trim()} rel="noopener">Google Business Profile</a></p>
+        )}
       </div>
       <div>
         <h4>Explore</h4>

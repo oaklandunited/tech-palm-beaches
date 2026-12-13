@@ -1,7 +1,11 @@
 // Central site settings. Edit here; every page reads from this file.
+// NAP contact (email, phone) comes from data/business-profile.json so the
+// marketing dashboard Publish flow stays the single source for those facts.
+
+import { businessProfile, phoneTelHref } from './businessProfile';
 
 export const site = {
-  name: 'Tech Palm Beaches',
+  name: businessProfile.legalName || 'Tech Palm Beaches',
   domain: 'techpalmbeaches.com',
   url: 'https://techpalmbeaches.com',
   // Homepage <title>: leads with the search phrase "AI consultant" (8,100 US searches a month, Dec 2026).
@@ -15,10 +19,10 @@ export const site = {
     'Tech Palm Beaches designs and builds custom AI agents, Claude and ChatGPT skills, MCP connectors and automation tools. Consulting in South Florida and Northern California, delivered remotely worldwide.',
   founder: 'Gregg Maynard',
   founderCredential: '30 years in technology and the legal field',
-  email: 'hello@techpalmbeaches.com',
-  // Shown as written; `phoneE164` is used for tel: links and structured data.
-  phone: '(561) 260-5120',
-  phoneE164: '+15612605120',
+  email: businessProfile.email?.trim() ?? '',
+  // Display phone from the profile; `phoneE164` is used for tel: links and structured data. Both may be empty.
+  phone: businessProfile.phone?.trim() ?? '',
+  phoneE164: phoneTelHref(businessProfile.phone),
   bookingUrl: '', // e.g. a Calendly or Cal.com link. Empty = use the contact form.
   social: {
     linkedin: '',

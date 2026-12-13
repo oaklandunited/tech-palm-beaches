@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { hasEmail, hasPhone } from '../data/businessProfile';
 ---
 <Base title="Privacy Policy" description="How Tech Palm Beaches handles what you share: contact forms, emailed readiness summaries, the domain check, Microsoft Clarity analytics, and your choices about your information.">
   <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Privacy</div><h1>Privacy policy</h1><p class="lede">Last updated December 11, 2026.</p></div></section>
   <section class="section" style="padding-top:48px"><div class="wrap prose">
     <h2>Who we are</h2>
     <p>Tech Palm Beaches is a custom AI build and consulting brand operated by Capitol CoDesign. This website is <a href={site.url}>{site.domain}</a>.</p>
-    <p>Contact: <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+    <p>Contact: {hasEmail() && <a href={`mailto:${site.email}`}>{site.email}</a>}{hasEmail() && hasPhone() && ' · '}{hasPhone() && <a href={`tel:${site.phoneE164}`}>{site.phone}</a>}{!hasEmail() && !hasPhone() && <a href="/contact/">Contact form</a>}</p>
 
     <h2>What we collect</h2>
     <p>When you use our contact form we receive the details you enter: name, email, company, region, interest, and message. If you buy through a Stripe Payment Link, Stripe processes your payment details; we receive the order and contact information Stripe shares with us, never your full card number.</p>
@@ -42,7 +43,7 @@ import { site } from '../data/site';
     <p>We do not sell your personal information.</p>
 
     <h2>Your rights</h2>
-    <p>You can ask us for access to, or deletion of, personal information we hold about you by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. We will respond in a reasonable time.</p>
+    <p>You can ask us for access to, or deletion of, personal information we hold about you{hasEmail() ? <> by emailing <a href={`mailto:${site.email}`}>{site.email}</a></> : <> via our <a href="/contact/">contact form</a></>}. We will respond in a reasonable time.</p>
     <p>If you are a California resident, you may have rights under the CCPA/CPRA to know, delete, and correct personal information, and to opt out of the “sale” or “sharing” of personal information. We do not sell personal information. Optional Clarity analytics runs only after you Accept; Decline or use Reset cookie choice to keep it off. You will not be discriminated against for exercising these rights.</p>
 
     <h2>Children</h2>
@@ -55,6 +56,6 @@ import { site } from '../data/site';
     <p>This site is hosted on SiteGround. Fonts are served from our own server.</p>
 
     <h2>Contact</h2>
-    <p>Questions or requests: <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+    <p>Questions or requests: {hasEmail() && <a href={`mailto:${site.email}`}>{site.email}</a>}{hasEmail() && hasPhone() && ' · '}{hasPhone() && <a href={`tel:${site.phoneE164}`}>{site.phone}</a>}{(hasEmail() || hasPhone()) && ' · '}<a href="/contact/">Contact form</a></p>
   </div></section>
 </Base>

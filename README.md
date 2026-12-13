@@ -14,7 +14,8 @@ Source for **[techpalmbeaches.com](https://techpalmbeaches.com)**: a landing sit
 | Add a marketplace listing | Copy `docs/product-template.md` to `src/content/products/<url-slug>.md`, fill it in, push |
 | Sell a listing online | Create a Stripe Payment Link and paste it as `stripeLink:` in the listing |
 | Hide a listing | Set `draft: true` |
-| Change contact email, regions or brand family | Edit `src/data/site.ts` |
+| Change regions or brand family | Edit `src/data/site.ts` |
+| Change public NAP, awards, reviews, clients | Edit via the marketing dashboard Profile module (see below), or hand-edit `data/business-profile.json` |
 | Edit FAQ questions and answers | Edit `src/data/faq.ts` (mark `home: true` to show one on the homepage) |
 | Change colours or type | Edit the tokens at the top of `src/styles/global.css` |
 | Publish | Merge or push to `main`. Watch the **Actions** tab |
@@ -32,12 +33,15 @@ Requires Node 22 (see `.nvmrc`).
 ## Project layout
 
 ```
+data/
+  business-profile.json   published NAP / proof facts (dashboard Publish target)
 src/
   content/products/   one Markdown file per marketplace listing
   content.config.ts   listing fields and validation
-  data/site.ts        site name, email, nav, regions, sister brands
+  data/site.ts        site name, nav, regions, sister brands (email/phone from profile)
+  data/businessProfile.ts  typed import + helpers for the JSON above
   layouts/Base.astro  <head>, SEO, schema.org, header, footer
-  components/         Header, Footer, ProductCard, CtaBand, Icon, Logo
+  components/         Header, Footer, ProductCard, CtaBand, BusinessProof, Icon, Logo
   pages/              routes (marketplace/[slug], locations/[region], admin/, ...)
   scripts/admin.ts    admin dashboard app
   styles/global.css   design system
@@ -50,6 +54,21 @@ docs/                deployment setup, listing template, roadmap
 ```
 
 See `AGENTS.md` for conventions that AI assistants should follow, and `docs/deployment.md` for the one-time SiteGround setup.
+
+## Business profile (NAP and proof)
+
+Public address, phone, email, Google Business Profile URL, awards, permissioned reviews and client names live in **`data/business-profile.json`**. Astro imports that file at **build time** (see `src/data/businessProfile.ts` and `src/layouts/Base.astro`). Values are baked into HTML and JSON-LD (`ProfessionalService` / LocalBusiness-style `address`, `telephone`, `email`, `award`, `review`, `sameAs`). There is no client-side fetch of this file.
+
+Empty fields are omitted from the page and schema so nothing blank or invented is shown. Reviews and clients only render when `permissionGranted` is `true`.
+
+### How the marketing dashboard updates it
+
+1. In the [GM marketing dashboard](https://github.com/oaklandunited/gm-marketing-dashboard), open the **Profile** module for Tech Palm Beaches.
+2. Edit drafts (saved in the browser). Only publish facts you are ready to show publicly; mark review/client permission before publish.
+3. Click **Publish to site**. The dashboard API opens a PR on this repo that updates `data/business-profile.json` (branch like `business-profile/v{N}-…`, title `chore: update business profile v{N}`).
+4. Review and merge that PR into `main`. The usual deploy workflow rebuilds the site so the new facts appear in HTML and schema.
+
+Hand-edits to `data/business-profile.json` on a branch work the same way for one-off fixes. Keep `schemaVersion: 1` and the field shape described in the dashboard design doc.
 
 ## Microsoft Clarity (analytics)
 

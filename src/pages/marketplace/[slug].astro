@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { getCollection, render } from 'astro:content';
 import { categories, site } from '../../data/site';
+import { hasEmail, hasPhone } from '../../data/businessProfile';
 
 export async function getStaticPaths() {
   const products = await getCollection('products', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -84,7 +85,15 @@ const schema = {
             </>
           )}
         </div>
-        <p class="fine">Questions? Call <a href={`tel:${site.phoneE164}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        {(hasPhone() || hasEmail()) && (
+          <p class="fine">
+            Questions?
+            {hasPhone() && <> Call <a href={`tel:${site.phoneE164}`}>{site.phone}</a></>}
+            {hasPhone() && hasEmail() && ' or'}
+            {hasEmail() && <> email <a href={`mailto:${site.email}`}>{site.email}</a></>}
+            .
+          </p>
+        )}
         <p class="fine">{d.stripeLink ? 'Secure checkout by Stripe. We will reach out within one business day to start onboarding.' : 'Every build is scoped to your tools and data first. You get a fixed quote before any work starts.'}</p>
       </aside>
     </div>
