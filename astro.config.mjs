@@ -8,7 +8,8 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(thank-you|404|admin)\/?$/.test(page),
+      // quantum-ready.astro is a noindex legacy shim; keep it out of the sitemap.
+      filter: (page) => !/\/(thank-you|404|admin|quantum-ready)\/?$/.test(page),
     }),
   ],
 });

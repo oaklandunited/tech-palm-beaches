@@ -130,7 +130,7 @@ export const faqGroups: FaqGroup[] = [
       {
         id: 'sister-brands',
         q: 'How is Tech Palm Beaches related to Web Palm Beaches and Grand Strand Digital?',
-        a: '<p>They are sister brands in the Capitol CoDesign family. Web Palm Beaches and Grand Strand Digital handle websites, SEO and marketing; Tech Palm Beaches is the specialist for custom AI agents, skills, connectors and tools.</p>',
+        a: '<p>They are sister studios in the <a href="https://capitolcodesign.com" rel="noopener">Capitol CoDesign</a> family, not the same company. <a href="https://webpalmbeaches.com" rel="noopener">Web Palm Beaches</a> covers web design, SEO and AI consulting for Palm Beach County cities. <a href="https://grandstranddigital.com" rel="noopener">Grand Strand Digital</a> covers web, SEO and AI for the Myrtle Beach / Grand Strand market. Tech Palm Beaches is the specialist for custom AI agents, Claude skills, MCP connectors and productized builds.</p>',
       },
     ],
   },
@@ -141,7 +141,7 @@ export const faqGroups: FaqGroup[] = [
       {
         id: 'harvest-now-decrypt-later',
         q: 'What is "harvest now, decrypt later"?',
-        a: '<p>Attackers can copy encrypted data today, from a breach or by intercepting traffic, and store it until a quantum computer can unlock it. Data that only needs to stay private for a few months is not at much risk. Client files, health records, contracts and trade secrets that must stay confidential for ten years or more are. See our <a href="/quantum-ready/">post-quantum readiness</a> page.</p>',
+        a: '<p>Attackers can copy encrypted data today, from a breach or by intercepting traffic, and store it until a quantum computer can unlock it. Data that only needs to stay private for a few months is not at much risk. Client files, health records, contracts and trade secrets that must stay confidential for ten years or more are. See our <a href="/quantum/">Quantum Ready</a> hub.</p>',
       },
       {
         id: 'when-quantum',
@@ -156,7 +156,7 @@ export const faqGroups: FaqGroup[] = [
       {
         id: 'what-is-cbom',
         q: 'What is a cryptographic bill of materials (CBOM)?',
-        a: '<p>A structured list of every algorithm, key, certificate and protocol your systems use, and where each one lives. It is the starting point for any migration plan. We deliver it in the CycloneDX 1.6 standard, so auditors and security tools can read it. Our <a href="/quantum-ready/#offers">Cryptographic Inventory Agent</a> builds and updates it for you.</p>',
+        a: '<p>A structured list of every algorithm, key, certificate and protocol your systems use, and where each one lives. It is the starting point for any migration plan. We deliver it in the CycloneDX 1.6 standard, so auditors and security tools can read it. Our <a href="/marketplace/cryptographic-inventory-agent/">Cryptographic Inventory Agent</a> builds and updates it for you.</p>',
       },
       {
         id: 'replace-everything',

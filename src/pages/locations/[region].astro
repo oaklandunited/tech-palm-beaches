@@ -28,7 +28,7 @@ const schema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: r.headline,
-  serviceType: 'AI consulting and custom AI development',
+  serviceType: 'Custom AI agent, skill and MCP connector development',
   provider: {
     '@id': `${site.url}/#org`,
     ...(hasPhone() ? { telephone: site.phoneE164 } : {}),
@@ -59,6 +59,13 @@ const schema: Record<string, unknown> = {
         <span class="eyebrow">How it works here</span>
         <h2>{r.slug === 'remote' ? 'Built remotely, built properly.' : `Working with ${r.name} clients`}</h2>
         <ul class="checklist">{r.points.map((p) => <li><Icon name="check" /><span>{p}</span></li>)}</ul>
+        {r.slug === 'south-florida' && (
+          <p class="muted" style="margin-top:22px;max-width:52ch">
+            Looking for websites, local SEO or city AI consulting pages for Palm Beach County?
+            That is sister studio <a href="https://webpalmbeaches.com" rel="noopener">Web Palm Beaches</a>.
+            Tech Palm Beaches stays on custom agents, Claude skills and MCP connectors.
+          </p>
+        )}
       </div>
       <div class="card reveal">
         <h3>{r.slug === 'remote' ? 'Clients in' : 'Areas we serve'}</h3>
