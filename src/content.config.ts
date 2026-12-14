@@ -31,4 +31,18 @@ const products = defineCollection({
   }),
 });
 
-export const collections = { products };
+// Build-log / field notes. Educational posts only; no invented client metrics.
+const buildLog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/build-log' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().max(220),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    draft: z.boolean().default(false),
+    seoTitle: z.string().max(60).optional(),
+    seoDescription: z.string().max(155).optional(),
+  }),
+});
+
+export const collections = { products, 'build-log': buildLog };

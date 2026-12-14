@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+
+const posts = (await getCollection('build-log', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${site.name} Build Log`,
+  description: 'Field notes on custom AI agents, Claude skills and MCP connectors.',
+  url: `${site.url}/build-log/`,
+  publisher: { '@id': `${site.url}/#org` },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    datePublished: p.data.pubDate.toISOString().slice(0, 10),
+    url: `${site.url}/build-log/${p.id}/`,
+  })),
+};
+---
+<Base title="Build Log: Agents, Skills and MCP" description="Field notes from Tech Palm Beaches on custom AI agents, Claude skill packs and MCP connectors. Educational posts, no invented case metrics." schema={schema}>
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Build log</div>
+      <span class="eyebrow">Build log</span>
+      <h1>Notes from building <span class="grad">agents and connectors.</span></h1>
+      <p class="lede">Short, practical posts about how we scope and ship custom AI. No invented client metrics; examples stay illustrative unless a client has permitted a named case.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="wrap" style="display:grid;gap:18px;max-width:820px">
+      {posts.map((p) => (
+        <a class="card reveal" href={`/build-log/${p.id}/`} style="display:block;padding:28px">
+          <span class="mono muted" style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase">
+            {p.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'America/New_York' })}
+          </span>
+          <h2 style="margin:10px 0 8px;font-size:1.55rem">{p.data.title}</h2>
+          <p class="muted" style="margin:0">{p.data.summary}</p>
+          <span class="go" style="margin-top:16px;display:inline-flex">Read <Icon name="arrow" class="si" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
